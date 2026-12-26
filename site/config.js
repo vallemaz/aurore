@@ -8,4 +8,4 @@ export const TITRE_TICKET = "Préférences Aurore";
 
 // Adresse du mini-serveur Cloudflare du chat (renseignée lors de la mise en ligne).
 // Vide = chat pas encore branché.
-export const CHAT_URL = "";
+export const CHAT_URL = "https://aurore-chat.lemaz-val.workers.dev";
