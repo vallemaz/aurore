@@ -69,6 +69,22 @@ jobs:
           # NE JAMAIS activer : dépôt public, tout le détail serait lisible dans les journaux
           show_full_output: false
 
+      # En cas d'échec : affiche UNIQUEMENT le message d'erreur final de Claude (pas son travail)
+      - name: Diagnostic (si Claude échoue)
+        if: failure()
+        run: |
+          F="$RUNNER_TEMP/claude-execution-output.json"
+          [ -f "$F" ] || { echo "Pas de journal Claude"; exit 0; }
+          node -e '
+            const j = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+            const liste = Array.isArray(j) ? j : [j];
+            const r = liste.filter(m => m.type === "result").pop() || {};
+            const dernier = liste.filter(m => m.type === "assistant").pop();
+            const texte = r.result || r.error || (r.errors || []).join(" ; ")
+              || (dernier?.message?.content || []).map(c => c.text || "").join(" ");
+            console.log("Message de Claude :", String(texte || "(aucun)").slice(0, 600));
+          ' "$F"
+
       - name: Ajouter les images des sources
         run: node scripts/images.mjs sortie/edition.json
 
