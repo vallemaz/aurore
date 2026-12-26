@@ -125,7 +125,7 @@ body {
   padding: 0;
 }
 
-.post { padding: 22px 16px 26px; }
+.post { padding: 22px 16px 26px; scroll-margin-top: 64px; /* l'en-tête collant ne cache pas l'article visé */ }
 
 /* Séparateur entre articles : deux traits fins centrés, 120 px puis 72 px */
 .post + .post::before {
@@ -586,6 +586,69 @@ body {
   padding: 10px;
   resize: none;
   word-break: break-all;
+}
+
+/* Réactualisation, après le dernier article */
+.actualiser {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 36px 16px 8px;
+  color: var(--texte-doux);
+  text-align: center;
+}
+
+.actualiser [hidden] { display: none; }
+
+.actu-fleche { color: var(--texte-doux); transition: color 0.15s; }
+
+.actualiser.pret .actu-fleche { color: var(--texte); }
+
+.actu-texte { margin: 0; font-size: 14px; }
+
+.actualiser.pret .actu-texte,
+.actualiser.recherche .actu-texte { color: var(--texte); }
+
+.actu-lien {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--texte);
+  text-underline-offset: 4px;
+}
+
+/* Pendant la recherche : le soleil et les deux traits s'étendent et se referment en boucle */
+.actu-soleil .anneau {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: recherche-soleil 1.6s ease-in-out infinite;
+}
+
+.actu-soleil .a3 { animation-delay: 0.1s; }
+.actu-soleil .a2 { animation-delay: 0.2s; }
+.actu-soleil .a1 { animation-delay: 0.3s; }
+
+.actu-soleil .trait {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: recherche-trait 1.6s ease-in-out infinite;
+}
+
+.actu-soleil .t1 { animation-delay: 0.15s; }
+.actu-soleil .t2 { animation-delay: 0.3s; }
+
+@keyframes recherche-soleil {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.72); }
+}
+
+@keyframes recherche-trait {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .actu-soleil .anneau, .actu-soleil .trait { animation: none; }
 }
 
 /* Pied de page */

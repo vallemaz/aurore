@@ -3,6 +3,7 @@
 // - Relit l'actu depuis le site publié (l'app n'envoie que la date et l'identifiant de l'actu).
 // - Lit les articles sources, interroge l'IA gratuite de Cloudflare et renvoie la réponse mot à mot.
 
+import { actualiser } from "./actualiser.js";
 import { MODELE, MAX_SOURCES_LUES, validerRequete, texteDepuisHtml, construireMessages, texteEvenement, memeCode } from "./logique.js";
 
 const DELAI_MS = 6000;
@@ -13,7 +14,7 @@ function entetesCors(origine, env) {
   if (!autorisees.includes(origine)) return {};
   return {
     "Access-Control-Allow-Origin": origine,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
@@ -85,11 +86,15 @@ export default {
     const url = new URL(requete.url);
 
     if (requete.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
-    if (url.pathname !== "/chat" || requete.method !== "POST") return json({ erreur: "introuvable" }, 404, cors);
+    const routeChat = url.pathname === "/chat" && requete.method === "POST";
+    const routeActualiser = url.pathname === "/actualiser" && (requete.method === "POST" || requete.method === "GET");
+    if (!routeChat && !routeActualiser) return json({ erreur: "introuvable" }, 404, cors);
 
     // Code d'accès : seul ton iPhone le connaît
     const code = (requete.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
     if (!memeCode(code, env.ACCES)) return json({ erreur: "Code d'accès incorrect. Vérifie-le dans ⚙️ Paramètres." }, 401, cors);
+
+    if (routeActualiser) return actualiser(requete, env, (d, s) => json(d, s, cors));
 
     let demande;
     try {

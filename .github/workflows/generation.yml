@@ -15,6 +15,10 @@ on:
         description: "Attendre 9 h / 11 h avant de notifier (sinon notification immédiate)"
         type: boolean
         default: false
+      actualisation:
+        description: "Réactualisation demandée depuis l'app : met à jour l'édition du jour, sans notification"
+        type: boolean
+        default: false
 
 # Jamais deux générations en même temps
 concurrency:
@@ -44,6 +48,8 @@ jobs:
         run: |
           mkdir -p sortie
           node scripts/prompt.mjs sortie/edition.json > sortie/consignes.txt
+        env:
+          ACTUALISATION: ${{ inputs.actualisation && '1' || '' }}
           {
             echo "texte<<FIN_CONSIGNES_AURORE"
             cat sortie/consignes.txt
@@ -118,6 +124,7 @@ jobs:
   # la notification à 9 h (semaine) / 11 h (week-end), avec l'actu la plus importante
   notifier:
     needs: [generer, publier]
+    if: ${{ !inputs.actualisation }}
     runs-on: ubuntu-latest
     timeout-minutes: 200
     steps:
@@ -139,7 +146,7 @@ jobs:
   # Si quelque chose a échoué : l'édition précédente reste en ligne, et tu es prévenu
   alerte:
     needs: [generer, publier]
-    if: failure()
+    if: ${{ failure() && !inputs.actualisation }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

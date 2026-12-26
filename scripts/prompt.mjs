@@ -39,7 +39,26 @@ export function sectionHier(editionPrecedente) {
   return `- Sujets déjà traités dans l'édition précédente (${editionPrecedente.date}). Ne les reprends que s'il y a du nouveau, et dis alors ce qui a changé :\n${titres}`;
 }
 
-export function construireConsignes({ maintenant = new Date(), sortie, prefs, editionPrecedente, modele = lire("prompts/generation.md") }) {
+// Réactualisation en cours de journée : sujets déjà publiés aujourd'hui, à reprendre avec le même identifiant
+export function sectionActualisation(editionDuJour) {
+  if (!editionDuJour) return "";
+  const heure = isoParis(new Date(editionDuJour.generatedAt)).slice(11, 16).replace(":", " h ");
+  const sujets = editionDuJour.items.map((a) => `  - ${a.id} : ${a.title}`).join("\n");
+  return [
+    "",
+    "# Réactualisation demandée par le lecteur",
+    "",
+    `L'édition d'aujourd'hui a déjà été publiée à ${heure}. Le lecteur demande une mise à jour : cherche en priorité ce qui s'est passé depuis.`,
+    "- Reprends les sujets ci-dessous qui restent importants en gardant **exactement le même `id`**, et mets à jour leur contenu si de nouveaux faits sont apparus.",
+    "- Ajoute les nouveaux sujets importants apparus depuis, avec un nouvel `id`.",
+    "- Reclasse l'ensemble. Le maximum de 10 actus et les règles d'équilibre s'appliquent toujours.",
+    "",
+    "Sujets déjà publiés aujourd'hui (identifiant : titre) :",
+    sujets,
+  ].join("\n");
+}
+
+export function construireConsignes({ maintenant = new Date(), sortie, prefs, editionPrecedente, editionDuJour = null, modele = lire("prompts/generation.md") }) {
   const erreurs = erreursPreferences(prefs);
   if (erreurs.length > 0) throw new Error(`preferences.json invalide : ${erreurs.join(" ; ")}`);
   const iso = isoParis(maintenant);
@@ -51,6 +70,7 @@ export function construireConsignes({ maintenant = new Date(), sortie, prefs, ed
     SORTIE: sortie,
     THEMES: listeThemes(prefs),
     HIER: sectionHier(editionPrecedente),
+    ACTUALISATION: sectionActualisation(editionDuJour),
   };
   const texte = modele.replace(/\{\{([A-Z]+)\}\}/g, (tout, cle) => {
     if (!(cle in valeurs)) throw new Error(`Variable inconnue dans le modèle : ${tout}`);
@@ -75,6 +95,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   const maintenant = new Date();
   const prefs = JSON.parse(lire("site/preferences.json"));
-  const precedente = editionPrecedente(isoParis(maintenant).slice(0, 10));
-  process.stdout.write(construireConsignes({ maintenant, sortie, prefs, editionPrecedente: precedente }));
+  const aujourdhui = isoParis(maintenant).slice(0, 10);
+  const precedente = editionPrecedente(aujourdhui);
+  // Réactualisation (variable ACTUALISATION=1) : on repart de l'édition déjà publiée aujourd'hui
+  const cheminDuJour = new URL(`site/editions/${aujourdhui}.json`, RACINE);
+  const duJour = process.env.ACTUALISATION === "1" && existsSync(cheminDuJour) ? JSON.parse(readFileSync(cheminDuJour, "utf8")) : null;
+  process.stdout.write(construireConsignes({ maintenant, sortie, prefs, editionPrecedente: precedente, editionDuJour: duJour }));
 }

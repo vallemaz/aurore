@@ -27,6 +27,7 @@ Règles de sélection :
 - Pour l'économie : uniquement les sujets importants.
 - Évite le « people », les rumeurs et les contenus sponsorisés.
 {{HIER}}
+{{ACTUALISATION}}
 
 # Rigueur : règles non négociables
 

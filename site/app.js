@@ -6,6 +6,7 @@ import { lecteurVideo } from "./video.js";
 import { initParametres } from "./parametres.js";
 import { blocChat } from "./chat.js";
 import { initNotifications } from "./notifications.js";
+import { initActualiser } from "./actualiser.js";
 import { aujourdhuiParis, titreJour, libelleCourt, horodatageCourt, dateHeure } from "./format.js";
 
 // Nom affiché et couleur du petit trait (une des quatre couleurs du soleil, voir colors.css)
@@ -214,12 +215,38 @@ async function afficherEdition(jour, index) {
 
     for (const actu of edition.items) fil.append(carteActu(actu, edition.date));
     document.title = `Aurore · ${titreJour(edition.date)}`;
+    $("actualiser").hidden = false;
+    return edition;
   } catch (e) {
     console.error(e);
     afficherBandeau("Impossible de charger cette édition. Vérifie ta connexion puis réessaie.");
   } finally {
     $("chargement").hidden = true;
   }
+}
+
+let indexCourant = null;
+
+// Menu des archives (14 derniers jours)
+function remplirChoix(index) {
+  const choix = $("choix-edition");
+  choix.replaceChildren();
+  for (const e of index.editions) {
+    const option = el("option", "", libelleCourt(e.date));
+    option.value = e.date;
+    choix.append(option);
+  }
+}
+
+// Après une réactualisation : recharge la liste et affiche la dernière édition
+async function rechargerDerniere() {
+  const index = await lireJson("editions/index.json");
+  indexCourant.editions = index.editions;
+  remplirChoix(index);
+  const jour = index.editions[0].date;
+  $("choix-edition").value = jour;
+  history.replaceState(null, "", location.pathname);
+  return afficherEdition(jour, indexCourant);
 }
 
 async function demarrer() {
@@ -234,14 +261,9 @@ async function demarrer() {
     afficherBandeau("Aucune édition disponible pour le moment.");
     return;
   }
-
-  // Menu des archives (14 derniers jours)
+  indexCourant = index;
   const choix = $("choix-edition");
-  for (const e of index.editions) {
-    const option = el("option", "", libelleCourt(e.date));
-    option.value = e.date;
-    choix.append(option);
-  }
+  remplirChoix(index);
 
   // L'adresse peut viser une archive : …/#2026-12-24
   const demande = location.hash.slice(1);
@@ -274,4 +296,9 @@ if (ouverture) {
 
 initParametres();
 initNotifications();
+initActualiser({
+  lireIndex: () => lireJson("editions/index.json"),
+  recharger: rechargerDerniere,
+  idsAffiches: () => [...document.querySelectorAll("#fil > .post")].map((li) => li.id),
+});
 demarrer();
