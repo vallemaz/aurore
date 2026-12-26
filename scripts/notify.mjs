@@ -19,18 +19,18 @@ export function contenu(type, titres = []) {
   if (type === "edition") {
     const premiere = titres.find((t) => typeof t === "string" && t.trim());
     return {
-      title: "",
+      title: "Daily News",
       body: premiere ? raccourcir(premiere.trim()) : "Ton édition du jour est prête.",
     };
   }
   if (type === "echec") {
     return {
-      title: "",
+      title: "Daily News",
       body: "⚠️ L'édition de ce matin n'a pas pu être préparée. L'édition précédente reste affichée.",
     };
   }
   if (type === "test") {
-    return { title: "", body: "✅ Test réussi : les notifications d'Aurore fonctionnent." };
+    return { title: "Daily News", body: "✅ Test réussi : les notifications d'Aurore fonctionnent." };
   }
   throw new Error(`type de notification inconnu : ${type}`);
 }
