@@ -19,18 +19,18 @@ export function contenu(type, titres = []) {
   if (type === "edition") {
     const premiere = titres.find((t) => typeof t === "string" && t.trim());
     return {
-      title: "Aurore",
+      title: "",
       body: premiere ? raccourcir(premiere.trim()) : "Ton édition du jour est prête.",
     };
   }
   if (type === "echec") {
     return {
-      title: "Aurore",
+      title: "",
       body: "⚠️ L'édition de ce matin n'a pas pu être préparée. L'édition précédente reste affichée.",
     };
   }
   if (type === "test") {
-    return { title: "Aurore", body: "✅ Test réussi : les notifications d'Aurore fonctionnent." };
+    return { title: "", body: "✅ Test réussi : les notifications d'Aurore fonctionnent." };
   }
   throw new Error(`type de notification inconnu : ${type}`);
 }
@@ -82,7 +82,7 @@ async function principal() {
       urgency: "high",
       topic: "aurore",
     });
-    console.log(`✅ Notification « ${message.title} » envoyée (service : ${new URL(abonnement.endpoint).hostname})`);
+    console.log(`✅ Notification (${type}) envoyée (service : ${new URL(abonnement.endpoint).hostname})`);
   } catch (e) {
     if (e.statusCode === 404 || e.statusCode === 410) {
       throw new Error("Abonnement expiré : réactive les notifications dans ⚙️ Paramètres et recopie le nouveau texte dans le secret PUSH_SUBSCRIPTION.");

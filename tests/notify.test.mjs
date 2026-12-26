@@ -6,7 +6,7 @@ import { VAPID_PUBLIC_KEY } from "../site/config.js";
 
 test("notification du matin : « Aurore » + uniquement l'actu la plus importante", () => {
   const c = contenu("edition", ["Titre 1", "Titre 2", "Titre 3"]);
-  assert.equal(c.title, "Aurore");
+  assert.equal(c.title, "");
   assert.equal(c.body, "Titre 1");
 });
 
