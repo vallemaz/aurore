@@ -1,13 +1,14 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T00:00:00+01:00",
+  "updatedAt": "2026-12-26T09:42:30.271Z",
   "themes": [
     "psg",
     "foot-europeen",
     "politique-fr",
     "economie",
     "international",
-    "faits-divers-monde"
+    "faits-divers-monde",
+    "sciences"
   ],
   "custom": []
 }
