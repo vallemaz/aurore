@@ -1,5 +1,5 @@
 // Envoie une notification à ton iPhone.
-//   node scripts/notify.mjs edition   → « Actualités du jour » + les 3 premiers titres (variable TITRES, liste JSON)
+//   node scripts/notify.mjs edition   → « Actualités du jour » + le titre de l'actu n°1 (variable TITRES, liste JSON)
 //   node scripts/notify.mjs echec     → alerte : l'édition du matin n'a pas pu être préparée
 //   node scripts/notify.mjs test      → notification de test
 // Secrets lus dans les variables d'environnement : VAPID_PRIVATE_KEY et PUSH_SUBSCRIPTION.
@@ -17,10 +17,10 @@ const raccourcir = (t) => (t.length > MAX_TITRE ? `${t.slice(0, MAX_TITRE - 1).t
 /** Contenu de la notification selon le type */
 export function contenu(type, titres = []) {
   if (type === "edition") {
-    const liste = titres.filter((t) => typeof t === "string" && t.trim()).slice(0, 3);
+    const premiere = titres.find((t) => typeof t === "string" && t.trim());
     return {
       title: "Actualités du jour",
-      body: liste.length ? liste.map((t) => `• ${raccourcir(t.trim())}`).join("\n") : "Ton édition du jour est prête.",
+      body: premiere ? raccourcir(premiere.trim()) : "Ton édition du jour est prête.",
     };
   }
   if (type === "echec") {

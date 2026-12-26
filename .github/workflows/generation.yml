@@ -115,7 +115,7 @@ jobs:
       id-token: write
     uses: ./.github/workflows/deploy.yml
 
-  # « Actualités du jour » à 9 h (semaine) / 11 h (week-end), avec les 3 premiers titres
+  # « Actualités du jour » à 9 h (semaine) / 11 h (week-end), avec l'actu la plus importante
   notifier:
     needs: [generer, publier]
     runs-on: ubuntu-latest
