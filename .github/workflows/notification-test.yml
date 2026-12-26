@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       type:
-        description: "test = message de test ; edition = « Actualités du jour » avec l'actu n°1 de la dernière édition"
+        description: "test = message de test ; edition = la notification avec l'actu n°1 de la dernière édition"
         type: choice
         options: [test, edition]
         default: test

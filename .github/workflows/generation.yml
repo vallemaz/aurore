@@ -115,7 +115,7 @@ jobs:
       id-token: write
     uses: ./.github/workflows/deploy.yml
 
-  # « Actualités du jour » à 9 h (semaine) / 11 h (week-end), avec l'actu la plus importante
+  # la notification à 9 h (semaine) / 11 h (week-end), avec l'actu la plus importante
   notifier:
     needs: [generer, publier]
     runs-on: ubuntu-latest
@@ -129,7 +129,7 @@ jobs:
       - name: Attendre l'heure de la notification
         if: github.event_name == 'schedule' || inputs.attendre
         run: node scripts/attendre.mjs
-      - name: Envoyer « Actualités du jour »
+      - name: Envoyer la notification
         env:
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           PUSH_SUBSCRIPTION: ${{ secrets.PUSH_SUBSCRIPTION }}

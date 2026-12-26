@@ -4,9 +4,9 @@ import { contenu, lireAbonnement } from "../scripts/notify.mjs";
 import { attenteMs } from "../scripts/attendre.mjs";
 import { VAPID_PUBLIC_KEY } from "../site/config.js";
 
-test("notification du matin : « Actualités du jour » + uniquement l'actu la plus importante", () => {
+test("notification du matin : « Aurore » + uniquement l'actu la plus importante", () => {
   const c = contenu("edition", ["Titre 1", "Titre 2", "Titre 3"]);
-  assert.equal(c.title, "Actualités du jour");
+  assert.equal(c.title, "Aurore");
   assert.equal(c.body, "Titre 1");
 });
 
