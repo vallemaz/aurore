@@ -1,16 +1,16 @@
 {
   "version": 1,
   "date": "2026-12-26",
-  "generatedAt": "2026-12-26T21:54:03+01:00",
+  "generatedAt": "2026-12-26T21:59:29+01:00",
   "items": [
     {
       "id": "ukraine-frappes-fin-treve-noel",
       "rank": 1,
       "category": "international",
       "title": "Ukraine : la Russie frappe Kiev et Zaporijjia dès la fin de la trêve de Noël",
-      "summary": "Environ une heure après l'expiration de la trêve de Noël, la Russie a tiré des missiles balistiques sur Kiev et frappé Zaporijjia. Zelensky craint une attaque de grande ampleur avant le Nouvel An.",
-      "details": "Dans la nuit du 25 au 26 décembre, environ une heure après la fin de la trêve de Noël obtenue sous médiation de Donald Trump et marquée par des violations des deux côtés, la Russie a tiré des missiles balistiques sur Kiev. Le maire, Vitali Klitschko, fait état d'une personne morte à l'hôpital et de 14 blessés, dont quatre grièvement ; un premier bilan de l'administration militaire donnait 11 blessés. Les sources divergent donc légèrement sur le nombre de blessés, et le titre de franceinfo évoque au moins deux morts quand le corps du texte en cite au moins un.\n\nSelon Volodymyr Zelensky, plus de 3 000 immeubles d'habitation sont privés de chauffage. Klitschko signale aussi des coupures d'eau dans une grande partie de la ville après qu'une infrastructure a été touchée. La Russie affirme avoir visé une centrale thermique qui alimente des sites de production militaire. À Zaporijjia, une femme âgée a été tuée et quatre personnes blessées quand un immeuble résidentiel a été touché. L'Ukraine signale d'autres attaques sur Odessa, Ternopil et Vinnytsia.\n\nZelensky avertit qu'« une attaque de grande ampleur pourrait avoir lieu quelques jours avant le Nouvel An » et appelle Moscou à la désescalade. Deux autres trêves ont été convenues : du 31 décembre au 2 janvier et du 6 au 8 janvier (Noël orthodoxe). Leur solidité reste incertaine au vu des violations de la première.\n\nDans le même dossier, la Finlande a abattu le 23 décembre, en son centre, un engin que les autorités décrivent comme un missile de croisière russe Kh-101 tiré depuis un avion. Le président Alexander Stubb ne voit pas de raison de penser à une attaque délibérée. Le Kremlin refuse de commenter ; son porte-parole Dmitri Peskov a dit que le missile « aurait pu venir de n'importe où » et a mis en cause des drones ukrainiens. L'OTAN a exprimé sa solidarité avec Helsinki.",
-      "publishedAt": "2026-12-26T07:16:00+01:00",
+      "summary": "Des missiles balistiques russes ont touché Kiev dans la nuit du 25 au 26 décembre, peu après la fin de la trêve de 48 heures. Une frappe a aussi fait une morte à Zaporijjia. Plus de 3 000 immeubles de Kiev sont sans chauffage.",
+      "details": "La trêve de Noël de 48 heures s'est achevée vendredi 25 décembre à 21h01 (TU). Les frappes russes ont repris dans la nuit sur l'Ukraine, et elles se poursuivaient encore à la mi-journée de samedi selon les médias consultés.\n\nÀ Kiev, des missiles balistiques ont frappé la capitale. Selon le maire, une personne est morte à l'hôpital des suites de ses blessures et 14 autres ont été blessées, dont quatre grièvement. Le ministère russe de la Défense a revendiqué la frappe. Il dit avoir visé une centrale thermique qui alimenterait, selon lui, des sites de production militaire.\n\nÀ Zaporijjia, dans le sud, les autorités locales font état d'une femme âgée tuée et de quatre blessés. Une infrastructure touchée a provoqué des coupures d'eau dans une grande partie de la ville.\n\nLe ministère ukrainien de l'Énergie signale des coupures de courant à Kiev et dans les régions de Volhynie, Jytomyr et Zaporijjia. Selon Volodymyr Zelensky, plus de 3 000 immeubles résidentiels de Kiev étaient sans chauffage samedi.\n\nLes bilans varient légèrement selon les médias et peuvent encore évoluer.",
+      "publishedAt": "2026-12-26T08:00:00+01:00",
       "sensitive": true,
       "sources": [
         {
@@ -18,16 +18,16 @@
           "url": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/kiev-frappee-par-des-missiles-russes-des-la-fin-de-la-treve-de-noel_8344967.html"
         },
         {
-          "name": "Presse Évasion",
-          "url": "https://www.presse-evasion.fr/article/revue-presse-26-12-2026"
+          "name": "La Presse",
+          "url": "https://www.lapresse.ca/international/europe/2026-12-26/guerre-en-ukraine/kyiv-frappe-par-des-missiles-russes-des-la-fin-de-la-treve-de-noel.php"
         },
         {
-          "name": "franceinfo (Finlande)",
-          "url": "https://www.franceinfo.fr/monde/russie/finlande-un-missile-de-croisiere-russe-kh-101-a-ete-abattu-en-plein-c-ur-du-pays_8345000.html"
+          "name": "La Libre",
+          "url": "https://www.lalibre.be/international/europe/guerre-ukraine-russie/2026/12/26/guerre-en-ukraine-des-frappes-russes-endommagent-le-reseau-energetique-ukrainien-apres-la-treve-de-noel-A3JDLKGQCNCLBFDBRJ4P4RSCYE/"
         },
         {
-          "name": "Al Jazeera (Finlande)",
-          "url": "https://aljazeera.com/news/2026/12/24/finland-shoots-down-flying-object-probes-suspected-airspace-violation"
+          "name": "France 24",
+          "url": "https://www.france24.com/fr/europe/20261226-ukraine-en-direct-kiev-cibl%C3%A9e-frappes-russes-apr%C3%A8s-tr%C3%AAve-no%C3%ABl"
         }
       ],
       "image": {
@@ -39,140 +39,76 @@
       "id": "cuba-navire-guerre-us-pressions",
       "rank": 2,
       "category": "international",
-      "title": "Cuba : un navire de guerre américain longe la côte, La Havane se dit prête à résister",
-      "summary": "L'USS Hershel Williams, avec quatre hélicoptères de combat, longe l'est de l'île. Trump dit qu'il décidera dans quelques semaines ; la Chine demande l'arrêt des menaces et Díaz-Canel promet une résistance.",
-      "details": "Selon France 2, les États-Unis accentuent la pression sur Cuba : le navire USS Hershel Williams, qui transporte quatre hélicoptères de combat, longe la côte à l'est de l'île. Un navire hôpital serait aussi en route, officiellement vers le Panama, et des avions de ravitaillement affluent vers la Floride.\n\nDonald Trump entretient le flou sur ses intentions, affirme qu'il décidera dans quelques semaines et qualifie Cuba de « pays défaillant ». Washington a alourdi les sanctions depuis un an et instauré un blocus pétrolier. Le président cubain Miguel Díaz-Canel assure que la préparation du pays est « intensive » et vise à transformer chaque champ de bataille en enfer pour tout envahisseur. La Chine demande aux États-Unis de cesser immédiatement leurs menaces.\n\nLe site CubaHeadlines, qui s'appuie sur des comptes de suivi des mouvements militaires, rapporte que les autorités américaines n'ont pas confirmé le rôle des navires ni leur but, et distingue des préparatifs militaires, notamment autour de la base de Guantánamo, de l'existence d'un ordre présidentiel d'intervenir. Ces localisations ne sont pas confirmées par la marine américaine.",
-      "publishedAt": "2026-12-26T21:43:00+01:00",
+      "title": "Cuba : un navire de guerre américain repéré au large de l'île, sur fond de menaces de Trump",
+      "summary": "Une vidéo montre l'USS Hershel « Woody » Williams à environ 12 km de la côte nord de Cuba. Donald Trump a dit qu'il déciderait « dans les prochaines semaines » d'une éventuelle action militaire.",
+      "details": "Selon Reuters, cité par la presse, une vidéo montre l'USS Hershel « Woody » Williams à environ 12 km de Playa Covarrubias, sur la côte nord de Cuba. La vidéo a été filmée le 24 décembre. Certaines sources situent l'observation le 25 décembre.\n\nLes États-Unis n'ont pas précisé la mission du navire. NBC indique que sa présence coïncide avec des exercices maritimes et amphibies dans la zone.\n\nDonald Trump a déclaré à NBC qu'il déciderait « dans les prochaines semaines » d'une éventuelle opération militaire contre Cuba. Les articles rappellent le contexte : Washington a coupé les livraisons de carburant vers l'île en janvier, ce qui a aggravé la crise économique cubaine, et Nicolás Maduro a été capturé au Venezuela plus tôt en 2026.\n\nCe que je n'ai pas pu confirmer aujourd'hui : une déclaration récente des autorités cubaines. Je ne la reprends donc pas.",
+      "publishedAt": "2026-12-26T02:48:00+01:00",
       "sensitive": true,
       "sources": [
         {
-          "name": "franceinfo",
-          "url": "https://www.franceinfo.fr/monde/cuba/notre-preparation-a-ete-intensive-alors-que-la-pression-americaine-s-intensifie-cuba-se-dit-pret-a-resister_8345492.html"
+          "name": "France 24",
+          "url": "https://www.france24.com/fr/am%C3%A9riques/20261226-navire-guerre-am%C3%A9ricain-uss-hershel-woody-williams-rep%C3%A9r%C3%A9-large-cuba"
         },
         {
-          "name": "CubaHeadlines",
-          "url": "https://www.cubaheadlines.com/articles/349087"
+          "name": "Boursorama",
+          "url": "https://www.boursorama.com/actualite-economique/actualites/un-navire-de-guerre-americain-repere-au-large-de-cuba-1d027241dae9e6283263e70611081537"
         },
         {
-          "name": "CubaHeadlines",
-          "url": "https://www.cubaheadlines.com/articles/348853"
+          "name": "NBC News",
+          "url": "https://www.nbcnews.com/world/cuba/us-warship-spotted-cuba-trump-weighs-military-action-rcna616469"
         }
       ],
       "image": {
-        "url": "https://www.franceinfo.fr/pictures/55nWUkEWwymYIllUcwXblc5xPMA/0x26:1203x702/1500x843/2026/12/26/6b3025cc0df2e947013835.jpg",
-        "credit": "franceinfo"
-      }
-    },
-    {
-      "id": "liban-hezbollah-bloque-aeroport-beyrouth",
-      "rank": 3,
-      "category": "international",
-      "title": "Liban : le Hezbollah bloque les accès à l'aéroport de Beyrouth",
-      "summary": "Des partisans du Hezbollah ont coupé les routes de l'aéroport pour protester contre la saisine d'une juridiction d'exception après la saisie d'explosifs. Le président Aoun juge la situation « inacceptable ».",
-      "details": "Samedi 26 décembre, après une courte pause pour Noël, des partisans du Hezbollah ont bloqué toutes les routes menant à l'aéroport de Beyrouth à la mi-journée, selon franceinfo. Des pneus ont brûlé et des voyageurs ont dû finir le trajet à pied. Des accrochages avaient eu lieu dans la nuit près du Grand Sérail, siège du gouvernement.\n\nLe mouvement proteste contre la décision du gouvernement de saisir la plus haute juridiction pénale d'exception après la saisie d'une demi-tonne d'explosifs appartenant au Hezbollah, qu'il dit destinée à sa lutte contre Israël, dont les forces occupent encore une partie du sud du Liban. Le bras de fer porte sur le contrôle des armes du mouvement. Des blocages similaires avaient déjà eu lieu le 23 décembre.\n\nLe trafic aérien est resté peu affecté samedi (une liaison vers Doha annulée), mais Swiss et Lufthansa ont supprimé plusieurs vols prévus tôt dimanche, citant des restrictions aéroportuaires. Le président Joseph Aoun appelle le Hezbollah à la raison, se dit ouvert au dialogue sans condition préalable mais juge les décisions du gouvernement « irrévocables ».",
-      "publishedAt": "2026-12-26T16:37:00+01:00",
-      "sensitive": true,
-      "sources": [
-        {
-          "name": "franceinfo",
-          "url": "https://www.franceinfo.fr/monde/proche-orient/liban/le-hezbollah-bloque-les-acces-a-l-aeroport-de-beyrouth-apres-une-treve-a-noel-pour-protester-contre-une-decision-du-gouvernement-libanais_8345276.html"
-        },
-        {
-          "name": "DH (dépêches)",
-          "url": "https://www.dhnet.be/actu/dernieres-depeches/2026/12/23/liban-la-mobilisation-du-hezbollah-sintensifie-routes-bloquees-et-fumees-a-beyrouth-MG6VF4WP7NF5FKFYDN7OQT7XMM/"
-        }
-      ],
-      "image": {
-        "url": "https://www.franceinfo.fr/pictures/NDx-GhBdkuX3f1P-ANs6WVQgDcE/0x534:5413x3578/1500x843/2026/12/26/6b2fdeff39b8a119734819.jpg",
-        "credit": "franceinfo"
-      }
-    },
-    {
-      "id": "rdc-ebola-7000-morts",
-      "rank": 4,
-      "category": "international",
-      "title": "RD Congo : l'épidémie d'Ebola dépasse les 7 000 morts",
-      "summary": "Selon les autorités sanitaires congolaises, l'épidémie a fait 7 021 morts pour 13 946 cas confirmés, soit la plus meurtrière de l'histoire du pays.",
-      "details": "D'après des données des autorités de santé congolaises consultées par l'AFP le 26 décembre, l'épidémie d'Ebola en RD Congo a fait 7 021 morts pour 13 946 cas confirmés, soit une létalité d'environ 50 %. Officiellement déclarée à la mi-mai après plusieurs semaines de retard, elle est devenue en quelques mois la plus meurtrière de l'histoire du pays.\n\nHuit provinces ont été touchées, surtout l'Ituri et le Nord-Kivu, où opèrent de nombreux groupes armés. À la mi-décembre, le bilan était d'environ 6 500 morts pour plus de 13 000 cas, ce qui montre la progression récente. L'OMS note des « signes positifs » dans quatre autres provinces qui n'ont plus enregistré de cas depuis 42 jours, seuil à partir duquel une zone est considérée comme exempte du virus. Son directeur général, Tedros Adhanom Ghebreyesus, insiste sur la vigilance pour éviter une résurgence.",
-      "publishedAt": "2026-12-26T20:18:00+01:00",
-      "sensitive": true,
-      "sources": [
-        {
-          "name": "franceinfo (AFP)",
-          "url": "https://www.franceinfo.fr/sante/maladie/ebola/l-epidemie-d-ebola-a-fait-plus-de-7-000-morts-en-republique-democratique-du-congo_8345450.html"
-        },
-        {
-          "name": "Hespress",
-          "url": "https://fr.hespress.com/500014-epidemie-debola-en-rdc-plus-de-6-490-deces-sur-13-037-cas-confirmes.html"
-        }
-      ],
-      "image": {
-        "url": "https://www.franceinfo.fr/pictures/xb-8nyhPW-2X40b7PUeTgKjjqcA/0x300:5760x3540/1500x843/2026/12/26/6b301246305b9958978844.jpg",
-        "credit": "franceinfo (AFP)"
+        "url": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-12/261216-warship-cuba-ch-0722-7f1bf7.jpg",
+        "credit": "NBC News"
       }
     },
     {
       "id": "nba-wembanyama-spurs-knicks-noel",
-      "rank": 5,
+      "rank": 3,
       "category": "sport",
       "title": "NBA : Wembanyama (41 points) offre aux Spurs la revanche contre les Knicks à Noël",
-      "summary": "San Antonio s'impose 93-91 à New York, dans le remake de la finale NBA. Victor Wembanyama marque 41 points et 13 rebonds, dont 18 points dans le dernier quart-temps.",
-      "details": "Le soir de Noël, au Madison Square Garden, les Spurs ont battu les Knicks 93-91 en match de saison régulière, pour leur première rencontre depuis la finale NBA perdue 4-1 en juin. Victor Wembanyama a terminé avec 41 points, 13 rebonds, 2 interceptions et 2 contres, dont 18 points dans le dernier quart-temps et 12 des 14 derniers points de son équipe. Il a réussi 19 lancers francs sur 22.\n\nSan Antonio menait de 16 points avant que New York ne revienne à 79-79 à environ trois minutes de la fin. Un jeu à quatre points de Wembanyama, sur faute de Karl-Anthony Towns (exclu pour six fautes), a donné l'avantage 85-80 aux Spurs. Jalen Brunson a inscrit 32 points pour les Knicks. Wembanyama s'est tordu la cheville sans gravité, selon franceinfo.\n\nSelon l'AP, il est le premier joueur à signer plusieurs matchs à 40 points un jour de Noël et le plus jeune à y parvenir. Les Spurs affichent 27 victoires pour 6 défaites, le meilleur bilan de la ligue ; les Knicks sont à 15-16 après une quatrième défaite de suite.",
-      "publishedAt": "2026-12-25T21:14:00+01:00",
+      "summary": "Victor Wembanyama a marqué 41 points et pris 13 rebonds dans la victoire de San Antonio 93-91 à New York, première rencontre depuis les Finales NBA.",
+      "details": "Le 25 décembre, les Spurs ont battu les Knicks 93-91 au Madison Square Garden, lors de la revanche des Finales NBA.\n\nVictor Wembanyama a terminé avec 41 points et 13 rebonds. Il en a inscrit 18 dans le dernier quart-temps et a réussi 19 lancers francs sur 22. Devin Vassell a ajouté 15 points. Jalen Brunson a mené les Knicks avec 32 points.\n\nSelon la NBA, Wembanyama devient le cinquième joueur de l'histoire à signer plusieurs matchs à plus de 40 points un jour de Noël. Les deux équipes se retrouveront à San Antonio le 8 mars, d'après le calendrier d'ESPN.",
+      "publishedAt": "2026-12-25T12:00:00+01:00",
       "sensitive": false,
       "sources": [
         {
-          "name": "franceinfo",
-          "url": "https://www.franceinfo.fr/sports/basket/nba/les-spurs-de-victor-wembanyama-s-imposent-face-aux-new-york-knicks-dans-le-remake-des-finales-nba_8344646.html"
+          "name": "U.S. News (AP)",
+          "url": "https://www.usnews.com/news/sports/articles/2026-12-25/wembanyama-has-41-points-and-13-rebounds-to-lead-spurs-past-knicks-in-christmas-nba-finals-rematch"
         },
         {
-          "name": "NBA.com (AP)",
+          "name": "NBA.com",
           "url": "https://www.nba.com/news/victor-wembanyama-uses-another-huge-game-on-christmas-day-to-make-sure-the-spurs-finish-the-knicks-this-time"
+        },
+        {
+          "name": "ESPN",
+          "url": "https://www.espn.com/nba/recap?gameId=401909097"
         }
-      ],
-      "image": {
-        "url": "https://www.franceinfo.fr/pictures/xcDYEy7tGwUhnKljH448J2mFTAs/0x0:1200x675/1500x843/2026/12/25/6b2ed1b0c592c488199985.jpg",
-        "credit": "franceinfo"
-      }
+      ]
     },
     {
       "id": "iss-deuxieme-sortie-spatiale-refroidissement",
-      "rank": 6,
+      "rank": 4,
       "category": "sciences",
-      "title": "ISS : nouvelle sortie spatiale dimanche pour réparer le circuit de refroidissement",
-      "summary": "Joshua Kutryk et Anil Menon sortiront dimanche 27 décembre à 13 h 30 (heure de Paris) pour remplacer un module de refroidissement externe en panne. L'équipage de sept personnes est en sécurité.",
-      "details": "Le Canadien Joshua Kutryk et l'Américain Anil Menon effectueront une sortie spatiale dimanche 27 décembre à partir de 13 h 30, heure de Paris, pour remplacer un circuit de refroidissement externe tombé en panne lundi, qui évite la surchauffe de l'électronique de la station. La NASA assure que les sept membres d'équipage sont en sécurité et qu'une seconde boucle de refroidissement fonctionne normalement. La sortie sera diffusée en direct sur le site de la NASA.\n\nLa veille de Noël, les astronautes avaient déconnecté deux conduites mais un dispositif de fixation bloqué les avait empêchés de terminer. Dimanche, ils doivent finir la déconnexion, placer le module défectueux en stockage temporaire, installer le module de rechange, le boulonner et reconnecter conduites de fluide et câbles électriques. Une troisième sortie sera programmée si nécessaire.",
-      "publishedAt": "2026-12-26T11:48:00+01:00",
+      "title": "ISS : une sortie spatiale n'a pas suffi à réparer le refroidissement, la NASA revoit son calendrier",
+      "summary": "Une vis bloquée a empêché Anil Menon et Joshua Kutryk de finir leur travail jeudi. La deuxième sortie, prévue samedi, est reportée. La NASA n'a pas annoncé de nouvelles dates.",
+      "details": "Lundi 21 décembre, la boucle de refroidissement B de la Station spatiale internationale s'est arrêtée de façon inattendue. La boucle A fonctionne normalement et les sept membres d'équipage ne sont pas en danger.\n\nJeudi 24 décembre, l'Américain Anil Menon et le Canadien Joshua Kutryk ont passé 6 h 20 dans le vide. Ils ont déconnecté deux conduites de refroidissement, mais un raccord bloqué les a empêchés d'aller plus loin.\n\nLa deuxième sortie, qui devait avoir lieu samedi pour retirer la pompe défaillante et installer celle de rechange, a été reprogrammée. Les deux conduites restantes doivent d'abord être déconnectées. La NASA prévoit une ou plusieurs sorties dans les prochains jours, sans dates annoncées au moment de la publication.\n\nLe module de pompe pèse 354 kg et un module de rechange est déjà à bord. Une panne de la boucle A obligerait à couper bien plus d'équipements, d'où l'urgence de la réparation.",
+      "publishedAt": "2026-12-25T10:32:00+01:00",
       "sensitive": false,
       "sources": [
         {
-          "name": "franceinfo (AFP)",
-          "url": "https://www.franceinfo.fr/sciences/astronomie/nouvelle-sortie-spatiale-de-deux-astronautes-de-l-iss-dimanche-pour-effectuer-une-reparation_8345072.html"
-        }
-      ],
-      "image": {
-        "url": "https://www.franceinfo.fr/pictures/XjxKZS53fXYaf85GP6TWTzUImVk/0x0:2560x1440/1500x843/2026/12/26/6b2f9a202f22c190186670.jpg",
-        "credit": "franceinfo (AFP)"
-      }
-    },
-    {
-      "id": "nba-lebron-bronny-sixers-lakers",
-      "rank": 7,
-      "category": "sport",
-      "title": "NBA : LeBron James joue contre son fils Bronny, une première pour un père, et les Sixers battent les Lakers",
-      "summary": "Le jour de Noël, Philadelphie s'impose 126-104 à Los Angeles. LeBron James (24 points, 12 rebonds) affronte Bronny, entré en fin de match. Luka Dončić n'a pas joué.",
-      "details": "Le 25 décembre 2026 à Los Angeles, les Sixers ont battu les Lakers 126-104. LeBron James, 41 ans, a inscrit 24 points et pris 12 rebonds. Son fils aîné Bronny, des Lakers, est entré en fin de quatrième quart-temps : c'est la première fois en NBA qu'un père joue contre son fils.\n\nLuka Dončić, blessé à la cuisse et grippé, n'a pas joué pour les Lakers.",
-      "publishedAt": "2026-12-26T10:41:00+01:00",
-      "sensitive": false,
-      "sources": [
+          "name": "Blick",
+          "url": "https://www.blick.ch/fr/monde/noel-une-vis-bloquee-empeche-deux-astronautes-de-reparer-liss/v8lbz96"
+        },
         {
-          "name": "franceinfo",
-          "url": "https://www.franceinfo.fr/sports/basket/nba/lebron-james-devient-le-premier-pere-a-jouer-contre-son-fils-en-nba-lors-de-la-victoire-des-sixers-contre-les-lakers_8345048.html"
+          "name": "Clubic",
+          "url": "https://www.clubic.com/actualite-645607-iss-la-nasa-programme-des-sorties-extravehiculaires-d-urgence-apres-un-probleme-thermique-majeur.html"
         }
       ],
       "image": {
-        "url": "https://www.franceinfo.fr/pictures/Sue_NkYH7TkRMxjeLeVQL8oJcMM/0x221:961x762/1500x843/2026/12/26/6b2f862580f1e596538009.jpg",
-        "credit": "franceinfo"
+        "url": "https://images.blick.ch/1/yy2k9l6aHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMtdHJhbnNmb3Jtcy8xL2hfcGt0a3VUVVJCWHk4eU4yUXpaR0V6WWkxaU1tTTBMVFE1TUdNdE9ERmtaaTB4TkRJMU0yRXhaakJtWXpJdWFuQmxaNUdWQXdETWhjMEhnTTBFT0GQgaEwBw",
+        "credit": "Blick"
       }
     }
   ]
