@@ -1,13 +1,22 @@
 /*
   🎨 Couleurs de l'application : c'est le SEUL fichier à modifier pour changer l'apparence.
-  Direction artistique : mode sombre uniquement, noir et blanc.
+  Direction artistique : fond noir, texte blanc, couleurs du soleil par petites touches uniquement.
 */
 
 :root {
   color-scheme: dark;
   --fond: #000000;          /* fond de la page */
-  --texte: #f5f5f5;         /* texte principal, contours des boutons */
+  --texte: #f5f5f5;         /* texte principal */
+  --texte-clair: #c8c8c8;   /* gris clair : nom du thème */
   --texte-doux: #9a9a9a;    /* gris : dates, sources, textes secondaires */
   --bordure: #333333;       /* filets de séparation */
   --survol: #161616;        /* fond léger au toucher d'un bouton */
+  --carte: #111111;
+  --separateur: #5c5c5c;    /* double trait entre deux articles */         /* fond de la zone de discussion */
+
+  /* Les quatre couleurs du soleil */
+  --rouge: #e63b2e;         /* Politique */
+  --orange: #ff7a1a;        /* Sport */
+  --jaune: #ffb52e;         /* International */
+  --creme: #ffe08a;         /* Économie */
 }

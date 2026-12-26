@@ -74,7 +74,9 @@ export async function lireFlux(reponse, surMorceau) {
 export function blocChat(actu, date) {
   const bloc = el("section", "chat");
   bloc.setAttribute("aria-label", "Poser une question sur cette actu");
-  bloc.append(el("h3", "chat-titre", "Une question sur ce sujet ?"));
+  const bandeau = el("div", "chat-soleil");
+  bandeau.setAttribute("aria-hidden", "true");
+  bloc.append(bandeau, el("h3", "chat-titre", "Des questions"));
 
   const fil = el("div", "chat-fil");
   fil.setAttribute("aria-live", "polite");

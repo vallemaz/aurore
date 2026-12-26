@@ -14,15 +14,44 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="Aurore">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="colors.css">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
+  <!-- Animation d'ouverture : n'empêche pas le fil de se charger derrière (2 s maximum, coupée si « réduire les animations ») -->
+  <div id="ouverture" class="ouverture" aria-hidden="true">
+    <svg viewBox="80 110 352 320" width="132" height="120">
+      <path class="anneau a1" d="M94 290 A162 162 0 0 1 418 290 Z" fill="#E63B2E"/>
+      <path class="anneau a2" d="M132 290 A124 124 0 0 1 380 290 Z" fill="#FF7A1A"/>
+      <path class="anneau a3" d="M168 290 A88 88 0 0 1 344 290 Z" fill="#FFB52E"/>
+      <path class="anneau a4" d="M201 290 A55 55 0 0 1 311 290 Z" fill="#FFE08A"/>
+      <g stroke="#FFFFFF" stroke-width="30" stroke-linecap="round">
+        <line class="trait t1" x1="100" y1="341" x2="412" y2="341"/>
+        <line class="trait t2" x1="160" y1="401" x2="352" y2="401"/>
+      </g>
+    </svg>
+  </div>
+
   <div class="page">
     <header class="entete">
       <div class="entete-ligne">
-        <h1 class="titre-app"><img class="logo" src="icons/icon.svg" alt="" width="28" height="28">Aurore</h1>
+        <h1 class="titre-app">
+          <svg class="logo" viewBox="80 110 352 320" width="35" height="32" role="img" aria-label="Aurore">
+            <g class="logo-soleil">
+              <path d="M94 290 A162 162 0 0 1 418 290 Z" fill="#E63B2E"/>
+              <path d="M132 290 A124 124 0 0 1 380 290 Z" fill="#FF7A1A"/>
+              <path d="M168 290 A88 88 0 0 1 344 290 Z" fill="#FFB52E"/>
+              <path d="M201 290 A55 55 0 0 1 311 290 Z" fill="#FFE08A"/>
+            </g>
+            <g stroke="#FFFFFF" stroke-width="30" stroke-linecap="round">
+              <line x1="100" y1="341" x2="412" y2="341"/>
+              <line x1="160" y1="401" x2="352" y2="401"/>
+            </g>
+          </svg>
+        </h1>
         <div class="entete-outils">
           <select id="choix-edition" class="choix-edition" aria-label="Choisir une édition"></select>
           <button id="bouton-parametres" class="bouton-icone" type="button" aria-label="Paramètres">
@@ -30,7 +59,6 @@
           </button>
         </div>
       </div>
-      <p id="maj" class="maj"></p>
     </header>
 
     <main>

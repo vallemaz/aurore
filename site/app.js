@@ -6,18 +6,19 @@ import { lecteurVideo } from "./video.js";
 import { initParametres } from "./parametres.js";
 import { blocChat } from "./chat.js";
 import { initNotifications } from "./notifications.js";
-import { aujourdhuiParis, titreJour, libelleCourt, horodatageCourt, heureSeule, dateHeure } from "./format.js";
+import { aujourdhuiParis, titreJour, libelleCourt, horodatageCourt, dateHeure } from "./format.js";
 
+// Nom affiché et couleur du petit trait (une des quatre couleurs du soleil, voir colors.css)
 const THEMES = {
-  sport: ["⚽", "Sport"],
-  politique: ["🏛️", "Politique"],
-  economie: ["📈", "Économie"],
-  international: ["🌍", "International"],
-  societe: ["👥", "Société"],
-  sciences: ["🔬", "Sciences"],
-  tech: ["💻", "Tech"],
-  culture: ["🎭", "Culture"],
-  autre: ["📰", "À la une"],
+  international: ["International", "jaune"],
+  sport: ["Sport", "orange"],
+  politique: ["Politique", "rouge"],
+  economie: ["Économie", "creme"],
+  societe: ["Société", "rouge"],
+  sciences: ["Sciences", "creme"],
+  tech: ["Tech", "jaune"],
+  culture: ["Culture", "orange"],
+  autre: ["À la une", "jaune"],
 };
 
 const $ = (id) => document.getElementById(id);
@@ -137,20 +138,16 @@ function boutonDepliant(icone, texteFerme, texteOuvert, cible, classe = "action"
 }
 
 function carteActu(actu, date) {
-  const [emoji, nomTheme] = THEMES[actu.category] ?? THEMES.autre;
+  const [nomTheme, couleur] = THEMES[actu.category] ?? THEMES.autre;
   const li = el("li", "post");
   li.id = actu.id;
-
-  const avatar = el("div", "avatar", emoji);
-  avatar.setAttribute("aria-hidden", "true");
-  li.append(avatar);
 
   const corps = el("div", "corps");
   const meta = el("div", "meta");
   const quand = el("time", "", horodatageCourt(actu.publishedAt));
   quand.dateTime = actu.publishedAt;
   quand.title = dateHeure(actu.publishedAt);
-  meta.append(el("span", "theme", nomTheme), el("span", "", "·"), quand);
+  meta.append(el("span", `theme theme-${couleur}`, nomTheme), el("span", "", "·"), quand);
   corps.append(meta);
 
   corps.append(el("h2", "post-titre", actu.title));
@@ -190,7 +187,7 @@ function carteActu(actu, date) {
   const actions = el("div", "actions");
   actions.append(
     boutonDepliant(null, "Développer", "Réduire", dev, "action developper"),
-    boutonDepliant("🔗", n > 1 ? `${n} sources` : "1 source", "Masquer", sources)
+    boutonDepliant(null, n > 1 ? `${n} sources` : "1 source", "Masquer", sources)
   );
 
   corps.append(actions, dev, sources);
@@ -208,8 +205,6 @@ async function afficherEdition(jour, index) {
     const edition = await lireJson(`editions/${jour}.json`);
     const duJour = edition.date === aujourdhuiParis();
     const plusRecente = index.editions[0]?.date === edition.date;
-
-    $("maj").textContent = `Mis à jour à ${heureSeule(edition.generatedAt)} · ${libelleCourt(edition.date)}`;
 
     if (plusRecente && !duJour) {
       afficherBandeau("L'édition d'aujourd'hui n'est pas encore disponible. Voici la plus récente.");
@@ -266,6 +261,15 @@ async function demarrer() {
 // Service worker : app disponible hors connexion, et réception des notifications
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch((e) => console.error("Service worker :", e));
+}
+
+// Animation d'ouverture : retirée dès qu'elle est finie, ou au premier appui
+const ouverture = $("ouverture");
+if (ouverture) {
+  const retirer = () => ouverture.remove();
+  ouverture.addEventListener("animationend", (e) => e.target === ouverture && retirer());
+  ouverture.addEventListener("click", retirer);
+  setTimeout(retirer, 2100); // garde-fou : jamais plus de 2 s
 }
 
 initParametres();

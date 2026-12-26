@@ -1,6 +1,23 @@
 /* Mise en page façon fil de réseau social.
    Les couleurs viennent de colors.css (variables --fond, --texte, etc.). */
 
+/* Polices hébergées avec l'app (licence SIL OFL, voir fonts/) */
+@font-face {
+  font-family: "Figtree";
+  src: url("fonts/figtree.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("fonts/fraunces.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 * { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; }
@@ -9,7 +26,7 @@ body {
   margin: 0;
   background: var(--fond);
   color: var(--texte);
-  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  font: 16px/1.5 "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
@@ -31,10 +48,25 @@ body {
   top: 0;
   z-index: 10;
   padding: calc(env(safe-area-inset-top) + 10px) 16px 10px;
-  background: color-mix(in srgb, var(--fond) 85%, transparent);
-  -webkit-backdrop-filter: saturate(180%) blur(16px);
-  backdrop-filter: saturate(180%) blur(16px);
-  border-bottom: 1px solid var(--bordure);
+  background: color-mix(in srgb, var(--fond) 84%, transparent);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+}
+
+/* Pas de filet : un léger flou dégradé sous l'en-tête marque la limite pendant le défilement */
+.entete::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 24px;
+  pointer-events: none;
+  background: linear-gradient(color-mix(in srgb, var(--fond) 84%, transparent), transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(#000, transparent);
+  mask-image: linear-gradient(#000, transparent);
 }
 
 .entete-ligne {
@@ -44,17 +76,24 @@ body {
   gap: 12px;
 }
 
-.titre-app {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
+.titre-app { margin: 0; display: flex; align-items: center; }
+
+.logo { display: block; }
+
+/* Logo : le soleil rétrécit et regrossit doucement */
+.logo-soleil {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: logo-respire 4s ease-in-out infinite;
 }
 
-.titre-app { display: flex; align-items: center; gap: 8px; }
+@keyframes logo-respire {
+  50% { transform: scale(0.9); }
+}
 
-.logo { border-radius: 7px; }
+@media (prefers-reduced-motion: reduce) {
+  .logo-soleil { animation: none; }
+}
 
 
 .choix-edition {
@@ -67,12 +106,6 @@ body {
   border: 1px solid var(--bordure);
   border-radius: 999px;
   padding: 6px 12px;
-}
-
-.maj {
-  margin: 2px 0 0;
-  font-size: 13px;
-  color: var(--texte-doux);
 }
 
 /* Bandeaux d'information */
@@ -92,56 +125,69 @@ body {
   padding: 0;
 }
 
-.post {
-  display: flex;
-  gap: 12px;
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--bordure);
+.post { padding: 22px 16px 26px; }
+
+/* Séparateur entre articles : deux traits fins centrés, 120 px puis 72 px */
+.post + .post::before {
+  content: "";
+  display: block;
+  height: 6px;
+  margin: -22px auto 26px;
+  background:
+    linear-gradient(var(--separateur), var(--separateur)) center top / 120px 1px no-repeat,
+    linear-gradient(var(--separateur), var(--separateur)) center bottom / 72px 1px no-repeat;
 }
 
-/* Pastille du thème, à la place d'une photo de profil */
-.avatar {
-  flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 20px;
-  background: var(--fond);
-  border: 1px solid var(--bordure);
-}
-
-/* Émojis en noir et blanc : interface 100 % noir et blanc */
-.avatar, .action .icone { filter: grayscale(1); }
-
-.corps { flex: 1; min-width: 0; }
+.corps { min-width: 0; }
 
 .meta {
   display: flex;
-  align-items: baseline;
-  gap: 4px;
-  font-size: 15px;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
   color: var(--texte-doux);
   white-space: nowrap;
   overflow: hidden;
 }
 
-.theme { font-weight: 700; color: var(--texte); }
-
-.post-titre {
-  margin: 2px 0 0;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.35;
+/* Nom du thème en gris clair, précédé d'un trait de 14 px à la couleur du thème */
+.theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--texte-clair);
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
-.post-resume { margin: 4px 0 0; }
+.theme::before {
+  content: "";
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--couleur-theme, var(--jaune));
+}
+
+.theme-rouge { --couleur-theme: var(--rouge); }
+.theme-orange { --couleur-theme: var(--orange); }
+.theme-jaune { --couleur-theme: var(--jaune); }
+.theme-creme { --couleur-theme: var(--creme); }
+
+.post-titre {
+  margin: 8px 0 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+
+.post-resume { margin: 8px 0 0; color: var(--texte); }
 
 /* Image et vidéo */
 .media {
-  margin: 10px 0 0;
-  border-radius: 16px;
+  margin: 14px 0 0;
+  border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--bordure);
   background: var(--fond);
@@ -219,10 +265,11 @@ body {
 /* Barre d'actions sous chaque actu */
 .actions {
   display: flex;
-  gap: 4px;
-  margin: 6px 0 0 -10px;
+  gap: 18px;
+  margin: 10px 0 0;
 }
 
+/* Actions : texte gris souligné (Développer, sources) */
 .action {
   appearance: none;
   border: 0;
@@ -230,37 +277,20 @@ body {
   color: var(--texte-doux);
   font: inherit;
   font-size: 14px;
-  padding: 8px 10px;
-  border-radius: 999px;
+  padding: 10px 0;
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
   min-height: 40px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
 .action:hover,
-.action[aria-expanded="true"] {
-  color: var(--texte);
-  background: var(--survol);
-}
-
-.action .icone { font-size: 16px; line-height: 1; }
-
-/* Bouton Développer : contour blanc */
-.action.developper {
-  color: var(--texte);
-  border: 1px solid var(--texte);
-  padding: 6px 14px;
-  margin-left: 10px;
-  margin-right: 6px;
-}
-
-.action.developper[aria-expanded="true"] { background: var(--texte); color: var(--fond); }
+.action[aria-expanded="true"] { color: var(--texte); }
 
 
 /* Développement et sources, dépliables */
-.developpement p { margin: 8px 0 0; }
+.developpement p { margin: 10px 0 0; }
 
 /* Lien « Approfondir avec Claude » : contour blanc, comme Développer */
 .bouton-claude {
@@ -325,9 +355,9 @@ body {
 
 .param-tete { display: flex; align-items: center; gap: 8px; margin-left: -8px; }
 
-.param-tete h2 { margin: 0; font-size: 20px; }
+.param-tete h2 { margin: 0; font-family: "Fraunces", Georgia, serif; font-size: 24px; font-weight: 600; }
 
-.parametres h3 { margin: 24px 0 4px; font-size: 16px; }
+.parametres h3 { margin: 28px 0 4px; font-family: "Fraunces", Georgia, serif; font-size: 18px; font-weight: 600; }
 
 .param-aide { margin: 0 0 12px; font-size: 14px; color: var(--texte-doux); }
 
@@ -422,9 +452,25 @@ body {
 .param-erreur::before { content: "⚠︎ "; }
 
 /* Chat sous chaque actu */
-.chat { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--bordure); }
+/* Zone de discussion : carte distincte */
+.chat {
+  margin-top: 20px;
+  padding: 16px;
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 16px;
+}
 
-.chat-titre { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--texte-doux); }
+/* Petit bandeau des quatre couleurs du soleil */
+.chat-soleil {
+  width: 44px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg,
+    var(--rouge) 0 25%, var(--orange) 25% 50%, var(--jaune) 50% 75%, var(--creme) 75% 100%);
+}
+
+.chat-titre { margin: 10px 0 12px; font-family: "Fraunces", Georgia, serif; font-size: 18px; font-weight: 600; color: var(--texte); }
 
 .chat-fil { display: flex; flex-direction: column; gap: 8px; }
 
@@ -467,6 +513,7 @@ body {
   padding: 6px 6px 6px 14px;
   border: 1px solid var(--bordure);
   border-radius: 22px;
+  background: var(--fond);
 }
 
 .chat-saisie:focus-within { border-color: var(--texte); }
@@ -526,3 +573,58 @@ body {
 }
 
 .chargement { text-align: center; color: var(--texte-doux); padding: 40px 0; }
+
+/* Animation d'ouverture : le soleil et les deux traits s'étendent puis se referment, en décalé.
+   Le fil se charge derrière ; l'écran disparaît seul en moins de 2 s. */
+.ouverture {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--fond);
+  animation: ouverture-fin 0.35s ease-in 1.55s forwards;
+}
+
+.ouverture .anneau {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: soleil-cycle 1.3s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+
+.ouverture .a4 { animation-delay: 0s; }
+.ouverture .a3 { animation-delay: 0.08s; }
+.ouverture .a2 { animation-delay: 0.16s; }
+.ouverture .a1 { animation-delay: 0.24s; }
+
+/* Traits : en largeur, depuis leur centre */
+.ouverture .trait {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: trait-cycle 1.3s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+
+.ouverture .t1 { animation-delay: 0.12s; }
+.ouverture .t2 { animation-delay: 0.22s; }
+
+@keyframes soleil-cycle {
+  0% { transform: scale(0); }
+  40% { transform: scale(1.06); }
+  65% { transform: scale(0.84); }
+  100% { transform: scale(1); }
+}
+
+@keyframes trait-cycle {
+  0% { transform: scaleX(0); }
+  40% { transform: scaleX(1.06); }
+  65% { transform: scaleX(0.7); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes ouverture-fin {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ouverture { display: none; }
+}
