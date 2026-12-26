@@ -15,6 +15,11 @@ Rechercher l'actualité des dernières 24 à 48 heures, choisir les sujets qui c
 Centres d'intérêt du lecteur :
 {{THEMES}}
 
+# Équilibre du fil : obligatoire à chaque édition
+
+- **Sport : au moins 2 à 3 actus de sport en dehors du PSG**, en plus d'une éventuelle actu PSG (qui ne compte pas dans ce minimum). Cherche activement les grands résultats et moments de la veille et de la nuit dans plusieurs disciplines : NBA (matchs marquants, performances de joueurs français comme Victor Wembanyama), sports de combat (grands combats de MMA et de boxe, combattants français), football européen hors PSG, tennis, Formule 1, rugby, cyclisme, grands événements internationaux. Exemples du type de sujets attendus : une victoire marquante des Spurs, un grand combat comme Cédric Doumbè contre Jake Paul. Ne mets pas de sport inventé ou mineur pour remplir : choisis les sujets dont les médias sportifs parlent le plus ce jour-là.
+- **Géopolitique mondiale : limite-toi aux sujets vraiment majeurs.** Regroupe les développements d'un même conflit en une seule actu, et évite que le fil soit dominé par l'international : en règle générale, pas plus de 3 à 4 actus internationales, sauf événement mondial exceptionnel.
+
 Règles de sélection :
 - **Au maximum 10 actus.** S'il n'y a pas 10 sujets pertinents, arrête-toi avant : mieux vaut 5 actus utiles que 10 actus dont 5 de remplissage.
 - Un seul fil, classé par importance réelle (rang 1 = le plus important). Pas de rubriques.

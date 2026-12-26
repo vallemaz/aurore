@@ -288,6 +288,30 @@ body {
 .action:hover,
 .action[aria-expanded="true"] { color: var(--texte); }
 
+/* Développer : texte et soulignement en dégradé, aux couleurs du soleil */
+.action.developper {
+  position: relative;
+  text-decoration: none;
+  font-weight: 600;
+  color: transparent;
+  background: linear-gradient(90deg, var(--rouge), var(--orange) 35%, var(--jaune) 70%, var(--creme));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.action.developper::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--rouge), var(--orange) 35%, var(--jaune) 70%, var(--creme));
+}
+
+.action.developper:hover,
+.action.developper[aria-expanded="true"] { color: transparent; }
+
 
 /* Développement et sources, dépliables */
 .developpement p { margin: 10px 0 0; }
