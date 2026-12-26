@@ -1,15 +1,15 @@
 {
   "version": 1,
   "date": "2026-12-26",
-  "generatedAt": "2026-12-26T14:59:03+01:00",
+  "generatedAt": "2026-12-26T21:54:03+01:00",
   "items": [
     {
       "id": "ukraine-frappes-fin-treve-noel",
       "rank": 1,
       "category": "international",
       "title": "Ukraine : la Russie frappe Kiev et Zaporijjia dès la fin de la trêve de Noël",
-      "summary": "Une heure environ après l'expiration de la trêve de Noël, des missiles balistiques russes ont frappé Kiev, où un site d'infrastructure a été touché : coupures d'eau et plus de 3 000 immeubles sans chauffage. Un mort et 14 blessés à Kiev, une morte à Zaporijjia.",
-      "details": "Dans la nuit du vendredi 25 au samedi 26 décembre, la Russie a repris ses frappes environ une heure après la fin de la trêve de Noël, selon franceinfo (avec l'AFP). Cette trêve, négociée sous la médiation de Donald Trump, était la première de trois trêves des fêtes ; les deux suivantes sont prévues du 31 décembre au 2 janvier et du 6 au 8 janvier. Les deux camps avaient dénoncé des violations pendant la trêve.\n\nÀ Kiev, des missiles balistiques ont touché la capitale. Le maire Vitali Klitschko a indiqué qu'un site d'« infrastructure » avait été frappé, provoquant des coupures d'eau dans une grande partie de la ville. Selon le dernier bilan de franceinfo, une personne est morte à l'hôpital et 14 autres ont été blessées, dont quatre grièvement ; un premier bilan de l'administration militaire de la ville faisait état de 11 blessés. Le président Volodymyr Zelensky a déclaré que plus de 3 000 immeubles d'habitation de Kiev étaient privés de chauffage.\n\nMoscou a confirmé l'attaque sur Kiev et affirme avoir visé une centrale thermique qui alimente des sites de production militaire.\n\nÀ Zaporijjia, une femme âgée a été tuée et quatre personnes blessées lorsqu'un immeuble d'habitation a été touché. Les autorités de Vinnytsia ont signalé des frappes nocturnes ; l'Ukraine dit qu'Odessa et Ternopil ont aussi été visées, un drone russe ayant en partie détruit un immeuble de grande hauteur à Ternopil.\n\nCes frappes interviennent trois jours après une attaque massive russe sur l'Ukraine, la veille de la trêve.",
+      "summary": "Environ une heure après l'expiration de la trêve de Noël, la Russie a tiré des missiles balistiques sur Kiev et frappé Zaporijjia. Zelensky craint une attaque de grande ampleur avant le Nouvel An.",
+      "details": "Dans la nuit du 25 au 26 décembre, environ une heure après la fin de la trêve de Noël obtenue sous médiation de Donald Trump et marquée par des violations des deux côtés, la Russie a tiré des missiles balistiques sur Kiev. Le maire, Vitali Klitschko, fait état d'une personne morte à l'hôpital et de 14 blessés, dont quatre grièvement ; un premier bilan de l'administration militaire donnait 11 blessés. Les sources divergent donc légèrement sur le nombre de blessés, et le titre de franceinfo évoque au moins deux morts quand le corps du texte en cite au moins un.\n\nSelon Volodymyr Zelensky, plus de 3 000 immeubles d'habitation sont privés de chauffage. Klitschko signale aussi des coupures d'eau dans une grande partie de la ville après qu'une infrastructure a été touchée. La Russie affirme avoir visé une centrale thermique qui alimente des sites de production militaire. À Zaporijjia, une femme âgée a été tuée et quatre personnes blessées quand un immeuble résidentiel a été touché. L'Ukraine signale d'autres attaques sur Odessa, Ternopil et Vinnytsia.\n\nZelensky avertit qu'« une attaque de grande ampleur pourrait avoir lieu quelques jours avant le Nouvel An » et appelle Moscou à la désescalade. Deux autres trêves ont été convenues : du 31 décembre au 2 janvier et du 6 au 8 janvier (Noël orthodoxe). Leur solidité reste incertaine au vu des violations de la première.\n\nDans le même dossier, la Finlande a abattu le 23 décembre, en son centre, un engin que les autorités décrivent comme un missile de croisière russe Kh-101 tiré depuis un avion. Le président Alexander Stubb ne voit pas de raison de penser à une attaque délibérée. Le Kremlin refuse de commenter ; son porte-parole Dmitri Peskov a dit que le missile « aurait pu venir de n'importe où » et a mis en cause des drones ukrainiens. L'OTAN a exprimé sa solidarité avec Helsinki.",
       "publishedAt": "2026-12-26T07:16:00+01:00",
       "sensitive": true,
       "sources": [
@@ -20,6 +20,14 @@
         {
           "name": "Presse Évasion",
           "url": "https://www.presse-evasion.fr/article/revue-presse-26-12-2026"
+        },
+        {
+          "name": "franceinfo (Finlande)",
+          "url": "https://www.franceinfo.fr/monde/russie/finlande-un-missile-de-croisiere-russe-kh-101-a-ete-abattu-en-plein-c-ur-du-pays_8345000.html"
+        },
+        {
+          "name": "Al Jazeera (Finlande)",
+          "url": "https://aljazeera.com/news/2026/12/24/finland-shoots-down-flying-object-probes-suspected-airspace-violation"
         }
       ],
       "image": {
@@ -28,98 +36,142 @@
       }
     },
     {
-      "id": "finlande-missile-kh-101",
+      "id": "cuba-navire-guerre-us-pressions",
       "rank": 2,
       "category": "international",
-      "title": "Finlande : l'engin abattu serait un missile de croisière russe Kh-101, Moscou renvoie vers l'Ukraine",
-      "summary": "Selon les enquêteurs finlandais cités par franceinfo, l'objet abattu mercredi est un missile Kh-101 tiré depuis un avion. Le président Stubb écarte une cible délibérée ; le Kremlin refuse de commenter et évoque des drones ukrainiens.",
-      "details": "Nouveau par rapport à la veille : l'identification se précise. Le mercredi 23 décembre, un engin avait été abattu dans le centre de la Finlande après avoir été poursuivi pendant 35 minutes par des avions de chasse. Selon franceinfo (26 décembre), le chef des gardes-frontières finlandais indique que les constatations permettent de confirmer un missile de croisière russe Kh-101 tiré depuis un avion.\n\nLe média public finlandais Yle, dont la page du 25 décembre est plus prudente, rapporte que le président Alexander Stubb parle d'un missile de croisière « vraisemblablement » russe. Une légende de photo y désigne un Kh-101, et le garde-frontière a pris contact avec la partie russe pour obtenir des précisions. Il y a donc une nuance : la confirmation ferme du type de missile repose sur franceinfo, tandis que Yle emploie le conditionnel pour l'origine.\n\nAlexander Stubb a dit qu'il n'y avait aucune raison de penser que la Finlande était visée délibérément et qu'elle ne faisait pas face à une menace militaire directe à ce stade. Selon Yle, trois sources militaires jugent difficile de savoir si le tir était volontaire ou accidentel.\n\nLe Kremlin, par la voix de Dmitri Peskov, n'a pas commenté le missile lui-même ; le 25 décembre, il a affirmé qu'il pouvait venir de n'importe où et évoqué les drones ukrainiens survolant la Russie, sans preuve dans l'article. Le secrétaire général de l'OTAN, Mark Rutte, a exprimé sa « totale solidarité » avec la Finlande et annoncé un renforcement de la défense du flanc est. La Finlande, membre de l'OTAN depuis environ deux ans, partage environ 1 300 km de frontière avec la Russie. Yle fait aussi état d'un appareil de l'armée de l'air russe soupçonné d'avoir violé l'espace aérien finlandais.",
-      "publishedAt": "2026-12-26T08:55:00+01:00",
+      "title": "Cuba : un navire de guerre américain longe la côte, La Havane se dit prête à résister",
+      "summary": "L'USS Hershel Williams, avec quatre hélicoptères de combat, longe l'est de l'île. Trump dit qu'il décidera dans quelques semaines ; la Chine demande l'arrêt des menaces et Díaz-Canel promet une résistance.",
+      "details": "Selon France 2, les États-Unis accentuent la pression sur Cuba : le navire USS Hershel Williams, qui transporte quatre hélicoptères de combat, longe la côte à l'est de l'île. Un navire hôpital serait aussi en route, officiellement vers le Panama, et des avions de ravitaillement affluent vers la Floride.\n\nDonald Trump entretient le flou sur ses intentions, affirme qu'il décidera dans quelques semaines et qualifie Cuba de « pays défaillant ». Washington a alourdi les sanctions depuis un an et instauré un blocus pétrolier. Le président cubain Miguel Díaz-Canel assure que la préparation du pays est « intensive » et vise à transformer chaque champ de bataille en enfer pour tout envahisseur. La Chine demande aux États-Unis de cesser immédiatement leurs menaces.\n\nLe site CubaHeadlines, qui s'appuie sur des comptes de suivi des mouvements militaires, rapporte que les autorités américaines n'ont pas confirmé le rôle des navires ni leur but, et distingue des préparatifs militaires, notamment autour de la base de Guantánamo, de l'existence d'un ordre présidentiel d'intervenir. Ces localisations ne sont pas confirmées par la marine américaine.",
+      "publishedAt": "2026-12-26T21:43:00+01:00",
       "sensitive": true,
       "sources": [
         {
           "name": "franceinfo",
-          "url": "https://www.franceinfo.fr/monde/russie/finlande-un-missile-de-croisiere-russe-kh-101-a-ete-abattu-en-plein-c-ur-du-pays_8345000.html"
+          "url": "https://www.franceinfo.fr/monde/cuba/notre-preparation-a-ete-intensive-alors-que-la-pression-americaine-s-intensifie-cuba-se-dit-pret-a-resister_8345492.html"
         },
         {
-          "name": "Yle",
-          "url": "https://yle.fi/a/74-20185395"
+          "name": "CubaHeadlines",
+          "url": "https://www.cubaheadlines.com/articles/349087"
+        },
+        {
+          "name": "CubaHeadlines",
+          "url": "https://www.cubaheadlines.com/articles/348853"
         }
       ],
       "image": {
-        "url": "https://www.franceinfo.fr/pictures/epr6hopQVSMdxIvPZ0gcPdsBG1I/4x0:1444x810/1500x843/2026/12/26/6b2f727156156464756144.jpg",
+        "url": "https://www.franceinfo.fr/pictures/55nWUkEWwymYIllUcwXblc5xPMA/0x26:1203x702/1500x843/2026/12/26/6b3025cc0df2e947013835.jpg",
         "credit": "franceinfo"
       }
     },
     {
-      "id": "cuba-navire-guerre-us-pressions",
+      "id": "liban-hezbollah-bloque-aeroport-beyrouth",
       "rank": 3,
       "category": "international",
-      "title": "Cuba : un navire de guerre américain aperçu au large, la Chine demande l'arrêt des menaces",
-      "summary": "Un navire amphibie américain avec des hélicoptères a été filmé près de Cuba le soir de Noël. Pékin exige l'arrêt des menaces d'intervention, et Trinidad-et-Tobago réduit ses liens avec La Havane. Trump a dit décider dans les semaines à venir d'une éventuelle action.",
-      "details": "Ce qui est nouveau : le soir de Noël, des passagers du paquebot Volendam ont aperçu l'USS Hershel « Woody » Williams, navire expéditionnaire de l'US Navy, à quelques kilomètres de Cuba, avec plusieurs hélicoptères militaires sur le pont. Un passager a filmé la scène ; selon Euronews, Reuters et des blogs spécialisés ont confirmé la position du navire grâce aux données de suivi maritime. Le Commandement Sud américain avait annoncé le 22 décembre des exercices dans les Caraïbes, près de Guantánamo, couvrant l'interdiction maritime, la récupération de personnel et l'évacuation sanitaire. L'AP rapportait que l'administration prévoit d'envoyer du personnel et du matériel à Guantánamo, ce que un responsable américain dit sans lien nécessaire avec une opération contre le gouvernement cubain.\n\nLe 25 décembre, le porte-parole de la diplomatie chinoise, Guo Jiakun, a demandé aux États-Unis de cesser « immédiatement » leurs menaces d'intervention militaire et de lever le blocus et les sanctions, disant vouloir continuer à soutenir Cuba. Le même jour, Trinidad-et-Tobago a réduit ses relations diplomatiques avec Cuba en retirant son personnel, tout en maintenant les relations consulaires, après la décision similaire de la Colombie, selon Euronews.\n\nRappel du contexte : dans un entretien à NBC le 24 décembre, Donald Trump n'a pas exclu une action militaire et a dit que son administration déciderait « dans les prochaines semaines ». Le président cubain Miguel Díaz-Canel a averti que toute attaque se heurterait à « l'enfer sur terre ». Depuis janvier 2026, Washington impose à Cuba un blocus pétrolier quasi total, après le retrait de Nicolás Maduro du pouvoir au Venezuela, allié majeur de La Havane.",
-      "publishedAt": "2026-12-26T09:56:00+01:00",
+      "title": "Liban : le Hezbollah bloque les accès à l'aéroport de Beyrouth",
+      "summary": "Des partisans du Hezbollah ont coupé les routes de l'aéroport pour protester contre la saisine d'une juridiction d'exception après la saisie d'explosifs. Le président Aoun juge la situation « inacceptable ».",
+      "details": "Samedi 26 décembre, après une courte pause pour Noël, des partisans du Hezbollah ont bloqué toutes les routes menant à l'aéroport de Beyrouth à la mi-journée, selon franceinfo. Des pneus ont brûlé et des voyageurs ont dû finir le trajet à pied. Des accrochages avaient eu lieu dans la nuit près du Grand Sérail, siège du gouvernement.\n\nLe mouvement proteste contre la décision du gouvernement de saisir la plus haute juridiction pénale d'exception après la saisie d'une demi-tonne d'explosifs appartenant au Hezbollah, qu'il dit destinée à sa lutte contre Israël, dont les forces occupent encore une partie du sud du Liban. Le bras de fer porte sur le contrôle des armes du mouvement. Des blocages similaires avaient déjà eu lieu le 23 décembre.\n\nLe trafic aérien est resté peu affecté samedi (une liaison vers Doha annulée), mais Swiss et Lufthansa ont supprimé plusieurs vols prévus tôt dimanche, citant des restrictions aéroportuaires. Le président Joseph Aoun appelle le Hezbollah à la raison, se dit ouvert au dialogue sans condition préalable mais juge les décisions du gouvernement « irrévocables ».",
+      "publishedAt": "2026-12-26T16:37:00+01:00",
       "sensitive": true,
       "sources": [
         {
-          "name": "Euronews",
-          "url": "https://fr.euronews.com/2026/12/26/au-large-de-cuba-un-navire-de-guerre-americain-surprend-des-croisieristes"
+          "name": "franceinfo",
+          "url": "https://www.franceinfo.fr/monde/proche-orient/liban/le-hezbollah-bloque-les-acces-a-l-aeroport-de-beyrouth-apres-une-treve-a-noel-pour-protester-contre-une-decision-du-gouvernement-libanais_8345276.html"
         },
         {
-          "name": "franceinfo",
-          "url": "https://www.franceinfo.fr/monde/cuba/la-chine-appelle-les-etats-unis-a-cesser-leurs-menaces-de-recours-a-la-force-contre-cuba_8344355.html"
+          "name": "DH (dépêches)",
+          "url": "https://www.dhnet.be/actu/dernieres-depeches/2026/12/23/liban-la-mobilisation-du-hezbollah-sintensifie-routes-bloquees-et-fumees-a-beyrouth-MG6VF4WP7NF5FKFYDN7OQT7XMM/"
         }
       ],
       "image": {
-        "url": "https://images.euronews.com/articles/stories/10/04/88/01/1200x675_cmsv2_9d6cb417-8deb-577c-aaea-a6ae32d2d4fe-10048801.jpg",
-        "credit": "Euronews"
+        "url": "https://www.franceinfo.fr/pictures/NDx-GhBdkuX3f1P-ANs6WVQgDcE/0x534:5413x3578/1500x843/2026/12/26/6b2fdeff39b8a119734819.jpg",
+        "credit": "franceinfo"
       }
     },
     {
-      "id": "etats-unis-intemperies-noel",
+      "id": "rdc-ebola-7000-morts",
       "rank": 4,
       "category": "international",
-      "title": "États-Unis : tempêtes de neige et pluies paralysent le pays pendant les fêtes",
-      "summary": "Neige à l'Ouest, fortes pluies à l'Est : en trois jours, près de 90 000 vols ont été retardés et 10 000 annulés. Environ 250 000 foyers étaient sans électricité le 25 décembre ; le retour à la normale pourrait aller jusqu'à dimanche.",
-      "details": "Selon franceinfo, le pays est coupé en deux pendant les fêtes de Noël : l'Est subit de fortes pluies, l'Ouest une violente tempête de neige, avec jusqu'à 60 cm en 24 heures par endroits.\n\nDans les airs, près de 90 000 vols ont été retardés et 10 000 annulés en trois jours. À l'aéroport de Minneapolis, un avion a dérapé et reste bloqué. Euronews avait relevé le 25 décembre des centaines d'annulations de vols liées à la tempête hivernale.\n\nDans le Maine, des vents violents et de fortes pluies ont perturbé le trafic aérien le soir du 24 décembre. En Alabama, plus de 25 cm de pluie sont tombés en une journée : une conduite d'eau a cédé et une route s'est effondrée.\n\nLe 25 décembre, près de 250 000 foyers étaient privés d'électricité. Le retour à la normale pourrait prendre jusqu'à dimanche dans certaines zones.",
-      "publishedAt": "2026-12-26T09:46:00+01:00",
+      "title": "RD Congo : l'épidémie d'Ebola dépasse les 7 000 morts",
+      "summary": "Selon les autorités sanitaires congolaises, l'épidémie a fait 7 021 morts pour 13 946 cas confirmés, soit la plus meurtrière de l'histoire du pays.",
+      "details": "D'après des données des autorités de santé congolaises consultées par l'AFP le 26 décembre, l'épidémie d'Ebola en RD Congo a fait 7 021 morts pour 13 946 cas confirmés, soit une létalité d'environ 50 %. Officiellement déclarée à la mi-mai après plusieurs semaines de retard, elle est devenue en quelques mois la plus meurtrière de l'histoire du pays.\n\nHuit provinces ont été touchées, surtout l'Ituri et le Nord-Kivu, où opèrent de nombreux groupes armés. À la mi-décembre, le bilan était d'environ 6 500 morts pour plus de 13 000 cas, ce qui montre la progression récente. L'OMS note des « signes positifs » dans quatre autres provinces qui n'ont plus enregistré de cas depuis 42 jours, seuil à partir duquel une zone est considérée comme exempte du virus. Son directeur général, Tedros Adhanom Ghebreyesus, insiste sur la vigilance pour éviter une résurgence.",
+      "publishedAt": "2026-12-26T20:18:00+01:00",
+      "sensitive": true,
+      "sources": [
+        {
+          "name": "franceinfo (AFP)",
+          "url": "https://www.franceinfo.fr/sante/maladie/ebola/l-epidemie-d-ebola-a-fait-plus-de-7-000-morts-en-republique-democratique-du-congo_8345450.html"
+        },
+        {
+          "name": "Hespress",
+          "url": "https://fr.hespress.com/500014-epidemie-debola-en-rdc-plus-de-6-490-deces-sur-13-037-cas-confirmes.html"
+        }
+      ],
+      "image": {
+        "url": "https://www.franceinfo.fr/pictures/xb-8nyhPW-2X40b7PUeTgKjjqcA/0x300:5760x3540/1500x843/2026/12/26/6b301246305b9958978844.jpg",
+        "credit": "franceinfo (AFP)"
+      }
+    },
+    {
+      "id": "nba-wembanyama-spurs-knicks-noel",
+      "rank": 5,
+      "category": "sport",
+      "title": "NBA : Wembanyama (41 points) offre aux Spurs la revanche contre les Knicks à Noël",
+      "summary": "San Antonio s'impose 93-91 à New York, dans le remake de la finale NBA. Victor Wembanyama marque 41 points et 13 rebonds, dont 18 points dans le dernier quart-temps.",
+      "details": "Le soir de Noël, au Madison Square Garden, les Spurs ont battu les Knicks 93-91 en match de saison régulière, pour leur première rencontre depuis la finale NBA perdue 4-1 en juin. Victor Wembanyama a terminé avec 41 points, 13 rebonds, 2 interceptions et 2 contres, dont 18 points dans le dernier quart-temps et 12 des 14 derniers points de son équipe. Il a réussi 19 lancers francs sur 22.\n\nSan Antonio menait de 16 points avant que New York ne revienne à 79-79 à environ trois minutes de la fin. Un jeu à quatre points de Wembanyama, sur faute de Karl-Anthony Towns (exclu pour six fautes), a donné l'avantage 85-80 aux Spurs. Jalen Brunson a inscrit 32 points pour les Knicks. Wembanyama s'est tordu la cheville sans gravité, selon franceinfo.\n\nSelon l'AP, il est le premier joueur à signer plusieurs matchs à 40 points un jour de Noël et le plus jeune à y parvenir. Les Spurs affichent 27 victoires pour 6 défaites, le meilleur bilan de la ligue ; les Knicks sont à 15-16 après une quatrième défaite de suite.",
+      "publishedAt": "2026-12-25T21:14:00+01:00",
       "sensitive": false,
       "sources": [
         {
           "name": "franceinfo",
-          "url": "https://www.franceinfo.fr/monde/usa/etats-unis-de-fortes-intemperies-paralysent-le-pays_8345027.html"
+          "url": "https://www.franceinfo.fr/sports/basket/nba/les-spurs-de-victor-wembanyama-s-imposent-face-aux-new-york-knicks-dans-le-remake-des-finales-nba_8344646.html"
         },
         {
-          "name": "Euronews",
-          "url": "https://fr.euronews.com/video/2026/12/26/linfo-du-jour-26-decembre-2026-mi-journee"
+          "name": "NBA.com (AP)",
+          "url": "https://www.nba.com/news/victor-wembanyama-uses-another-huge-game-on-christmas-day-to-make-sure-the-spurs-finish-the-knicks-this-time"
         }
       ],
       "image": {
-        "url": "https://www.franceinfo.fr/pictures/VV4A_lTDCMvEKskFzy9J6KxcWDM/13x0:1449x808/1500x843/2026/12/26/6b2f7e67c0d35934782084.jpg",
+        "url": "https://www.franceinfo.fr/pictures/xcDYEy7tGwUhnKljH448J2mFTAs/0x0:1200x675/1500x843/2026/12/25/6b2ed1b0c592c488199985.jpg",
         "credit": "franceinfo"
       }
     },
     {
       "id": "iss-deuxieme-sortie-spatiale-refroidissement",
-      "rank": 5,
+      "rank": 6,
       "category": "sciences",
       "title": "ISS : nouvelle sortie spatiale dimanche pour réparer le circuit de refroidissement",
-      "summary": "Joshua Kutryk et Anil Menon sortiront à nouveau dimanche 27 décembre à 13 h 30 (heure de Paris) pour remplacer un module de pompe défaillant. L'équipage de sept personnes n'est pas en danger ; une troisième sortie reste possible.",
-      "details": "Un circuit de refroidissement externe de la Station spatiale internationale est tombé en panne lundi 21 décembre. La NASA précise que les sept membres d'équipage sont en sécurité et que le second circuit externe fonctionne normalement.\n\nLors de la première sortie, le soir de Noël (6 h 20), Anil Menon (NASA) et Joshua Kutryk (Agence spatiale canadienne) ont retiré deux des quatre raccords de fluide (ammoniac) du module de pompe défaillant et débranché trois des cinq connecteurs électriques. Un dispositif de positionnement coincé a empêché le retrait du troisième raccord ; le quatrième n'a pas été tenté.\n\nDimanche, selon franceinfo, les deux astronautes tenteront de finir de retirer les conduites, d'installer le module de rechange, de le boulonner et de reconnecter les circuits de fluide et les câbles électriques. La sortie sera diffusée en direct sur NASA.gov. La NASA prévoit une ou plusieurs sorties supplémentaires si nécessaire, et une troisième sortie peut être programmée.\n\nLa station doit être retirée du service d'ici 2030.",
+      "summary": "Joshua Kutryk et Anil Menon sortiront dimanche 27 décembre à 13 h 30 (heure de Paris) pour remplacer un module de refroidissement externe en panne. L'équipage de sept personnes est en sécurité.",
+      "details": "Le Canadien Joshua Kutryk et l'Américain Anil Menon effectueront une sortie spatiale dimanche 27 décembre à partir de 13 h 30, heure de Paris, pour remplacer un circuit de refroidissement externe tombé en panne lundi, qui évite la surchauffe de l'électronique de la station. La NASA assure que les sept membres d'équipage sont en sécurité et qu'une seconde boucle de refroidissement fonctionne normalement. La sortie sera diffusée en direct sur le site de la NASA.\n\nLa veille de Noël, les astronautes avaient déconnecté deux conduites mais un dispositif de fixation bloqué les avait empêchés de terminer. Dimanche, ils doivent finir la déconnexion, placer le module défectueux en stockage temporaire, installer le module de rechange, le boulonner et reconnecter conduites de fluide et câbles électriques. Une troisième sortie sera programmée si nécessaire.",
       "publishedAt": "2026-12-26T11:48:00+01:00",
       "sensitive": false,
       "sources": [
         {
-          "name": "franceinfo",
+          "name": "franceinfo (AFP)",
           "url": "https://www.franceinfo.fr/sciences/astronomie/nouvelle-sortie-spatiale-de-deux-astronautes-de-l-iss-dimanche-pour-effectuer-une-reparation_8345072.html"
-        },
-        {
-          "name": "NASA",
-          "url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/"
         }
       ],
       "image": {
         "url": "https://www.franceinfo.fr/pictures/XjxKZS53fXYaf85GP6TWTzUImVk/0x0:2560x1440/1500x843/2026/12/26/6b2f9a202f22c190186670.jpg",
+        "credit": "franceinfo (AFP)"
+      }
+    },
+    {
+      "id": "nba-lebron-bronny-sixers-lakers",
+      "rank": 7,
+      "category": "sport",
+      "title": "NBA : LeBron James joue contre son fils Bronny, une première pour un père, et les Sixers battent les Lakers",
+      "summary": "Le jour de Noël, Philadelphie s'impose 126-104 à Los Angeles. LeBron James (24 points, 12 rebonds) affronte Bronny, entré en fin de match. Luka Dončić n'a pas joué.",
+      "details": "Le 25 décembre 2026 à Los Angeles, les Sixers ont battu les Lakers 126-104. LeBron James, 41 ans, a inscrit 24 points et pris 12 rebonds. Son fils aîné Bronny, des Lakers, est entré en fin de quatrième quart-temps : c'est la première fois en NBA qu'un père joue contre son fils.\n\nLuka Dončić, blessé à la cuisse et grippé, n'a pas joué pour les Lakers.",
+      "publishedAt": "2026-12-26T10:41:00+01:00",
+      "sensitive": false,
+      "sources": [
+        {
+          "name": "franceinfo",
+          "url": "https://www.franceinfo.fr/sports/basket/nba/lebron-james-devient-le-premier-pere-a-jouer-contre-son-fils-en-nba-lors-de-la-victoire-des-sixers-contre-les-lakers_8345048.html"
+        }
+      ],
+      "image": {
+        "url": "https://www.franceinfo.fr/pictures/Sue_NkYH7TkRMxjeLeVQL8oJcMM/0x221:961x762/1500x843/2026/12/26/6b2f862580f1e596538009.jpg",
         "credit": "franceinfo"
       }
     }
