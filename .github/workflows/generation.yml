@@ -36,6 +36,7 @@ jobs:
       contents: write   # enregistrer la nouvelle édition dans le dépôt
     outputs:
       titres: ${{ steps.titres.outputs.titres }}
+      nouveaux: ${{ steps.titres.outputs.nouveaux }}
     steps:
       - uses: actions/checkout@v7
 
@@ -97,6 +98,15 @@ jobs:
       - name: Vérifier l'édition
         run: node scripts/validate.mjs sortie/edition.json
 
+      - name: Noter les sujets déjà publiés aujourd'hui
+        run: |
+          node -e '
+            const fs = require("fs");
+            const f = "site/editions/" + require("./sortie/edition.json").date + ".json";
+            const ids = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")).items.map(a => a.id) : [];
+            fs.writeFileSync("sortie/anciens.json", JSON.stringify(ids));
+          '
+
       - name: Ranger l'édition dans les archives
         run: node scripts/publish.mjs sortie/edition.json site
 
@@ -112,6 +122,7 @@ jobs:
         id: titres
         run: |
           echo "titres=$(node -e 'const e=require("./sortie/edition.json");process.stdout.write(JSON.stringify(e.items.slice(0,3).map(a=>a.title)))')" >> "$GITHUB_OUTPUT"
+          echo "nouveaux=$(node -e 'const e=require("./sortie/edition.json");const a=new Set(require("./sortie/anciens.json"));process.stdout.write(JSON.stringify(e.items.filter(x=>!a.has(x.id)).map(x=>x.title)))')" >> "$GITHUB_OUTPUT"
 
   publier:
     needs: generer
@@ -122,9 +133,9 @@ jobs:
     uses: ./.github/workflows/deploy.yml
 
   # la notification à 9 h (semaine) / 11 h (week-end), avec l'actu la plus importante
+  # Après une réactualisation : notification immédiate avec le nombre de nouveaux sujets
   notifier:
     needs: [generer, publier]
-    if: ${{ !inputs.actualisation }}
     runs-on: ubuntu-latest
     timeout-minutes: 200
     steps:
@@ -140,13 +151,14 @@ jobs:
         env:
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           PUSH_SUBSCRIPTION: ${{ secrets.PUSH_SUBSCRIPTION }}
-          TITRES: ${{ needs.generer.outputs.titres }}
-        run: node scripts/notify.mjs edition
+          TITRES: ${{ inputs.actualisation && needs.generer.outputs.nouveaux || needs.generer.outputs.titres }}
+          TYPE: ${{ inputs.actualisation && 'actualisation' || 'edition' }}
+        run: node scripts/notify.mjs "$TYPE"
 
   # Si quelque chose a échoué : l'édition précédente reste en ligne, et tu es prévenu
   alerte:
     needs: [generer, publier]
-    if: ${{ failure() && !inputs.actualisation }}
+    if: ${{ failure() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -159,4 +171,5 @@ jobs:
         env:
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           PUSH_SUBSCRIPTION: ${{ secrets.PUSH_SUBSCRIPTION }}
-        run: node scripts/notify.mjs echec
+          TYPE: ${{ inputs.actualisation && 'echec-actualisation' || 'echec' }}
+        run: node scripts/notify.mjs "$TYPE"

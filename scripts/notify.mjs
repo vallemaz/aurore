@@ -1,5 +1,7 @@
 // Envoie une notification à ton iPhone.
-//   node scripts/notify.mjs edition   → « Actualités du jour » + le titre de l'actu n°1 (variable TITRES, liste JSON)
+//   node scripts/notify.mjs edition        → « Daily News » + le titre de l'actu n°1 (variable TITRES, liste JSON)
+//   node scripts/notify.mjs actualisation  → fin d'une réactualisation : nombre de nouveaux sujets (TITRES = leurs titres)
+//   node scripts/notify.mjs echec-actualisation → la réactualisation a échoué
 //   node scripts/notify.mjs echec     → alerte : l'édition du matin n'a pas pu être préparée
 //   node scripts/notify.mjs test      → notification de test
 // Secrets lus dans les variables d'environnement : VAPID_PRIVATE_KEY et PUSH_SUBSCRIPTION.
@@ -22,6 +24,17 @@ export function contenu(type, titres = []) {
       title: "Daily News",
       body: premiere ? raccourcir(premiere.trim()) : "Ton édition du jour est prête.",
     };
+  }
+  if (type === "actualisation") {
+    const nouveaux = titres.filter((t) => typeof t === "string" && t.trim()).map((t) => raccourcir(t.trim()));
+    const n = nouveaux.length;
+    return {
+      title: "Daily News",
+      body: n === 0 ? "Recherche terminée : aucun nouveau sujet pour le moment." : n === 1 ? `1 nouveau sujet : ${nouveaux[0]}` : `${n} nouveaux sujets, dont : ${nouveaux[0]}`,
+    };
+  }
+  if (type === "echec-actualisation") {
+    return { title: "Daily News", body: "⚠️ La recherche n'a pas abouti. L'édition actuelle est conservée." };
   }
   if (type === "echec") {
     return {

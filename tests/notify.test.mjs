@@ -20,6 +20,14 @@ test("la notification reste largement sous la limite de 4 Ko d'Apple", () => {
   assert.ok(Buffer.byteLength(JSON.stringify(c)) < 1000);
 });
 
+test("fin de réactualisation : nombre de nouveaux sujets et le premier titre", () => {
+  assert.equal(contenu("actualisation", []).body, "Recherche terminée : aucun nouveau sujet pour le moment.");
+  assert.equal(contenu("actualisation", ["Les Spurs s'imposent"]).body, "1 nouveau sujet : Les Spurs s'imposent");
+  assert.equal(contenu("actualisation", ["A", "B", "C"]).body, "3 nouveaux sujets, dont : A");
+  assert.equal(contenu("actualisation", ["A"]).title, "Daily News");
+  assert.match(contenu("echec-actualisation").body, /conservée/);
+});
+
 test("alerte d'échec et test", () => {
   assert.match(contenu("echec").body, /l'édition précédente reste affichée/i);
   assert.match(contenu("test").body, /Test réussi/);
