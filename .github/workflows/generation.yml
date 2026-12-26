@@ -1,0 +1,102 @@
+# Robot du matin : Claude prépare l'édition, elle est vérifiée puis publiée.
+# Semaine : génération vers 7 h 50, notification à 9 h. Week-end : 9 h 50 et 11 h (heure de Paris).
+name: Génération
+
+on:
+  schedule:
+    # Lancement 10 minutes avant l'heure ronde : GitHub prévient que les heures pile sont encombrées
+    - cron: "50 7 * * 1-5"
+      timezone: "Europe/Paris"
+    - cron: "50 9 * * 0,6"
+      timezone: "Europe/Paris"
+  workflow_dispatch:
+    inputs:
+      attendre:
+        description: "Attendre 9 h / 11 h avant de notifier (sinon notification immédiate)"
+        type: boolean
+        default: false
+
+# Jamais deux générations en même temps
+concurrency:
+  group: generation
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  generer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write   # enregistrer la nouvelle édition dans le dépôt
+    outputs:
+      titres: ${{ steps.titres.outputs.titres }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Préparer les consignes du jour
+        id: consignes
+        run: |
+          mkdir -p sortie
+          node scripts/prompt.mjs sortie/edition.json > sortie/consignes.txt
+          {
+            echo "texte<<FIN_CONSIGNES_AURORE"
+            cat sortie/consignes.txt
+            echo
+            echo "FIN_CONSIGNES_AURORE"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Claude prépare l'édition
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: ${{ steps.consignes.outputs.texte }}
+          # Sécurité :
+          #  --tools          seuls ces 3 outils existent pour Claude (pas de shell, pas de lecture de fichiers)
+          #  --allowedTools   écriture autorisée uniquement dans sortie/edition.json
+          #  dontAsk          tout le reste est refusé automatiquement
+          claude_args: |
+            --tools "WebSearch,WebFetch,Write"
+            --allowedTools "WebSearch,WebFetch,Edit(./sortie/edition.json)"
+            --permission-mode dontAsk
+            --max-turns 80
+          # NE JAMAIS activer : dépôt public, tout le détail serait lisible dans les journaux
+          show_full_output: false
+
+      - name: Ajouter les images des sources
+        run: node scripts/images.mjs sortie/edition.json
+
+      - name: Vérifier l'édition
+        run: node scripts/validate.mjs sortie/edition.json
+
+      - name: Ranger l'édition dans les archives
+        run: node scripts/publish.mjs sortie/edition.json site
+
+      - name: Enregistrer dans le dépôt
+        run: |
+          git config user.name "aurore-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/editions
+          git commit -m "Édition du $(node -p "require('./sortie/edition.json').date")"
+          git push
+
+      - name: Titres pour la notification
+        id: titres
+        run: |
+          echo "titres=$(node -e 'const e=require("./sortie/edition.json");process.stdout.write(JSON.stringify(e.items.slice(0,3).map(a=>a.title)))')" >> "$GITHUB_OUTPUT"
+
+  publier:
+    needs: generer
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
+
+  # La notification « Actualités du jour » sera ajoutée ici à l'étape 7.
