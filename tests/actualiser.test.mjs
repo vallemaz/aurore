@@ -65,7 +65,7 @@ test("/actualiser : code obligatoire, lance le robot avec le mode actualisation"
   assert.equal(r.headers.get("Access-Control-Allow-Origin"), "https://vallemaz.github.io");
   const envoi = appels.find((a) => a.url.endsWith("/dispatches"));
   assert.match(envoi.url, /repos\/vallemaz\/aurore\/actions\/workflows\/generation\.yml\/dispatches$/);
-  assert.deepEqual(JSON.parse(envoi.o.body), { ref: "main", inputs: { actualisation: true } });
+  assert.deepEqual(JSON.parse(envoi.o.body), { ref: "main", inputs: { actualisation: "true" } });
   assert.equal(envoi.o.headers.Authorization, "Bearer jeton");
 });
 

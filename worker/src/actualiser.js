@@ -64,7 +64,7 @@ export async function actualiser(requete, env, json) {
 
   const r = await appelGithub(env, "/dispatches", {
     method: "POST",
-    body: JSON.stringify({ ref: "main", inputs: { actualisation: true } }),
+    body: JSON.stringify({ ref: "main", inputs: { actualisation: "true" } }),
   });
   if (r.status !== 204) return json({ erreur: "Impossible de lancer la recherche (GitHub a refusé)." }, 502);
   return json({ lance: true, etat: "en_attente", depuis: new Date().toISOString() }, 202);

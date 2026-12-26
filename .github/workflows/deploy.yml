@@ -28,6 +28,11 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm test
+      - name: Vérifier que les fichiers des robots sont valides
+        run: |
+          for f in .github/workflows/*.yml; do
+            ruby -ryaml -e 'YAML.load_file(ARGV[0])' "$f" && echo "✓ $f"
+          done
 
   publier:
     needs: tests

@@ -48,14 +48,14 @@ jobs:
         run: |
           mkdir -p sortie
           node scripts/prompt.mjs sortie/edition.json > sortie/consignes.txt
-        env:
-          ACTUALISATION: ${{ inputs.actualisation && '1' || '' }}
           {
             echo "texte<<FIN_CONSIGNES_AURORE"
             cat sortie/consignes.txt
             echo
             echo "FIN_CONSIGNES_AURORE"
           } >> "$GITHUB_OUTPUT"
+        env:
+          ACTUALISATION: ${{ inputs.actualisation && '1' || '' }}
 
       - name: Claude prépare l'édition
         uses: anthropics/claude-code-action@v1
