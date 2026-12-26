@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "date": "2026-12-25",
+  "generatedAt": "2026-12-25T23:21:40+01:00",
+  "items": [
+    {
+      "id": "finlande-missile-russe-abattu",
+      "rank": 1,
+      "category": "international",
+      "title": "La Finlande estime avoir abattu « très probablement » un missile de croisière russe",
+      "summary": "Le président finlandais Alexander Stubb a déclaré vendredi que l'objet abattu mercredi dans le ciel du pays était « très probablement » un missile russe Kh-101 chargé d'explosifs. Rien n'indique, selon lui, un acte délibéré contre la Finlande.",
+      "details": "Mercredi 23 décembre, un objet sans pilote venu de Russie a franchi la frontière orientale de la Finlande à 10h18, heure française. Suivi par des avions de chasse F/A-18 Hornet, il a été abattu à 10h55 à une vingtaine de kilomètres de Pihtipudas, dans le centre du pays. L'incident n'a pas fait de victime.\n\nVendredi, Alexander Stubb a parlé d'un missile de croisière Kh-101, doté d'une charge d'environ 450 kg selon Radio-Canada. Il a ajouté que rien ne permettait de penser à un acte visant délibérément la Finlande. Le ministre de la Défense, Antti Häkkänen, affirme que le pays ne fait pas l'objet d'une menace militaire directe. D'après l'armée de l'air, le contrôle aérien de la région de Saint-Pétersbourg avait prévenu les Finlandais avant l'entrée de l'engin dans leur espace aérien.\n\nHelsinki a convoqué l'ambassadeur de Russie et réclame de nouveau des explications. Le Kremlin avait refusé de commenter avant la conclusion d'une enquête.\n\nLe secrétaire général de l'Otan, Mark Rutte, dénonce un « nouvel incident dangereux ». La France condamne « avec la plus grande fermeté » la violation de l'espace aérien finlandais. Selon le chef de l'armée de l'air finlandaise, ce serait la première fois depuis la Seconde Guerre mondiale que le pays tire sur une cible hostile à l'intérieur de ses frontières.\n\nLa Finlande partage 1 340 km de frontière avec la Russie et a rejoint l'Otan en 2023. L'enquête se poursuit.",
+      "publishedAt": "2026-12-25T17:07:00+01:00",
+      "sensitive": true,
+      "sources": [
+        {
+          "name": "franceinfo",
+          "url": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/ce-que-l-on-sait-de-l-engin-volant-abattu-en-finlande-decrit-comme-etant-tres-probablement-un-missile-de-croisiere-russe-transportant-des-explosifs_8344322.html"
+        },
+        {
+          "name": "Radio-Canada",
+          "url": "https://ici.radio-canada.ca/article/info/2309553/objet-abattu-finlande-missile-croisiere-russe"
+        }
+      ],
+      "image": {
+        "url": "https://www.franceinfo.fr/pictures/_jtImSAWx49tCsUs_kcWSlbhEbI/0x223:2599x1685/1500x843/2026/12/25/6b2e86685707e607674515.jpg",
+        "credit": "franceinfo"
+      }
+    },
+    {
+      "id": "ukraine-treve-noel-fin",
+      "rank": 2,
+      "category": "international",
+      "title": "Ukraine : la trêve de Noël s'achève sans accord de prolongation",
+      "summary": "Le cessez-le-feu de 48 heures négocié par les États-Unis devait expirer vendredi à 22h01, heure française. Moscou et Kiev s'accusent de violations, mais aucune frappe massive n'a été signalée. Deux autres pauses sont prévues.",
+      "details": "Entrée en vigueur mercredi soir, cette trêve de 48 heures est la première de trois pauses prévues pendant les fêtes. Les suivantes doivent avoir lieu autour du Nouvel An, puis du Noël orthodoxe en janvier.\n\nChaque camp accuse l'autre de l'avoir enfreinte. Le ministère russe de la Défense recense 3 556 violations ukrainiennes, un chiffre invérifiable de façon indépendante. Côté ukrainien, le gouverneur de la région de Donetsk, Vadym Filachkine, fait état de 13 bombardements russes en 24 heures, qui ont tué deux personnes, à Sloviansk et à Malotaranivka, et en ont blessé plusieurs autres.\n\nLes attaques de grande ampleur ont toutefois nettement diminué. Volodymyr Zelensky a reconnu que Moscou s'était abstenu de frappes à longue portée. Vladimir Poutine a évoqué des « violations mineures », sans « conséquences significatives ».\n\nKiev souhaitait prolonger la pause jusqu'en janvier, avec le soutien de la France, du Royaume-Uni, de l'Allemagne, de l'Italie, de la Pologne et de l'Union européenne. Le Kremlin a répondu que Vladimir Poutine n'avait reçu aucune « proposition concrète » allant au-delà de ce qui a été convenu avec Donald Trump.\n\nLes négociations de paix restent dans l'impasse. Selon l'AFP, la Russie occupe environ un cinquième de l'Ukraine.",
+      "publishedAt": "2026-12-25T15:04:00+01:00",
+      "sensitive": true,
+      "sources": [
+        {
+          "name": "franceinfo",
+          "url": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/guerre-en-ukraine-quelles-sont-les-violations-de-la-treve-de-noel-denoncees-par-moscou-et-kiev_8344262.html"
+        },
+        {
+          "name": "Euronews",
+          "url": "https://www.euronews.com/2026/12/25/russia-and-ukraine-accuse-each-other-of-breaching-fragile-christmas-ceasefire-putin-says-i"
+        },
+        {
+          "name": "Free Malaysia Today (AFP)",
+          "url": "https://www.freemalaysiatoday.com/category/world/2026/12/25/ukraine-russia-report-violations-as-christmas-truce-nears-end"
+        }
+      ],
+      "image": {
+        "url": "https://www.franceinfo.fr/pictures/BfzO9pbIuYxpEvQBzvg325pEW-Q/0x0:4300x2418/1500x843/2026/12/25/6b2e6753d2365706061277.jpg",
+        "credit": "franceinfo"
+      }
+    },
+    {
+      "id": "trump-cuba-intervention-militaire",
+      "rank": 3,
+      "category": "international",
+      "title": "Trump dit qu'il décidera dans les prochaines semaines d'une éventuelle action militaire contre Cuba",
+      "summary": "Interrogé par NBC News la veille de Noël, Donald Trump a indiqué que son administration trancherait « au cours des prochaines semaines ». Aucune opération n'est annoncée, mais l'armée américaine organise des exercices près de Guantanamo.",
+      "details": "Donald Trump s'est exprimé jeudi 24 décembre par téléphone auprès de NBC News. Il a dit ne pas encore savoir ce qui serait décidé. Selon l'AFP, ses propos semblent écarter une intervention avant la fin de l'année.\n\nCes déclarations font suite à des informations selon lesquelles de hauts responsables du Pentagone se sont réunis pour actualiser les plans d'une éventuelle opération. L'armée américaine a aussi annoncé cette semaine des exercices près de Guantanamo, sans en préciser l'ampleur ni la durée. Des données de suivi maritime montraient jeudi deux navires militaires américains au large de la côte nord de l'île.\n\nLe président cubain, Miguel Díaz-Canel, promet « l'enfer sur terre » à tout agresseur. Le secrétaire général de l'ONU, António Guterres, s'est dit très préoccupé par l'escalade verbale et appelle à un règlement pacifique.\n\nWashington accentue sa pression sur La Havane depuis la capture du dirigeant vénézuélien Nicolas Maduro, allié de Cuba, au début de 2026. Les livraisons de carburant vénézuélien à l'île ont été coupées en janvier. Cuba subit des coupures de courant et des pénuries de médicaments, de nourriture et de produits de base.",
+      "publishedAt": "2026-12-24T20:34:00+01:00",
+      "sensitive": true,
+      "sources": [
+        {
+          "name": "franceinfo",
+          "url": "https://www.franceinfo.fr/monde/cuba/donald-trump-affirme-qu-il-decidera-dans-les-prochaines-semaines-d-une-eventuelle-intervention-militaire-contre-cuba_8343401.html"
+        },
+        {
+          "name": "The Defense Post",
+          "url": "https://thedefensepost.com/2026/12/25/trump-says-us-will-decide-within-weeks-on-military-action-against-cuba/"
+        }
+      ],
+      "image": {
+        "url": "https://www.franceinfo.fr/pictures/UObQptvWx8P06d7eldB9h7kiWqQ/0x0:1200x675/1500x843/2026/12/24/6b2d72ef573cf044382867.jpg",
+        "credit": "franceinfo"
+      }
+    },
+    {
+      "id": "ormuz-petroliers-iran-etats-unis",
+      "rank": 4,
+      "category": "international",
+      "title": "Détroit d'Ormuz : l'Iran affirme que des pétroliers ont heurté des mines, Washington dément",
+      "summary": "L'armée iranienne assure que deux nouveaux pétroliers ont pris feu après avoir touché des mines à l'est du détroit. Le secrétaire américain au Trésor parle de mensonge. Au large d'Oman, un pétrolier a été frappé jeudi et deux marins sont portés disparus.",
+      "details": "Dans un communiqué diffusé tôt vendredi, l'armée iranienne affirme que deux pétroliers ont pris feu après avoir heurté des mines navales à l'est du détroit d'Ormuz. Elle ne donne ni le nom des navires ni de bilan. La marine iranienne avait auparavant évoqué 12 navires touchés dans cette zone en deux jours.\n\nLes États-Unis contestent cette version. Le secrétaire au Trésor, Scott Bessent, accuse les Gardiens de la révolution de mentir et assure que le détroit est ouvert à tous, sauf à eux. Les affirmations des deux camps ne sont pas vérifiées de façon indépendante.\n\nUn autre incident a été signalé jeudi par l'agence maritime britannique UKMTO : un pétrolier au mouillage au nord de Sohar, au large d'Oman, a été frappé par un « projectile d'origine inconnue ». Selon les autorités indiennes, deux marins indiens sont portés disparus et trois sont blessés.\n\nDepuis le début de la guerre, déclenchée fin février par des frappes israélo-américaines contre l'Iran, Téhéran cible les navires qui empruntent le détroit sans son autorisation. Washington impose de son côté un blocus des ports iraniens. Les négociations sont dans l'impasse.\n\nEmmanuel Macron s'est entretenu avec le président iranien, Massoud Pezeshkian. Il a demandé que la liberté de navigation soit rétablie et que cessent « impérativement » les « actions hostiles » contre la France. Paris attribue à Téhéran des cyberattaques menées en octobre contre des réfrigérateurs connectés, ce que l'Iran dément.",
+      "publishedAt": "2026-12-25T02:12:00+01:00",
+      "sensitive": true,
+      "sources": [
+        {
+          "name": "Anadolu",
+          "url": "https://www.aa.com.tr/en/us-israel-iran-war/iran-says-2-more-oil-tankers-caught-fire-after-striking-naval-mines-in-strait-of-hormuz/4170496"
+        },
+        {
+          "name": "The Tribune (ANI)",
+          "url": "https://www.tribuneindia.com/news/usa-news/crumbling-irgc-leadership-is-lying-us-treasury-secretary-bessent-hits-out-over-claims-of-oil-tankers-hitting-mines"
+        },
+        {
+          "name": "franceinfo",
+          "url": "https://www.franceinfo.fr/monde/iran/frappes-americaines-en-iran/un-petrolier-frappe-par-un-projectile-d-origine-inconnue-pres-d-oman-deux-marins-indiens-portes-disparus_8343050.html"
+        },
+        {
+          "name": "franceinfo",
+          "url": "https://www.franceinfo.fr/monde/iran/emmanuel-macron-annonce-avoir-demande-au-president-iranien-de-faire-cesser-imperativement-les-actions-hostiles-contre-la-france_8342969.html"
+        }
+      ],
+      "image": {
+        "url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/25/thumbs_b_c_5778dcbea13935a015742227de9428e8.jpg",
+        "credit": "Anadolu"
+      }
+    },
+    {
+      "id": "presidentielle-2027-dates-avancees",
+      "rank": 5,
+      "category": "politique",
+      "title": "Présidentielle 2027 : le scrutin avancé aux 11 et 25 avril, partis et mairies s'adaptent",
+      "summary": "L'Élysée a avancé d'une semaine les deux tours, prévus au départ les 18 avril et 2 mai, pour éviter un second tour au lendemain du 1er-Mai. Les mairies doivent revoir leur organisation et La France insoumise chiffre le surcoût jusqu'à 2 millions d'euros.",
+      "details": "La présidence de la République a annoncé mercredi 23 décembre que le premier tour aurait lieu le dimanche 11 avril 2027 et le second le dimanche 25 avril. La décision fait suite à une nouvelle consultation des forces politiques. Plusieurs candidats s'opposaient à un second tour organisé au lendemain des manifestations du 1er-Mai.\n\nLa marge de manœuvre était étroite. L'article 7 de la Constitution impose un scrutin 20 à 35 jours avant la fin du mandat, qui s'achève le 13 mai. Seuls les deux calendriers étaient donc possibles.\n\nLe changement a des effets concrets. La date limite d'inscription sur les listes électorales est désormais fixée au 5 mars. Un peu plus de 15 000 jeunes, qui auront 18 ans dans la semaine précédant le 2 mai, ne pourront pas voter. À Chambéry, la mairie doit refaire le planning de 120 agents et réimprimer des documents.\n\nLa France insoumise dit avoir déjà imprimé 1,5 million d'affiches et 18 millions de tracts avec les anciennes dates. Elle évalue le surcoût entre 1,4 et 2 millions d'euros. Selon France Télévisions, une prise en charge de ces frais par l'État est à l'étude.\n\nLe chef des Républicains, Bruno Retailleau, a réagi d'un « Mieux vaut tard que jamais ». À gauche, le député Alexis Corbière regrette une décision prise par le seul président. Le décret de convocation des électeurs doit être publié au plus tard le 31 janvier.",
+      "publishedAt": "2026-12-24T21:23:00+01:00",
+      "sensitive": true,
+      "sources": [
+        {
+          "name": "franceinfo",
+          "url": "https://www.franceinfo.fr/elections/presidentielle-2027-le-changement-de-dates-du-scrutin-un-casse-tete-pour-les-maires-et-les-candidats_8343422.html"
+        },
+        {
+          "name": "franceinfo",
+          "url": "https://www.franceinfo.fr/elections/l-elysee-acte-le-changement-des-dates-de-la-presidentielle-avancees-au-11-et-au-25-avril_8342633.html"
+        },
+        {
+          "name": "LCP",
+          "url": "https://lcp.fr/actualites/presidentielle-2027-les-dates-de-l-election-avancees-aux-11-et-25-avril-annonce-l-elysee"
+        }
+      ],
+      "image": {
+        "url": "https://www.franceinfo.fr/pictures/fbNtbs4azfaoccChfcEvTLLkWD4/0x29:1100x647/1500x843/2026/12/24/6b2d7eede32a8654795210.jpg",
+        "credit": "franceinfo"
+      }
+    },
+    {
+      "id": "kinshasa-inondations-115-morts",
+      "rank": 6,
+      "category": "international",
+      "title": "RD Congo : au moins 115 morts dans les inondations à Kinshasa",
+      "summary": "Les pluies diluviennes tombées depuis lundi sur la capitale congolaise ont fait au moins 115 morts et 12 disparus, selon un bilan provisoire. Plus de 5 600 ménages sont touchés et les recherches se poursuivaient le jour de Noël.",
+      "details": "Des pluies torrentielles se sont abattues sur Kinshasa, mégapole d'environ 17 millions d'habitants, entre le 21 et le 24 décembre. La nuit du 23 au 24 a été la plus meurtrière, avec 81 décès, après 34 morts lors du premier épisode, selon la Division provinciale de la santé.\n\nLes rivières N'djili, Funa et Lukunga ont débordé en même temps. Des bâtiments se sont effondrés et des véhicules ont été emportés. Dans certains quartiers, des habitants se sont réfugiés sur les toits. Le secteur de Binza Météo est le plus endeuillé, avec 28 morts.\n\nLa Première ministre, Judith Suminwa, a présidé une réunion d'urgence jeudi. Le gouvernement annonce la poursuite des secours, le relogement des familles exposées, avec un site prévu à Mont-Ngafula, et la mise en berne des drapeaux.\n\nLes autorités sanitaires s'inquiètent de la contamination des puits et veulent prévenir une flambée de choléra. De nouvelles pluies sont attendues : 20 000 à 30 000 ménages pourraient être exposés dans les prochaines semaines.\n\nDes habitants accusent le gouvernement de ne pas entretenir les voies d'évacuation des eaux. Le bilan reste susceptible d'évoluer.",
+      "publishedAt": "2026-12-25T21:18:00+01:00",
+      "sensitive": true,
+      "sources": [
+        {
+          "name": "franceinfo",
+          "url": "https://www.franceinfo.fr/monde/afrique/republique-democratique-du-congo/j-ai-tout-perdu-les-inondations-font-au-moins-115-morts-a-kinshasa-en-republique-democratique-du-congo_8344658.html"
+        },
+        {
+          "name": "Actualite.cd",
+          "url": "https://actualite.cd/2026/12/25/kinshasa-115-morts-et-12-disparus-apres-les-fortes-pluies-le-gouvernement-annonce-des"
+        },
+        {
+          "name": "Actualite.cd",
+          "url": "https://actualite.cd/2026/12/24/kinshasa-115-morts-et-12-disparus-apres-quatre-jours-de-pluies-diluviennes"
+        }
+      ],
+      "image": {
+        "url": "https://www.franceinfo.fr/pictures/Mwfx0lWPnvnq7mIvtDkyqacF5zk/0x19:877x512/1500x843/2026/12/25/6b2ecefaadb9a806976951.jpg",
+        "credit": "franceinfo"
+      }
+    },
+    {
+      "id": "pakistan-attentat-funerailles",
+      "rank": 7,
+      "category": "international",
+      "title": "Pakistan : un attentat-suicide lors de funérailles fait au moins 27 morts",
+      "summary": "Un kamikaze s'est fait exploser jeudi pendant une prière funéraire dans le nord-ouest du pays, près de la frontière afghane. Le bilan est d'au moins 27 morts et de 37 à 52 blessés selon les sources. L'attaque n'est pas revendiquée.",
+      "details": "L'attentat a visé jeudi 24 décembre une prière funéraire dans le village de Qambar Khel, dans la province de Khyber Pakhtunkhwa. La porte-parole du gouvernement provincial, Samar Bilour, a fait état d'au moins 27 morts. Le nombre de blessés varie selon les médias : 37 d'après franceinfo et l'AFP, 52 selon l'agence UPI. Les victimes ont été transportées vers les hôpitaux de Peshawar, où l'état d'urgence a été déclaré.\n\nLa police de la province met en cause les talibans pakistanais du TTP, en évoquant des informations « crédibles ». Le mouvement nie toute responsabilité et a condamné l'attaque.\n\nLe président Asif Ali Zardari et le Premier ministre Shehbaz Sharif ont condamné l'attentat. Ce dernier a ordonné une enquête.\n\nL'attaque survient dans un contexte de fortes tensions avec l'Afghanistan. Le Pakistan venait de mener des frappes aériennes sur le sol afghan, en affirmant avoir tué 19 combattants du TTP. Kaboul parle de 13 civils tués et dit avoir riposté au Waziristan du Nord, ce qu'Islamabad conteste.",
+      "publishedAt": "2026-12-24T11:59:00+01:00",
+      "sensitive": true,
+      "sources": [
+        {
+          "name": "franceinfo",
+          "url": "https://www.franceinfo.fr/monde/asie/un-attentat-suicide-dans-le-nord-ouest-du-pakistan-fait-au-moins-27-morts_8342588.html"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/24/bomb-kills-at-least-10-people-at-funeral-ceremony-in-northwestern-pakistan"
+        },
+        {
+          "name": "UPI",
+          "url": "https://www.upi.com/Top_News/World-News/2026/12/24/Pakistan-funeral-suicide-bombing/6561798117107"
+        }
+      ],
+      "image": {
+        "url": "https://www.franceinfo.fr/pictures/V3AoZdXM_goVGgcWmy-eTg8Ssbk/0x85:4561x2651/1500x843/2026/12/24/6b2cfaa8b2270382808974.jpg",
+        "credit": "franceinfo"
+      }
+    },
+    {
+      "id": "rasonque-cancer-pancreas-acces",
+      "rank": 8,
+      "category": "societe",
+      "title": "Cancer du pancréas : le Rasonque attendu en France début janvier, sous réserve du feu vert de la HAS",
+      "summary": "Le laboratoire Revolution Medicines s'est engagé à accélérer l'accès à son traitement en France, a annoncé Emmanuel Macron. La ministre de la Santé vise « début janvier » si la Haute Autorité de santé, qui doit l'évaluer le 30 décembre, donne son accord.",
+      "details": "Emmanuel Macron a annoncé jeudi 24 décembre un accord avec le laboratoire américain Revolution Medicines pour un accès accéléré au Rasonque, nom commercial du daraxonrasib. Vendredi sur franceinfo, la ministre de la Santé, Stéphanie Rist, a précisé que le médicament serait disponible « début janvier » si la Haute Autorité de santé (HAS) donne « son feu vert » à son remboursement. L'évaluation a été avancée au 30 décembre.\n\nCe comprimé quotidien s'adresse aux adultes dont le cancer du pancréas s'est étendu à d'autres organes, après l'échec d'au moins un traitement. Il ne guérit pas la maladie, mais il a doublé la durée médiane de survie dans les essais cliniques.\n\nLe médicament est disponible aux États-Unis depuis fin août et, depuis peu, en Allemagne, en Autriche et en Italie. Selon la ministre, le laboratoire avait d'abord refusé de demander un accès précoce en France et préféré la procédure classique.\n\nL'annonce fait suite à la mobilisation de patients. Valérie Paecht, 65 ans, atteinte d'un cancer métastasé, a lancé une pétition et déposé plainte devant la Cour de justice de la République contre le Premier ministre et la ministre de la Santé. Stéphanie Rist reconnaît que l'accélération est « peut-être en lien » avec cette mobilisation, mais assure que ses services travaillaient sur le dossier depuis septembre.",
+      "publishedAt": "2026-12-25T18:57:00+01:00",
+      "sensitive": true,
+      "sources": [
+        {
+          "name": "franceinfo",
+          "url": "https://www.franceinfo.fr/sante/cancer/le-nouveau-traitement-contre-le-cancer-du-pancreas-sera-disponible-debut-janvier-si-la-haute-autorite-de-sante-donne-son-feu-vert-explique-la-ministre-de-la-sante-stephanie-rist_8344568.html"
+        },
+        {
+          "name": "franceinfo",
+          "url": "https://www.franceinfo.fr/sante/cancer/emmanuel-macron-annonce-que-le-rasonque-nouveau-traitement-contre-le-cancer-du-pancreas-pourrait-etre-disponible-des-janvier-apres-l-engagement-du-laboratoire-pour-un-acces-accelere_8343161.html"
+        },
+        {
+          "name": "France 24",
+          "url": "https://www.france24.com/en/health/20261224-france-accelerated-access-to-pancreatic-cancer-treatment-rasonque"
+        }
+      ],
+      "image": {
+        "url": "https://www.franceinfo.fr/pictures/TQEJaGpWObjbq1nsGfEm-kYnIR0/0x428:8192x5036/1500x843/2023/08/09/64d34a941ec71_000-338n2bw.jpg",
+        "credit": "franceinfo"
+      }
+    },
+    {
+      "id": "amendes-paiement-en-ligne-suspendu",
+      "rank": 9,
+      "category": "tech",
+      "title": "Amendes : le paiement en ligne suspendu après une suspicion de cyberattaque",
+      "summary": "Le site amendes.gouv.fr est inaccessible après une fuite de données présumée. Un pirate dit détenir 2,7 millions de références de contraventions. Le ministère de l'Intérieur assure qu'aucune donnée personnelle n'est concernée.",
+      "details": "Le ministère de l'Intérieur a annoncé jeudi 24 décembre la suspension « à titre conservatoire » du paiement en ligne des contraventions. Le site amendes.gouv.fr affiche un message de maintenance. L'agence concernée est l'Antai, chargée du traitement automatisé des infractions.\n\nUn pirate informatique a revendiqué le vol sur un forum. Selon le site spécialisé FrenchBreaches, la base compterait 2,7 millions de références d'amendes et couvrirait plus de 21 ans. Elle contiendrait des dates d'infraction, des montants et des numéros de carte bancaire partiels. Des experts ayant consulté le fichier indiquent qu'aucun nom ni aucune adresse e-mail n'y figureraient.\n\nLe ministère estime que rien n'établit à ce stade un accès non autorisé à son propre système d'information. Il affirme qu'aucune donnée personnelle n'est touchée et précise que les données en ligne sont hébergées par un prestataire de l'Antai. Des investigations techniques sont en cours et une plainte doit être déposée.\n\nEn attendant, les amendes peuvent être réglées par chèque, par serveur vocal interactif, chez un buraliste ou sur une borne de la Française des jeux. Aucune date de rétablissement n'a été trouvée dans les sources consultées.",
+      "publishedAt": "2026-12-25T07:07:00+01:00",
+      "sensitive": true,
+      "sources": [
+        {
+          "name": "ICI",
+          "url": "https://www.ici.fr/infos/faits-divers-justice/suspicion-de-cyberattaque-du-systeme-de-traitement-des-contraventions-l-acces-au-site-suspendu-5305568?at_locale=45"
+        },
+        {
+          "name": "franceinfo",
+          "url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/suspicion-de-cyberattaque-du-systeme-de-traitement-des-contraventions-le-paiement-en-ligne-des-contraventions-suspendu-a-titre-conservatoire_8343449.html"
+        },
+        {
+          "name": "franceinfo",
+          "url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-site-francais-de-paiement-des-amendes-pirate-quelles-sont-les-donnees-derobees-par-les-hackers_8343428.html"
+        }
+      ],
+      "image": {
+        "url": "https://www.ici.fr/pikapi/images/96e62d6e-fadf-4774-9e1b-194e203c14a3/1200x630?webp=false",
+        "credit": "ICI"
+      }
+    },
+    {
+      "id": "psg-reprise-lens-concarneau",
+      "rank": 10,
+      "category": "sport",
+      "title": "PSG : reprise le 30 décembre, choc à Lens le 3 janvier et Coupe de France à Guingamp",
+      "summary": "Les Parisiens n'auront que trois entraînements avant leur déplacement à Lens. En Coupe de France, Concarneau les recevra le 9 janvier au Roudourou de Guingamp, son stade ne remplissant pas toutes les conditions de sécurité.",
+      "details": "En vacances depuis le 21 décembre, les joueurs du PSG reprendront l'entraînement le mercredi 30 décembre. Selon CulturePSG, cité par FootParisien, le retour était d'abord prévu le 28. Avec un jour de repos le 1er janvier, Luis Enrique ne disposera que de trois séances pour préparer le premier match de 2027, à Lens, le dimanche 3 janvier en Ligue 1.\n\nLe club parisien affrontera ensuite Concarneau, pensionnaire de Ligue 3, le samedi 9 janvier en 16es de finale de la Coupe de France. La rencontre ne se jouera pas au stade Guy-Piriou, qui compte 3 422 places. Le club breton a indiqué que son enceinte ne remplissait pas toutes les conditions de sécurité nécessaires. Le match est délocalisé au stade du Roudourou, à Guingamp.\n\nLa Ligue des champions reprendra le 20 janvier avec un déplacement à Côme, avant la réception de Galatasaray le 27 janvier.\n\nLuis Enrique doit tenir une conférence de presse le 2 janvier, à la veille du match à Lens.",
+      "publishedAt": "2026-12-25T13:28:00+01:00",
+      "sensitive": false,
+      "sources": [
+        {
+          "name": "FootParisien",
+          "url": "https://www.footparisien.com/actualite/psg-le-pari-de-luis-enrique-avant-le-choc-a-lens.html"
+        },
+        {
+          "name": "FootParisien",
+          "url": "https://www.footparisien.com/actualite/pourquoi-concarneau-doit-abandonner-son-stade-pour-recevoir-paris.html"
+        },
+        {
+          "name": "Paris Supporters",
+          "url": "https://paris-supporters.fr/2026/12/25/infos-psg/reprise-lens-concarneau-le-programme-complet-de-la-rentree-du-psg-118356.html"
+        }
+      ],
+      "image": {
+        "url": "https://www.footparisien.com/images/luis-enrique-ICONSPORT_377009_0917.jpg",
+        "credit": "FootParisien"
+      }
+    }
+  ]
+}

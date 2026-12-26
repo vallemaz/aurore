@@ -1,0 +1,13 @@
+/*
+  🎨 Couleurs de l'application : c'est le SEUL fichier à modifier pour changer l'apparence.
+  Direction artistique : mode sombre uniquement, noir et blanc.
+*/
+
+:root {
+  color-scheme: dark;
+  --fond: #000000;          /* fond de la page */
+  --texte: #f5f5f5;         /* texte principal, contours des boutons */
+  --texte-doux: #9a9a9a;    /* gris : dates, sources, textes secondaires */
+  --bordure: #333333;       /* filets de séparation */
+  --survol: #161616;        /* fond léger au toucher d'un bouton */
+}

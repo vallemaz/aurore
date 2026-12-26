@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Icône « Aurore » : soleil levant en demi-disques emboîtés au-dessus de deux lignes, fond noir -->
+  <rect width="512" height="512" fill="#000000"/>
+  <path d="M94 290 A162 162 0 0 1 418 290 Z" fill="#E63B2E"/>
+  <path d="M132 290 A124 124 0 0 1 380 290 Z" fill="#FF7A1A"/>
+  <path d="M168 290 A88 88 0 0 1 344 290 Z" fill="#FFB52E"/>
+  <path d="M201 290 A55 55 0 0 1 311 290 Z" fill="#FFE08A"/>
+  <g stroke="#FFFFFF" stroke-width="30" stroke-linecap="round">
+    <line x1="100" y1="341" x2="412" y2="341"/>
+    <line x1="160" y1="401" x2="352" y2="401"/>
+  </g>
+</svg>

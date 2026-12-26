@@ -1,0 +1,79 @@
+# Met à jour tes centres d'intérêt quand tu envoies le ticket "Préférences Aurore" depuis l'app.
+name: Préférences
+
+on:
+  issues:
+    types: [opened]
+
+# Un seul traitement à la fois
+concurrency:
+  group: preferences
+  cancel-in-progress: false
+
+jobs:
+  appliquer:
+    # Sécurité : dépôt public, n'importe qui peut ouvrir un ticket.
+    # On ne traite QUE les tickets ouverts par le propriétaire du dépôt, avec le titre exact.
+    if: github.event.issue.user.login == github.repository_owner && github.event.issue.title == 'Préférences Aurore'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write   # enregistrer site/preferences.json
+      issues: write     # répondre au ticket et le fermer
+      actions: write    # relancer la publication du site
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Lire et vérifier le ticket
+        id: maj
+        env:
+          # Le texte du ticket passe par une variable : il n'est jamais interprété comme une commande
+          TICKET: ${{ github.event.issue.body }}
+        run: |
+          set +e
+          RESULTAT=$(node scripts/preferences.mjs site/preferences.json)
+          CODE=$?
+          echo "$RESULTAT"
+          {
+            echo "message<<FIN_MESSAGE"
+            echo "$RESULTAT"
+            echo "FIN_MESSAGE"
+          } >> "$GITHUB_OUTPUT"
+          exit $CODE
+
+      - name: Enregistrer les préférences
+        run: |
+          git config user.name "aurore-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/preferences.json
+          if git diff --cached --quiet; then
+            echo "Aucun changement"
+          else
+            git commit -m "Préférences mises à jour (ticket #${{ github.event.issue.number }})"
+            git push
+          fi
+
+      - name: Republier le site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Le workflow de publication sera créé à l'étape 6 ; on ignore l'erreur s'il n'existe pas encore
+        run: gh workflow run deploy.yml || echo "Workflow de publication pas encore en place"
+
+      - name: Répondre et fermer le ticket (succès)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MESSAGE: ${{ steps.maj.outputs.message }}
+        run: |
+          gh issue close "${{ github.event.issue.number }}" --repo "${{ github.repository }}" \
+            --comment "$MESSAGE
+          Ils seront pris en compte dès la prochaine édition."
+
+      - name: Répondre au ticket (échec)
+        if: failure() && steps.maj.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MESSAGE: ${{ steps.maj.outputs.message }}
+        run: |
+          gh issue close "${{ github.event.issue.number }}" --repo "${{ github.repository }}" \
+            --comment "$MESSAGE
+          Tes préférences précédentes sont conservées. Réessaie depuis ⚙️ Paramètres dans l'app."

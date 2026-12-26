@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Sécurité : la page n'exécute que ses propres scripts ; images https des sources ; lecteurs vidéo des sites connus -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://*.workers.dev; frame-src https://www.youtube-nocookie.com https://www.dailymotion.com https://player.vimeo.com https://platform.twitter.com https://www.instagram.com https://www.tiktok.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <title>Aurore</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Aurore">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="stylesheet" href="colors.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="entete">
+      <div class="entete-ligne">
+        <h1 class="titre-app"><img class="logo" src="icons/icon.svg" alt="" width="28" height="28">Aurore</h1>
+        <div class="entete-outils">
+          <select id="choix-edition" class="choix-edition" aria-label="Choisir une édition"></select>
+          <button id="bouton-parametres" class="bouton-icone" type="button" aria-label="Paramètres">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+          </button>
+        </div>
+      </div>
+      <p id="maj" class="maj"></p>
+    </header>
+
+    <main>
+      <div id="contenu">
+        <div id="bandeau" class="bandeau" hidden></div>
+        <p id="chargement" class="chargement">Chargement…</p>
+        <ol id="fil" class="fil"></ol>
+      </div>
+
+      <section id="parametres" class="parametres" hidden aria-labelledby="param-titre">
+        <div class="param-tete">
+          <button id="param-fermer" class="bouton-icone" type="button" aria-label="Retour au fil">←</button>
+          <h2 id="param-titre">Paramètres</h2>
+        </div>
+
+        <h3>Mes centres d'intérêt</h3>
+        <p class="param-aide">Ils pèsent dans le classement du fil. Les actus marquantes hors de ces thèmes restent affichées.</p>
+        <div id="param-themes" class="param-themes"></div>
+
+        <h3>Ajouter un thème</h3>
+        <p class="param-aide">En texte libre, par exemple « Cyclisme » ou « Jeux vidéo ». 10 maximum.</p>
+        <div class="param-ajout">
+          <input id="param-saisie" type="text" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="Nouveau thème">
+          <button id="param-ajout" class="bouton-contour" type="button">Ajouter</button>
+        </div>
+        <p id="param-erreur-ajout" class="param-erreur" role="alert" hidden></p>
+        <ul id="param-perso" class="param-perso"></ul>
+
+        <h3>Chat sur les actus</h3>
+        <p class="param-aide">Code d'accès au chat, gardé uniquement sur cet appareil. Il empêche les autres d'utiliser ton quota gratuit.</p>
+        <div class="param-ajout">
+          <input id="param-code" type="password" autocomplete="off" placeholder="Code d'accès" aria-label="Code d'accès au chat">
+          <button id="param-code-ok" class="bouton-contour" type="button">Valider</button>
+        </div>
+        <p id="param-code-etat" class="param-aide param-code-etat"></p>
+
+        <p id="param-message" class="param-message" hidden></p>
+        <button id="param-enregistrer" class="bouton-plein" type="button">Enregistrer</button>
+        <p class="param-aide">Enregistrer ouvre GitHub avec un ticket déjà rempli : valide-le pour appliquer tes choix à la prochaine édition.</p>
+        <p id="param-maj" class="param-aide"></p>
+      </section>
+    </main>
+
+    <footer class="pied">
+      <p>Fil généré chaque matin par Claude à partir des sources du jour.</p>
+    </footer>
+  </div>
+</body>
+</html>

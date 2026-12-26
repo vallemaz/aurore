@@ -1,0 +1,12 @@
+// Configuration du mini-serveur Cloudflare du chat d'Aurore.
+// Le code d'accès n'est PAS ici : il est enregistré à part avec « npx wrangler secret put ACCES ».
+{
+  "name": "aurore-chat",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "ai": { "binding": "AI" },
+  "vars": {
+    "SITE": "https://vallemaz.github.io/aurore",
+    "ORIGINES": "https://vallemaz.github.io,http://localhost:8080"
+  }
+}

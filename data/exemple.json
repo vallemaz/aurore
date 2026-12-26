@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "date": "2026-12-25",
+  "generatedAt": "2026-12-25T08:05:00+01:00",
+  "items": [
+    {
+      "id": "exemple-1",
+      "rank": 1,
+      "category": "sport",
+      "title": "[Exemple] Ligue des champions : le PSG s'impose et file en quarts",
+      "summary": "Ceci est un résumé fictif de deux à trois lignes. Il sert uniquement à tester l'affichage de l'application sur ton iPhone et ton Mac.",
+      "details": "Ceci est un développement fictif, préparé à l'avance comme le fera Claude chaque matin.\n\nIl contient plusieurs paragraphes pour vérifier que les retours à la ligne s'affichent correctement. Il contient aussi des caractères spéciaux pour vérifier qu'ils ne sont jamais interprétés comme du HTML : <b>ceci ne doit pas être en gras</b> & <script>alert('non')</script>.\n\nDans la vraie édition, ce texte expliquera le contexte, les chiffres clés et les prochaines étapes.",
+      "publishedAt": "2026-12-25T05:35:00.000Z",
+      "sensitive": true,
+      "sources": [
+        {
+          "name": "Source exemple A",
+          "url": "https://example.com/article-1"
+        },
+        {
+          "name": "Source exemple B",
+          "url": "https://example.org/article-1"
+        }
+      ],
+      "video": {
+        "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+        "title": "Vidéo d'exemple (YouTube)"
+      }
+    },
+    {
+      "id": "exemple-2",
+      "rank": 2,
+      "category": "politique",
+      "title": "[Exemple] Assemblée nationale : le budget adopté après une nuit de débats",
+      "summary": "Ceci est un résumé fictif de deux à trois lignes. Il sert uniquement à tester l'affichage de l'application sur ton iPhone et ton Mac.",
+      "details": "Ceci est un développement fictif, préparé à l'avance comme le fera Claude chaque matin.\n\nIl contient plusieurs paragraphes pour vérifier que les retours à la ligne s'affichent correctement. Il contient aussi des caractères spéciaux pour vérifier qu'ils ne sont jamais interprétés comme du HTML : <b>ceci ne doit pas être en gras</b> & <script>alert('non')</script>.\n\nDans la vraie édition, ce texte expliquera le contexte, les chiffres clés et les prochaines étapes.",
+      "publishedAt": "2026-12-25T04:05:00.000Z",
+      "sensitive": false,
+      "sources": [
+        {
+          "name": "Source exemple A",
+          "url": "https://example.com/article-2"
+        }
+      ],
+      "image": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/61da/live/15756a50-008a-11f2-bc93-6998beb19a10.jpg",
+        "credit": "BBC News"
+      }
+    },
+    {
+      "id": "exemple-3",
+      "rank": 3,
+      "category": "international",
+      "title": "[Exemple] Séisme de forte magnitude au large du Japon, alerte au tsunami levée",
+      "summary": "Ceci est un résumé fictif de deux à trois lignes. Il sert uniquement à tester l'affichage de l'application sur ton iPhone et ton Mac.",
+      "details": "Ceci est un développement fictif, préparé à l'avance comme le fera Claude chaque matin.\n\nIl contient plusieurs paragraphes pour vérifier que les retours à la ligne s'affichent correctement. Il contient aussi des caractères spéciaux pour vérifier qu'ils ne sont jamais interprétés comme du HTML : <b>ceci ne doit pas être en gras</b> & <script>alert('non')</script>.\n\nDans la vraie édition, ce texte expliquera le contexte, les chiffres clés et les prochaines étapes.",
+      "publishedAt": "2026-12-25T02:35:00.000Z",
+      "sensitive": true,
+      "sources": [
+        {
+          "name": "Source exemple A",
+          "url": "https://example.com/article-3"
+        },
+        {
+          "name": "Source exemple B",
+          "url": "https://example.org/article-3"
+        }
+      ],
+      "image": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/e9b7/live/60f9b700-006d-11f2-857b-116d6e26972c.jpg",
+        "credit": "BBC News"
+      }
+    },
+    {
+      "id": "exemple-4",
+      "rank": 4,
+      "category": "economie",
+      "title": "[Exemple] La BCE maintient ses taux directeurs, l'inflation ralentit en zone euro",
+      "summary": "Ceci est un résumé fictif de deux à trois lignes. Il sert uniquement à tester l'affichage de l'application sur ton iPhone et ton Mac.",
+      "details": "Ceci est un développement fictif, préparé à l'avance comme le fera Claude chaque matin.\n\nIl contient plusieurs paragraphes pour vérifier que les retours à la ligne s'affichent correctement. Il contient aussi des caractères spéciaux pour vérifier qu'ils ne sont jamais interprétés comme du HTML : <b>ceci ne doit pas être en gras</b> & <script>alert('non')</script>.\n\nDans la vraie édition, ce texte expliquera le contexte, les chiffres clés et les prochaines étapes.",
+      "publishedAt": "2026-12-25T01:05:00.000Z",
+      "sensitive": false,
+      "sources": [
+        {
+          "name": "Source exemple A",
+          "url": "https://example.com/article-4"
+        }
+      ],
+      "image": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/e839/live/d5a194e0-0065-11f2-a06d-cf1182b337bc.png",
+        "credit": "BBC News"
+      }
+    },
+    {
+      "id": "exemple-5",
+      "rank": 5,
+      "category": "sport",
+      "title": "[Exemple] Ligue 1 : Marseille et Lyon se neutralisent dans un match fou",
+      "summary": "Ceci est un résumé fictif de deux à trois lignes. Il sert uniquement à tester l'affichage de l'application sur ton iPhone et ton Mac.",
+      "details": "Ceci est un développement fictif, préparé à l'avance comme le fera Claude chaque matin.\n\nIl contient plusieurs paragraphes pour vérifier que les retours à la ligne s'affichent correctement. Il contient aussi des caractères spéciaux pour vérifier qu'ils ne sont jamais interprétés comme du HTML : <b>ceci ne doit pas être en gras</b> & <script>alert('non')</script>.\n\nDans la vraie édition, ce texte expliquera le contexte, les chiffres clés et les prochaines étapes.",
+      "publishedAt": "2026-12-24T23:35:00.000Z",
+      "sensitive": false,
+      "sources": [
+        {
+          "name": "Source exemple A",
+          "url": "https://example.com/article-5"
+        }
+      ]
+    },
+    {
+      "id": "exemple-6",
+      "rank": 6,
+      "category": "international",
+      "title": "[Exemple] Sommet européen : accord trouvé sur l'aide à l'Ukraine",
+      "summary": "Ceci est un résumé fictif de deux à trois lignes. Il sert uniquement à tester l'affichage de l'application sur ton iPhone et ton Mac.",
+      "details": "Ceci est un développement fictif, préparé à l'avance comme le fera Claude chaque matin.\n\nIl contient plusieurs paragraphes pour vérifier que les retours à la ligne s'affichent correctement. Il contient aussi des caractères spéciaux pour vérifier qu'ils ne sont jamais interprétés comme du HTML : <b>ceci ne doit pas être en gras</b> & <script>alert('non')</script>.\n\nDans la vraie édition, ce texte expliquera le contexte, les chiffres clés et les prochaines étapes.",
+      "publishedAt": "2026-12-24T22:05:00.000Z",
+      "sensitive": true,
+      "sources": [
+        {
+          "name": "Source exemple A",
+          "url": "https://example.com/article-6"
+        },
+        {
+          "name": "Source exemple B",
+          "url": "https://example.org/article-6"
+        }
+      ],
+      "image": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/d563/live/787cf3c0-005d-11f2-b462-6bbda1ac84cb.jpg",
+        "credit": "BBC News"
+      }
+    },
+    {
+      "id": "exemple-7",
+      "rank": 7,
+      "category": "societe",
+      "title": "[Exemple] Grève dans les transports : le trafic perturbé jeudi en Île-de-France",
+      "summary": "Ceci est un résumé fictif de deux à trois lignes. Il sert uniquement à tester l'affichage de l'application sur ton iPhone et ton Mac.",
+      "details": "Ceci est un développement fictif, préparé à l'avance comme le fera Claude chaque matin.\n\nIl contient plusieurs paragraphes pour vérifier que les retours à la ligne s'affichent correctement. Il contient aussi des caractères spéciaux pour vérifier qu'ils ne sont jamais interprétés comme du HTML : <b>ceci ne doit pas être en gras</b> & <script>alert('non')</script>.\n\nDans la vraie édition, ce texte expliquera le contexte, les chiffres clés et les prochaines étapes.",
+      "publishedAt": "2026-12-24T20:35:00.000Z",
+      "sensitive": false,
+      "sources": [
+        {
+          "name": "Source exemple A",
+          "url": "https://example.com/article-7"
+        }
+      ],
+      "image": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/e1b4/live/cbc11d60-ffcf-11f1-8c18-2bb946ba07a4.jpg",
+        "credit": "BBC News"
+      }
+    },
+    {
+      "id": "exemple-8",
+      "rank": 8,
+      "category": "sport",
+      "title": "[Exemple] Premier League : Arsenal reprend la tête du championnat",
+      "summary": "Ceci est un résumé fictif de deux à trois lignes. Il sert uniquement à tester l'affichage de l'application sur ton iPhone et ton Mac.",
+      "details": "Ceci est un développement fictif, préparé à l'avance comme le fera Claude chaque matin.\n\nIl contient plusieurs paragraphes pour vérifier que les retours à la ligne s'affichent correctement. Il contient aussi des caractères spéciaux pour vérifier qu'ils ne sont jamais interprétés comme du HTML : <b>ceci ne doit pas être en gras</b> & <script>alert('non')</script>.\n\nDans la vraie édition, ce texte expliquera le contexte, les chiffres clés et les prochaines étapes.",
+      "publishedAt": "2026-12-24T19:05:00.000Z",
+      "sensitive": false,
+      "sources": [
+        {
+          "name": "Source exemple A",
+          "url": "https://example.com/article-8"
+        }
+      ],
+      "image": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/ca2c/live/a98329b0-0091-11f2-ab96-45b32b02d0a2.jpg",
+        "credit": "BBC News"
+      }
+    },
+    {
+      "id": "exemple-9",
+      "rank": 9,
+      "category": "international",
+      "title": "[Exemple] Fait divers : un sauvetage spectaculaire en mer filmé en Australie",
+      "summary": "Ceci est un résumé fictif de deux à trois lignes. Il sert uniquement à tester l'affichage de l'application sur ton iPhone et ton Mac.",
+      "details": "Ceci est un développement fictif, préparé à l'avance comme le fera Claude chaque matin.\n\nIl contient plusieurs paragraphes pour vérifier que les retours à la ligne s'affichent correctement. Il contient aussi des caractères spéciaux pour vérifier qu'ils ne sont jamais interprétés comme du HTML : <b>ceci ne doit pas être en gras</b> & <script>alert('non')</script>.\n\nDans la vraie édition, ce texte expliquera le contexte, les chiffres clés et les prochaines étapes.",
+      "publishedAt": "2026-12-24T17:35:00.000Z",
+      "sensitive": false,
+      "sources": [
+        {
+          "name": "Source exemple A",
+          "url": "https://example.com/article-9"
+        }
+      ],
+      "video": {
+        "url": "https://example.net/video-sauvetage",
+        "title": "Vidéo d'exemple (site non intégrable)"
+      }
+    },
+    {
+      "id": "exemple-10",
+      "rank": 10,
+      "category": "sciences",
+      "title": "[Exemple] Espace : une sonde européenne transmet ses premières images de Jupiter",
+      "summary": "Ceci est un résumé fictif de deux à trois lignes. Il sert uniquement à tester l'affichage de l'application sur ton iPhone et ton Mac.",
+      "details": "Ceci est un développement fictif, préparé à l'avance comme le fera Claude chaque matin.\n\nIl contient plusieurs paragraphes pour vérifier que les retours à la ligne s'affichent correctement. Il contient aussi des caractères spéciaux pour vérifier qu'ils ne sont jamais interprétés comme du HTML : <b>ceci ne doit pas être en gras</b> & <script>alert('non')</script>.\n\nDans la vraie édition, ce texte expliquera le contexte, les chiffres clés et les prochaines étapes.",
+      "publishedAt": "2026-12-24T16:05:00.000Z",
+      "sensitive": false,
+      "sources": [
+        {
+          "name": "Source exemple A",
+          "url": "https://example.com/article-10"
+        }
+      ],
+      "image": {
+        "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/4f34/live/43824a60-ffe2-11f1-857b-116d6e26972c.png",
+        "credit": "BBC News"
+      }
+    }
+  ]
+}
