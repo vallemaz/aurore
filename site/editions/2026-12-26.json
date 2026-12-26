@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "date": "2026-12-26",
+  "generatedAt": "2026-12-26T14:59:03+01:00",
+  "items": [
+    {
+      "id": "ukraine-frappes-fin-treve-noel",
+      "rank": 1,
+      "category": "international",
+      "title": "Ukraine : la Russie frappe Kiev et Zaporijjia dès la fin de la trêve de Noël",
+      "summary": "Une heure environ après l'expiration de la trêve de Noël, des missiles balistiques russes ont frappé Kiev, où un site d'infrastructure a été touché : coupures d'eau et plus de 3 000 immeubles sans chauffage. Un mort et 14 blessés à Kiev, une morte à Zaporijjia.",
+      "details": "Dans la nuit du vendredi 25 au samedi 26 décembre, la Russie a repris ses frappes environ une heure après la fin de la trêve de Noël, selon franceinfo (avec l'AFP). Cette trêve, négociée sous la médiation de Donald Trump, était la première de trois trêves des fêtes ; les deux suivantes sont prévues du 31 décembre au 2 janvier et du 6 au 8 janvier. Les deux camps avaient dénoncé des violations pendant la trêve.\n\nÀ Kiev, des missiles balistiques ont touché la capitale. Le maire Vitali Klitschko a indiqué qu'un site d'« infrastructure » avait été frappé, provoquant des coupures d'eau dans une grande partie de la ville. Selon le dernier bilan de franceinfo, une personne est morte à l'hôpital et 14 autres ont été blessées, dont quatre grièvement ; un premier bilan de l'administration militaire de la ville faisait état de 11 blessés. Le président Volodymyr Zelensky a déclaré que plus de 3 000 immeubles d'habitation de Kiev étaient privés de chauffage.\n\nMoscou a confirmé l'attaque sur Kiev et affirme avoir visé une centrale thermique qui alimente des sites de production militaire.\n\nÀ Zaporijjia, une femme âgée a été tuée et quatre personnes blessées lorsqu'un immeuble d'habitation a été touché. Les autorités de Vinnytsia ont signalé des frappes nocturnes ; l'Ukraine dit qu'Odessa et Ternopil ont aussi été visées, un drone russe ayant en partie détruit un immeuble de grande hauteur à Ternopil.\n\nCes frappes interviennent trois jours après une attaque massive russe sur l'Ukraine, la veille de la trêve.",
+      "publishedAt": "2026-12-26T07:16:00+01:00",
+      "sensitive": true,
+      "sources": [
+        {
+          "name": "franceinfo",
+          "url": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/kiev-frappee-par-des-missiles-russes-des-la-fin-de-la-treve-de-noel_8344967.html"
+        },
+        {
+          "name": "Presse Évasion",
+          "url": "https://www.presse-evasion.fr/article/revue-presse-26-12-2026"
+        }
+      ],
+      "image": {
+        "url": "https://www.franceinfo.fr/pictures/y-t0L5DpTs9d1_uSLQk-RuVUYYI/0x520:5000x3333/1500x843/2026/12/26/6b2f835bb986c572011834.jpg",
+        "credit": "franceinfo"
+      }
+    },
+    {
+      "id": "finlande-missile-kh-101",
+      "rank": 2,
+      "category": "international",
+      "title": "Finlande : l'engin abattu serait un missile de croisière russe Kh-101, Moscou renvoie vers l'Ukraine",
+      "summary": "Selon les enquêteurs finlandais cités par franceinfo, l'objet abattu mercredi est un missile Kh-101 tiré depuis un avion. Le président Stubb écarte une cible délibérée ; le Kremlin refuse de commenter et évoque des drones ukrainiens.",
+      "details": "Nouveau par rapport à la veille : l'identification se précise. Le mercredi 23 décembre, un engin avait été abattu dans le centre de la Finlande après avoir été poursuivi pendant 35 minutes par des avions de chasse. Selon franceinfo (26 décembre), le chef des gardes-frontières finlandais indique que les constatations permettent de confirmer un missile de croisière russe Kh-101 tiré depuis un avion.\n\nLe média public finlandais Yle, dont la page du 25 décembre est plus prudente, rapporte que le président Alexander Stubb parle d'un missile de croisière « vraisemblablement » russe. Une légende de photo y désigne un Kh-101, et le garde-frontière a pris contact avec la partie russe pour obtenir des précisions. Il y a donc une nuance : la confirmation ferme du type de missile repose sur franceinfo, tandis que Yle emploie le conditionnel pour l'origine.\n\nAlexander Stubb a dit qu'il n'y avait aucune raison de penser que la Finlande était visée délibérément et qu'elle ne faisait pas face à une menace militaire directe à ce stade. Selon Yle, trois sources militaires jugent difficile de savoir si le tir était volontaire ou accidentel.\n\nLe Kremlin, par la voix de Dmitri Peskov, n'a pas commenté le missile lui-même ; le 25 décembre, il a affirmé qu'il pouvait venir de n'importe où et évoqué les drones ukrainiens survolant la Russie, sans preuve dans l'article. Le secrétaire général de l'OTAN, Mark Rutte, a exprimé sa « totale solidarité » avec la Finlande et annoncé un renforcement de la défense du flanc est. La Finlande, membre de l'OTAN depuis environ deux ans, partage environ 1 300 km de frontière avec la Russie. Yle fait aussi état d'un appareil de l'armée de l'air russe soupçonné d'avoir violé l'espace aérien finlandais.",
+      "publishedAt": "2026-12-26T08:55:00+01:00",
+      "sensitive": true,
+      "sources": [
+        {
+          "name": "franceinfo",
+          "url": "https://www.franceinfo.fr/monde/russie/finlande-un-missile-de-croisiere-russe-kh-101-a-ete-abattu-en-plein-c-ur-du-pays_8345000.html"
+        },
+        {
+          "name": "Yle",
+          "url": "https://yle.fi/a/74-20185395"
+        }
+      ],
+      "image": {
+        "url": "https://www.franceinfo.fr/pictures/epr6hopQVSMdxIvPZ0gcPdsBG1I/4x0:1444x810/1500x843/2026/12/26/6b2f727156156464756144.jpg",
+        "credit": "franceinfo"
+      }
+    },
+    {
+      "id": "cuba-navire-guerre-us-pressions",
+      "rank": 3,
+      "category": "international",
+      "title": "Cuba : un navire de guerre américain aperçu au large, la Chine demande l'arrêt des menaces",
+      "summary": "Un navire amphibie américain avec des hélicoptères a été filmé près de Cuba le soir de Noël. Pékin exige l'arrêt des menaces d'intervention, et Trinidad-et-Tobago réduit ses liens avec La Havane. Trump a dit décider dans les semaines à venir d'une éventuelle action.",
+      "details": "Ce qui est nouveau : le soir de Noël, des passagers du paquebot Volendam ont aperçu l'USS Hershel « Woody » Williams, navire expéditionnaire de l'US Navy, à quelques kilomètres de Cuba, avec plusieurs hélicoptères militaires sur le pont. Un passager a filmé la scène ; selon Euronews, Reuters et des blogs spécialisés ont confirmé la position du navire grâce aux données de suivi maritime. Le Commandement Sud américain avait annoncé le 22 décembre des exercices dans les Caraïbes, près de Guantánamo, couvrant l'interdiction maritime, la récupération de personnel et l'évacuation sanitaire. L'AP rapportait que l'administration prévoit d'envoyer du personnel et du matériel à Guantánamo, ce que un responsable américain dit sans lien nécessaire avec une opération contre le gouvernement cubain.\n\nLe 25 décembre, le porte-parole de la diplomatie chinoise, Guo Jiakun, a demandé aux États-Unis de cesser « immédiatement » leurs menaces d'intervention militaire et de lever le blocus et les sanctions, disant vouloir continuer à soutenir Cuba. Le même jour, Trinidad-et-Tobago a réduit ses relations diplomatiques avec Cuba en retirant son personnel, tout en maintenant les relations consulaires, après la décision similaire de la Colombie, selon Euronews.\n\nRappel du contexte : dans un entretien à NBC le 24 décembre, Donald Trump n'a pas exclu une action militaire et a dit que son administration déciderait « dans les prochaines semaines ». Le président cubain Miguel Díaz-Canel a averti que toute attaque se heurterait à « l'enfer sur terre ». Depuis janvier 2026, Washington impose à Cuba un blocus pétrolier quasi total, après le retrait de Nicolás Maduro du pouvoir au Venezuela, allié majeur de La Havane.",
+      "publishedAt": "2026-12-26T09:56:00+01:00",
+      "sensitive": true,
+      "sources": [
+        {
+          "name": "Euronews",
+          "url": "https://fr.euronews.com/2026/12/26/au-large-de-cuba-un-navire-de-guerre-americain-surprend-des-croisieristes"
+        },
+        {
+          "name": "franceinfo",
+          "url": "https://www.franceinfo.fr/monde/cuba/la-chine-appelle-les-etats-unis-a-cesser-leurs-menaces-de-recours-a-la-force-contre-cuba_8344355.html"
+        }
+      ],
+      "image": {
+        "url": "https://images.euronews.com/articles/stories/10/04/88/01/1200x675_cmsv2_9d6cb417-8deb-577c-aaea-a6ae32d2d4fe-10048801.jpg",
+        "credit": "Euronews"
+      }
+    },
+    {
+      "id": "etats-unis-intemperies-noel",
+      "rank": 4,
+      "category": "international",
+      "title": "États-Unis : tempêtes de neige et pluies paralysent le pays pendant les fêtes",
+      "summary": "Neige à l'Ouest, fortes pluies à l'Est : en trois jours, près de 90 000 vols ont été retardés et 10 000 annulés. Environ 250 000 foyers étaient sans électricité le 25 décembre ; le retour à la normale pourrait aller jusqu'à dimanche.",
+      "details": "Selon franceinfo, le pays est coupé en deux pendant les fêtes de Noël : l'Est subit de fortes pluies, l'Ouest une violente tempête de neige, avec jusqu'à 60 cm en 24 heures par endroits.\n\nDans les airs, près de 90 000 vols ont été retardés et 10 000 annulés en trois jours. À l'aéroport de Minneapolis, un avion a dérapé et reste bloqué. Euronews avait relevé le 25 décembre des centaines d'annulations de vols liées à la tempête hivernale.\n\nDans le Maine, des vents violents et de fortes pluies ont perturbé le trafic aérien le soir du 24 décembre. En Alabama, plus de 25 cm de pluie sont tombés en une journée : une conduite d'eau a cédé et une route s'est effondrée.\n\nLe 25 décembre, près de 250 000 foyers étaient privés d'électricité. Le retour à la normale pourrait prendre jusqu'à dimanche dans certaines zones.",
+      "publishedAt": "2026-12-26T09:46:00+01:00",
+      "sensitive": false,
+      "sources": [
+        {
+          "name": "franceinfo",
+          "url": "https://www.franceinfo.fr/monde/usa/etats-unis-de-fortes-intemperies-paralysent-le-pays_8345027.html"
+        },
+        {
+          "name": "Euronews",
+          "url": "https://fr.euronews.com/video/2026/12/26/linfo-du-jour-26-decembre-2026-mi-journee"
+        }
+      ],
+      "image": {
+        "url": "https://www.franceinfo.fr/pictures/VV4A_lTDCMvEKskFzy9J6KxcWDM/13x0:1449x808/1500x843/2026/12/26/6b2f7e67c0d35934782084.jpg",
+        "credit": "franceinfo"
+      }
+    },
+    {
+      "id": "iss-deuxieme-sortie-spatiale-refroidissement",
+      "rank": 5,
+      "category": "sciences",
+      "title": "ISS : nouvelle sortie spatiale dimanche pour réparer le circuit de refroidissement",
+      "summary": "Joshua Kutryk et Anil Menon sortiront à nouveau dimanche 27 décembre à 13 h 30 (heure de Paris) pour remplacer un module de pompe défaillant. L'équipage de sept personnes n'est pas en danger ; une troisième sortie reste possible.",
+      "details": "Un circuit de refroidissement externe de la Station spatiale internationale est tombé en panne lundi 21 décembre. La NASA précise que les sept membres d'équipage sont en sécurité et que le second circuit externe fonctionne normalement.\n\nLors de la première sortie, le soir de Noël (6 h 20), Anil Menon (NASA) et Joshua Kutryk (Agence spatiale canadienne) ont retiré deux des quatre raccords de fluide (ammoniac) du module de pompe défaillant et débranché trois des cinq connecteurs électriques. Un dispositif de positionnement coincé a empêché le retrait du troisième raccord ; le quatrième n'a pas été tenté.\n\nDimanche, selon franceinfo, les deux astronautes tenteront de finir de retirer les conduites, d'installer le module de rechange, de le boulonner et de reconnecter les circuits de fluide et les câbles électriques. La sortie sera diffusée en direct sur NASA.gov. La NASA prévoit une ou plusieurs sorties supplémentaires si nécessaire, et une troisième sortie peut être programmée.\n\nLa station doit être retirée du service d'ici 2030.",
+      "publishedAt": "2026-12-26T11:48:00+01:00",
+      "sensitive": false,
+      "sources": [
+        {
+          "name": "franceinfo",
+          "url": "https://www.franceinfo.fr/sciences/astronomie/nouvelle-sortie-spatiale-de-deux-astronautes-de-l-iss-dimanche-pour-effectuer-une-reparation_8345072.html"
+        },
+        {
+          "name": "NASA",
+          "url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/"
+        }
+      ],
+      "image": {
+        "url": "https://www.franceinfo.fr/pictures/XjxKZS53fXYaf85GP6TWTzUImVk/0x0:2560x1440/1500x843/2026/12/26/6b2f9a202f22c190186670.jpg",
+        "credit": "franceinfo"
+      }
+    }
+  ]
+}
