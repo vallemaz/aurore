@@ -503,6 +503,20 @@ body {
 
 .chat-secours { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--texte-doux); }
 
+/* Texte d'abonnement aux notifications */
+.notif-texte {
+  width: 100%;
+  margin: 0 0 8px;
+  font: 12px/1.4 ui-monospace, Menlo, monospace;
+  color: var(--texte-doux);
+  background: var(--fond);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  padding: 10px;
+  resize: none;
+  word-break: break-all;
+}
+
 /* Pied de page */
 .pied {
   padding: 24px 16px 40px;

@@ -5,6 +5,7 @@
 import { lecteurVideo } from "./video.js";
 import { initParametres } from "./parametres.js";
 import { blocChat } from "./chat.js";
+import { initNotifications } from "./notifications.js";
 import { aujourdhuiParis, titreJour, libelleCourt, horodatageCourt, heureSeule, dateHeure } from "./format.js";
 
 const THEMES = {
@@ -268,4 +269,5 @@ if ("serviceWorker" in navigator) {
 }
 
 initParametres();
+initNotifications();
 demarrer();

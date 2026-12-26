@@ -59,6 +59,16 @@
         <p id="param-erreur-ajout" class="param-erreur" role="alert" hidden></p>
         <ul id="param-perso" class="param-perso"></ul>
 
+        <h3>Notifications</h3>
+        <p class="param-aide">« Actualités du jour » à 9 h en semaine et 11 h le week-end, avec les 3 actus principales.</p>
+        <button id="notif-activer" class="bouton-contour" type="button">Activer les notifications</button>
+        <p id="notif-etat" class="param-aide param-code-etat"></p>
+        <div id="notif-resultat" hidden>
+          <p class="param-aide">Texte d'abonnement de cet iPhone, à enregistrer dans GitHub (secret <strong>PUSH_SUBSCRIPTION</strong>) :</p>
+          <textarea id="notif-texte" class="notif-texte" rows="4" readonly aria-label="Texte d'abonnement aux notifications"></textarea>
+          <button id="notif-copier" class="bouton-contour" type="button">Copier</button>
+        </div>
+
         <h3>Chat sur les actus</h3>
         <p class="param-aide">Code d'accès au chat, gardé uniquement sur cet appareil. Il empêche les autres d'utiliser ton quota gratuit.</p>
         <div class="param-ajout">
