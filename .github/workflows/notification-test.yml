@@ -3,6 +3,12 @@ name: Notification de test
 
 on:
   workflow_dispatch:
+    inputs:
+      type:
+        description: "test = message de test ; edition = « Actualités du jour » avec les 3 actus de la dernière édition"
+        type: choice
+        options: [test, edition]
+        default: test
 
 permissions:
   contents: read
@@ -17,8 +23,15 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --omit=dev
-      - name: Envoyer la notification de test
+      - name: Envoyer la notification
         env:
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           PUSH_SUBSCRIPTION: ${{ secrets.PUSH_SUBSCRIPTION }}
-        run: node scripts/notify.mjs test
+          TYPE: ${{ inputs.type }}
+        run: |
+          if [ "$TYPE" = "edition" ]; then
+            export TITRES="$(node -e 'const fs=require("fs");const i=JSON.parse(fs.readFileSync("site/editions/index.json"));const e=JSON.parse(fs.readFileSync("site/editions/"+i.editions[0].date+".json"));console.log(JSON.stringify(e.items.slice(0,3).map(a=>a.title)))')"
+            node scripts/notify.mjs edition
+          else
+            node scripts/notify.mjs test
+          fi
