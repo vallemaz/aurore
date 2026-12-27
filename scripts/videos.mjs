@@ -110,14 +110,32 @@ export async function verifierVideo(adresse, { lireUrl = lire, sujet = "" } = {}
   }
 }
 
+export const MAX_CANDIDATES = 5;
+
+/**
+ * Pour chaque actu, essaie les vidéos candidates dans l'ordre (champ "video" puis liste "videos" proposée par Claude)
+ * et garde la première lisible dans l'app. La liste "videos" n'est jamais publiée.
+ */
 export async function verifierVideos(edition, options) {
   const actus = [...edition.items, ...(edition.reserve ?? [])];
   const bilan = await Promise.all(
     actus.map(async (actu) => {
-      if (!actu.video) return null;
-      const verdict = await verifierVideo(actu.video.url, { ...options, sujet: `${actu.title} ${actu.video.title}` });
-      if (!verdict.garder) delete actu.video;
-      return { id: actu.id, ...verdict };
+      const candidates = [actu.video, ...(Array.isArray(actu.videos) ? actu.videos : [])]
+        .filter((v) => v && typeof v.url === "string" && typeof v.title === "string")
+        .slice(0, MAX_CANDIDATES);
+      delete actu.video;
+      delete actu.videos;
+      if (candidates.length === 0) return null;
+      const refus = [];
+      for (const c of candidates) {
+        const verdict = await verifierVideo(c.url, { ...options, sujet: `${actu.title} ${c.title}` });
+        if (verdict.garder) {
+          actu.video = { url: c.url, title: c.title };
+          return { id: actu.id, garder: true, raison: `${verdict.raison}, candidate ${refus.length + 1}/${candidates.length}` };
+        }
+        refus.push(verdict.raison);
+      }
+      return { id: actu.id, garder: false, raison: refus.join(" ; ") };
     })
   );
   return bilan.filter(Boolean);
@@ -133,5 +151,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const bilan = await verifierVideos(edition);
   writeFileSync(chemin, JSON.stringify(edition, null, 2) + "\n");
   for (const b of bilan) console.log(`${b.garder ? "🎬 gardée " : "✂️  retirée"} : ${b.id} (${b.raison})`);
-  console.log(`${bilan.filter((b) => b.garder).length} vidéo(s) publiée(s) sur ${bilan.length} proposée(s)`);
+  console.log(`${bilan.filter((b) => b.garder).length} actu(s) avec vidéo, sur ${bilan.length} avec des propositions`);
 }

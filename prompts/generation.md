@@ -43,12 +43,13 @@ Règles de sélection :
 # Vidéos : à chercher activement
 
 Le lecteur veut beaucoup plus de vidéos, surtout pour le sport.
-- **Pour chaque actu sport** : cherche une vidéo **résumé ou récap officielle de 4 minutes maximum** (meilleurs moments d'un match, KO d'un combat, temps forts d'une course). Fais une recherche dédiée. **Méthode qui marche : WebSearch limité aux sites vidéo**, avec le paramètre `allowed_domains` à `["youtube.com"]` (ou `["dailymotion.com"]`), et une requête comme « Hull City Liverpool highlights » ou « résumé Hull Liverpool ». Les résultats donnent directement les adresses `https://www.youtube.com/watch?v=…` : choisis celle dont le titre correspond au match ou à l'événement, publiée par une chaîne officielle si possible, et pas une simulation, un « watchalong » ou une réaction. (N'ouvre pas la page de recherche de YouTube avec WebFetch : elle est illisible.) Une adresse YouTube ou Dailymotion est bien meilleure qu'une page web contenant une vidéo : elle se lit directement dans l'app. Privilégie les chaînes officielles : ligue (NBA, Ligue 1, Premier League, UFC…), club, diffuseur (Canal+, beIN Sports, L'Équipe, DAZN, RMC Sport), organisateur.
-- **Pour les autres actus** : ajoute une vidéo courte quand il en existe une pertinente (reportage, déclaration, images de l'événement) publiée par un média reconnu sur YouTube ou Dailymotion.
-- **La vidéo doit se lire dans l'app, sans quitter Aurore** : uniquement des adresses **YouTube, Dailymotion ou Vimeo**. Pas de page web, ni de post X, Instagram ou TikTok. Évite les vidéos réservées aux membres d'une chaîne, et préfère les chaînes officielles françaises ou internationales (les vidéos bloquées en France sont retirées automatiquement). Si la première vidéo trouvée ne convient pas, propose-en une autre.
+- **Pour chaque actu sport** : cherche une vidéo **résumé ou récap de 4 minutes maximum** (meilleurs moments d'un match, KO d'un combat, temps forts d'une course). Fais une recherche dédiée. **Méthode qui marche : WebSearch limité aux sites vidéo**, avec le paramètre `allowed_domains` à `["youtube.com"]` (ou `["dailymotion.com"]`), et une requête comme « Hull City Liverpool highlights » ou « résumé Hull Liverpool ». Les résultats donnent directement les adresses `https://www.youtube.com/watch?v=…`. Fais plusieurs recherches (en français et en anglais : « résumé », « highlights », noms des équipes ou des combattants).
+- **Propose 3 à 5 vidéos candidates par actu sport**, de chaînes différentes, dans le champ `videos` (la meilleure en premier) : elles sont testées dans l'ordre et la première lisible en France est gardée. Écarte les simulations, « watchalong », podcasts et réactions longues.
+- **Attention au blocage en France** : les chaînes des diffuseurs américains ou étrangers (NBC Sports, ESPN, NBA, Fox, TNT, Stan, Sky…) sont presque toujours **bloquées en France**. Privilégie : les **chaînes officielles des clubs** (Man City, Liverpool FC, Chelsea FC, Real Madrid, San Antonio Spurs…), des ligues qui diffusent mondialement (Ligue 1, UFC, LNR…), et les **diffuseurs français** (CANAL+ Sport, beIN SPORTS France, L'Équipe, RMC Sport, DAZN France, France TV Sport), puis d'autres chaînes en dernier recours. (N'ouvre pas la page de recherche de YouTube avec WebFetch : elle est illisible.) Une adresse YouTube ou Dailymotion est bien meilleure qu'une page web contenant une vidéo : elle se lit directement dans l'app. - **Pour les autres actus** : ajoute une vidéo courte quand il en existe une pertinente (reportage, déclaration, images de l'événement) publiée par un média reconnu sur YouTube ou Dailymotion.
+- **La vidéo doit se lire dans l'app, sans quitter Aurore** : uniquement des adresses **YouTube, Dailymotion ou Vimeo**. Pas de page web, ni de post X, Instagram ou TikTok. Évite les vidéos réservées aux membres d'une chaîne.
 - N'ajoute une vidéo QUE si tu as vu son adresse exacte dans un résultat de recherche ou une page consultée, et qu'elle correspond précisément au sujet.
 - **N'invente jamais, ne reconstruis jamais, ne devine jamais une adresse de vidéo.** Dans le doute, pas de vidéo. Chaque vidéo est vérifiée automatiquement : une adresse introuvable, non lisible dans l'app, bloquée en France, de plus de 4 min 30 ou dont le titre ne correspond pas au sujet est retirée.
-- Ne télécharge rien. Le champ `title` décrit la vidéo en quelques mots (ex. « Résumé : Spurs - Knicks (3 min) »).
+- Ne télécharge rien. Le champ `title` de chaque candidate décrit la vidéo en quelques mots (ex. « Résumé : Spurs - Knicks (3 min) »).
 
 # Illustration : chaque actu doit avoir une image
 
@@ -97,7 +98,10 @@ Le fichier `{{SORTIE}}` contient uniquement ce JSON (pas de texte autour) :
         { "name": "Nom du média", "url": "https://www.media-a.fr/adresse-exacte-de-l-article-lu" },
         { "name": "Autre média", "url": "https://www.media-b.com/adresse-exacte-de-l-article-lu" }
       ],
-      "video": { "url": "https://www.youtube.com/watch?v=identifiant-vu", "title": "Description courte" },
+      "videos": [
+        { "url": "https://www.youtube.com/watch?v=identifiant-vu-1", "title": "Résumé (chaîne officielle du club)" },
+        { "url": "https://www.dailymotion.com/video/identifiant-vu-2", "title": "Résumé (diffuseur français)" }
+      ],
       "illustration": { "pages": ["https://www.media-c.fr/autre-article-sur-ce-sujet"], "wikipedia": "Titre exact de l'article Wikipédia" }
     }
   ],
@@ -105,14 +109,14 @@ Le fichier `{{SORTIE}}` contient uniquement ce JSON (pas de texte autour) :
 }
 ```
 
-- `reserve` est une liste d'actus au même format que `items` (dans l'exemple elle est vide pour rester court ; toi, remplis-la). `rank` va de 1 à N dans le fil, puis continue dans la réserve (si le fil a 8 actus, la réserve commence à 9). Le champ `video` est facultatif : omets-le s'il n'y a pas de vidéo vérifiée. Les actus de la réserve ont exactement les mêmes champs et les mêmes règles que celles du fil.
-- Le champ `illustration` sert uniquement à trouver l'image ; il n'est pas publié. Aucun autre champ n'est accepté. Le fichier est vérifié automatiquement : s'il est invalide, il est rejeté.
+- `reserve` est une liste d'actus au même format que `items` (dans l'exemple elle est vide pour rester court ; toi, remplis-la). `rank` va de 1 à N dans le fil, puis continue dans la réserve (si le fil a 8 actus, la réserve commence à 9). Le champ `videos` (liste de candidates) est facultatif : omets-le s'il n'y a aucune vidéo trouvée. Les actus de la réserve ont exactement les mêmes champs et les mêmes règles que celles du fil.
+- Les champs `illustration` et `videos` servent uniquement à trouver l'image et la vidéo ; ils ne sont pas publiés tels quels. Aucun autre champ n'est accepté. Le fichier est vérifié automatiquement : s'il est invalide, il est rejeté.
 
 # Liste de contrôle, avant d'écrire le fichier
 
 - [ ] Le fil compte au plus 10 actus, dont au moins 2 à 3 actus sport hors PSG, et pas plus de 3 à 4 actus internationales (sauf événement exceptionnel).
 - [ ] **La réserve contient 3 actus** (sujets différents du fil), avec tous leurs champs. Ne la laisse vide que s'il n'existe vraiment aucun autre sujet notable.
-- [ ] Chaque actu sport a fait l'objet d'une recherche de vidéo résumé (YouTube en priorité), et chaque vidéo est une adresse YouTube, Dailymotion ou Vimeo.
+- [ ] Chaque actu sport a fait l'objet d'une recherche de vidéo résumé (YouTube en priorité), avec 3 à 5 candidates dans `videos` (adresses YouTube, Dailymotion ou Vimeo, chaînes non bloquées en France en priorité).
 - [ ] Chaque actu (fil et réserve) a un champ `illustration` avec au moins le titre d'un article Wikipédia.
 - [ ] Toutes les adresses (sources, vidéos) ont été vues dans tes recherches ; aucune n'est inventée.
 

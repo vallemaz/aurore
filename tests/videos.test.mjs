@@ -71,3 +71,19 @@ test("YouTube : retire une vidéo réservée aux membres ou bloquée en France",
   assert.equal((await verifierVideo("https://youtu.be/aaaaaaaaaaa", { lireUrl: page('"availableCountries":["US","GB"],"lengthSeconds":"100"') })).garder, false);
   assert.equal((await verifierVideo("https://youtu.be/aaaaaaaaaaa", { lireUrl: page('"playabilityStatus":{"status":"OK"},"availableCountries":["BE","FR"],"lengthSeconds":"100"') })).garder, true);
 });
+
+test("plusieurs candidates : garde la première lisible, la liste n'est pas publiée", async () => {
+  const edition = { items: [{ id: "a", title: "Newcastle Manchester City", videos: [
+    { url: "https://youtu.be/bloqueeFR01", title: "Newcastle v Man City NBC" },
+    { url: "https://www.lequipe.fr/video", title: "Newcastle City" },
+    { url: "https://youtu.be/officielle1", title: "Newcastle 1-2 Man City highlights" },
+  ] }] };
+  const lireUrl = async (u) => {
+    if (u.includes("oembed")) return reponse(200, JSON.stringify({ title: "Newcastle 1-2 Man City highlights" }));
+    return reponse(200, u.includes("bloqueeFR01") ? '"availableCountries":["US"]' : '"lengthSeconds":"137"');
+  };
+  const bilan = await verifierVideos(edition, { lireUrl });
+  assert.deepEqual(edition.items[0].video, { url: "https://youtu.be/officielle1", title: "Newcastle 1-2 Man City highlights" });
+  assert.equal(edition.items[0].videos, undefined);
+  assert.match(bilan[0].raison, /candidate 3\/3/);
+});

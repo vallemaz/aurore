@@ -65,5 +65,9 @@ test("l'exemple de format donné à Claude passe le contrôleur (une fois les da
   // "illustration" est une indication pour scripts/images.mjs, qui la retire avant la vérification
   assert.ok(json.items[0].illustration.wikipedia);
   delete json.items[0].illustration;
+  // "videos" (candidates) est transformé par scripts/videos.mjs en un champ "video" unique
+  assert.ok(json.items[0].videos.length >= 2);
+  json.items[0].video = json.items[0].videos[0];
+  delete json.items[0].videos;
   assert.deepEqual(validateEdition(json), []);
 });
