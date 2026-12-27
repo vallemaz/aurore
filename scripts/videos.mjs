@@ -1,8 +1,9 @@
 // Vérifie les vidéos proposées par Claude avant publication.
 // Utilisation : node scripts/videos.mjs chemin/vers/edition.json
 //
-// - YouTube, Dailymotion, Vimeo : la vidéo doit exister, et durer au plus DUREE_MAX secondes (résumés courts).
-// - Autres sites : l'adresse ne doit pas renvoyer « introuvable ».
+// Seules les vidéos LISIBLES DANS L'APP sont gardées : YouTube, Dailymotion ou Vimeo, dont l'auteur autorise
+// la lecture sur d'autres sites, qui existent, et qui durent au plus DUREE_MAX secondes (résumés courts).
+// Les autres (pages web, X, Instagram, TikTok…) obligeraient à quitter l'app : elles sont retirées.
 // Une vidéo qui ne passe pas est retirée (l'actu reste, sans vidéo). En cas de doute réseau, on la garde.
 // Les pages lues sont des données non fiables : on n'y cherche qu'un nombre (la durée).
 
@@ -35,6 +36,17 @@ export function identifier(adresse) {
   return { plateforme: "autre" };
 }
 
+/** La page YouTube indique-t-elle que la vidéo ne peut pas être lue hors de YouTube ? */
+export function bloqueeHorsYoutube(html) {
+  if (/"playableInEmbed":false/.test(html)) return "lecture interdite hors de YouTube";
+  const statut = html.match(/"playabilityStatus":\{"status":"([A-Z_]+)"/)?.[1];
+  if (statut && statut !== "OK") return `illisible (${statut})`;
+  // Le robot tourne aux États-Unis : on vérifie explicitement que la vidéo est autorisée en France
+  const pays = html.match(/"availableCountries":\[([^\]]*)\]/)?.[1];
+  if (pays !== undefined && !pays.includes('"FR"')) return "bloquée en France";
+  return null;
+}
+
 /** Durée en secondes lue dans une page YouTube ("lengthSeconds":"123" ou itemprop duration PT3M12S) */
 export function dureeYoutube(html) {
   const a = html.match(/"lengthSeconds":"(\d+)"/);
@@ -62,33 +74,37 @@ export async function verifierVideo(adresse, { lireUrl = lire, sujet = "" } = {}
     if (v.plateforme === "youtube") {
       const o = await lireUrl(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/watch?v=${v.id}`)}`);
       if (o.status === 404 || o.status === 400) return { garder: false, raison: "vidéo YouTube introuvable" };
+      if (o.status === 401 || o.status === 403) return { garder: false, raison: "lecture interdite hors de YouTube" };
       if (o.ok && sujet) {
         const titreVideo = String((await o.json()).title || "");
         if (titreVideo && correspondance(sujet, titreVideo) < 0) return { garder: false, raison: `ne correspond pas au sujet (« ${titreVideo.slice(0, 60)} »)` };
       }
       const page = await lireUrl(`https://www.youtube.com/watch?v=${v.id}`);
-      const duree = page.ok ? dureeYoutube((await page.text()).slice(0, 3_000_000)) : null;
+      const html = page.ok ? (await page.text()).slice(0, 3_000_000) : "";
+      const blocage = bloqueeHorsYoutube(html);
+      if (blocage) return { garder: false, raison: blocage };
+      const duree = html ? dureeYoutube(html) : null;
       if (duree !== null && duree > DUREE_MAX) return { garder: false, raison: `trop longue (${Math.round(duree / 60)} min)` };
       return { garder: true, raison: duree !== null ? `${duree} s` : "durée inconnue" };
     }
     if (v.plateforme === "dailymotion") {
-      const r = await lireUrl(`https://api.dailymotion.com/video/${encodeURIComponent(v.id)}?fields=duration`);
-      if (r.status === 404 || r.status === 400) return { garder: false, raison: "vidéo Dailymotion introuvable" };
-      const duree = r.ok ? (await r.json()).duration : null;
+      const r = await lireUrl(`https://api.dailymotion.com/video/${encodeURIComponent(v.id)}?fields=duration,allow_embed,status,private`);
+      if (r.status === 404 || r.status === 400 || r.status === 403) return { garder: false, raison: "vidéo Dailymotion introuvable" };
+      const infos = r.ok ? await r.json() : {};
+      if (infos.allow_embed === false || infos.private === true) return { garder: false, raison: "lecture interdite hors de Dailymotion" };
+      if (infos.status && infos.status !== "published") return { garder: false, raison: `illisible (${infos.status})` };
+      const duree = infos.duration ?? null;
       if (typeof duree === "number" && duree > DUREE_MAX) return { garder: false, raison: `trop longue (${Math.round(duree / 60)} min)` };
       return { garder: true, raison: typeof duree === "number" ? `${duree} s` : "durée inconnue" };
     }
     if (v.plateforme === "vimeo") {
       const r = await lireUrl(`https://vimeo.com/api/oembed.json?url=${encodeURIComponent(adresse)}`);
-      if (r.status === 404) return { garder: false, raison: "vidéo Vimeo introuvable" };
+      if (!r.ok) return { garder: false, raison: "vidéo Vimeo introuvable ou non intégrable" };
       const duree = r.ok ? (await r.json()).duration : null;
       if (typeof duree === "number" && duree > DUREE_MAX) return { garder: false, raison: `trop longue (${Math.round(duree / 60)} min)` };
       return { garder: true, raison: typeof duree === "number" ? `${duree} s` : "durée inconnue" };
     }
-    const r = await lireUrl(adresse, { redirect: "follow" });
-    r.body?.cancel?.().catch(() => {});
-    if (r.status === 404 || r.status === 410) return { garder: false, raison: "page introuvable" };
-    return { garder: true, raison: "non vérifiable" };
+    return { garder: false, raison: "ne se lit pas dans l'app (ni YouTube, ni Dailymotion, ni Vimeo)" };
   } catch {
     return { garder: true, raison: "réseau indisponible" };
   }

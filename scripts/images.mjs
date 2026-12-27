@@ -151,21 +151,84 @@ async function estUneImage(adresse) {
   }
 }
 
+// ---------- Secours : Wikipédia (images libres, créditées) ----------
+const AGENT_WIKI = "AuroreBot/1.0 (https://vallemaz.github.io/aurore)";
+
+// Wikipédia freine parfois les requêtes rapprochées : une seconde tentative après une courte pause
+async function lireJson(adresse) {
+  const premiere = await lireJsonUneFois(adresse);
+  if (premiere) return premiere;
+  await new Promise((r) => setTimeout(r, 1500));
+  return lireJsonUneFois(adresse);
+}
+
+async function lireJsonUneFois(adresse) {
+  const controle = new AbortController();
+  const minuteur = setTimeout(() => controle.abort(), DELAI_MS);
+  try {
+    const r = await fetch(adresse, { signal: controle.signal, headers: { "User-Agent": AGENT_WIKI, Accept: "application/json" } });
+    return r.ok ? await r.json() : null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(minuteur);
+  }
+}
+
+/** Image de l'article Wikipédia indiqué par Claude (titre exact), en français puis en anglais */
+async function imageArticleWikipedia(titre, lire = lireJson) {
+  for (const langue of ["fr", "en"]) {
+    const d = await lire(`https://${langue}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(titre.replace(/ /g, "_"))}`);
+    const url = d?.originalimage?.source || d?.thumbnail?.source;
+    if (url) return { url, credit: "Wikipédia" };
+  }
+  return null;
+}
+
+/** Image du premier article Wikipédia trouvé avec les mots du titre de l'actu */
+async function imageRechercheWikipedia(titreActu, lire = lireJson) {
+  const mots = [...motsCles(titreActu)].slice(0, 6).join(" ");
+  if (!mots) return [];
+  const d = await lire(
+    `https://fr.wikipedia.org/w/api.php?action=query&format=json&generator=search&gsrlimit=5&gsrsearch=${encodeURIComponent(mots)}&prop=pageimages&piprop=thumbnail&pithumbsize=1280`
+  );
+  return Object.values(d?.query?.pages ?? {})
+    .sort((a, b) => a.index - b.index)
+    .map((p) => p.thumbnail?.source)
+    .filter(Boolean)
+    .map((url) => ({ url, credit: "Wikipédia" }));
+}
+
 /**
  * Ajoute item.image quand une source en fournit une QUI CORRESPOND au sujet :
  * - toutes les sources sont lues, et on garde celle dont le titre ressemble le plus à celui de l'actu ;
  * - une page qui parle d'autre chose (page multi-sujets, direct, accueil) est écartée ;
  * - une même image ne sert jamais pour deux actus.
- * `lire` et `verifier` sont remplaçables pour les tests.
+ * Secours, pour qu'il y ait toujours une image : autres articles sur le même sujet repérés par Claude
+ * (champ "illustration.pages"), puis l'article Wikipédia qu'il indique ("illustration.wikipedia"),
+ * puis une recherche Wikipédia avec les mots du titre.
+ * `lire`, `verifier` et `lireWiki` sont remplaçables pour les tests.
  */
-export async function ajouterImages(edition, { lire = lirePage, verifier = estUneImage } = {}) {
+export async function ajouterImages(edition, { lire = lirePage, verifier = estUneImage, lireWiki = lireJson } = {}) {
   const actus = [...edition.items, ...(edition.reserve ?? [])];
   // 1) Candidats de chaque actu, en parallèle
   const candidats = await Promise.all(
     actus.map(async (actu) => {
       delete actu.image; // l'image ne vient jamais de Claude
+      const pagesEnPlus = (Array.isArray(actu.illustration?.pages) ? actu.illustration.pages : [])
+        .slice(0, 3)
+        .filter((u) => typeof u === "string" && /^https:\/\/[^/]+\.[^/]+/.test(u))
+        .map((url) => {
+          let nom = "Presse";
+          try {
+            nom = new URL(url).hostname.replace(/^www\./, "");
+          } catch {
+            /* adresse invalide : ignorée plus loin */
+          }
+          return { url, name: nom };
+        });
       const trouves = await Promise.all(
-        actu.sources.map(async (source, ordre) => {
+        [...actu.sources, ...pagesEnPlus].map(async (source, ordre) => {
           const page = await lire(source.url);
           if (!page) return null;
           const image = extraireImage(page.html, page.adresseFinale);
@@ -187,6 +250,23 @@ export async function ajouterImages(edition, { lire = lirePage, verifier = estUn
       break;
     }
   }
+  // 3) Secours Wikipédia pour les actus encore sans image
+  for (const actu of actus) {
+    if (actu.image) continue;
+    const pistes = [];
+    if (typeof actu.illustration?.wikipedia === "string" && actu.illustration.wikipedia.trim()) {
+      const article = await imageArticleWikipedia(actu.illustration.wikipedia.trim().slice(0, 200), lireWiki);
+      if (article) pistes.push(article);
+    }
+    pistes.push(...(await imageRechercheWikipedia(actu.title, lireWiki)));
+    for (const p of pistes) {
+      if (!/^https:\/\//.test(p.url) || utilisees.has(p.url) || !(await verifier(p.url))) continue;
+      actu.image = p;
+      utilisees.add(p.url);
+      break;
+    }
+  }
+  for (const actu of actus) delete actu.illustration; // indication pour ce programme uniquement, pas publiée
   return edition;
 }
 

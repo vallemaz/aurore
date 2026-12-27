@@ -5,7 +5,7 @@ import { lecteurVideo } from "../site/video.js";
 const src = (url) => lecteurVideo(url)?.src ?? null;
 
 test("YouTube : toutes les formes d'adresse", () => {
-  const attendu = "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ";
+  const attendu = "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?playsinline=1&autoplay=1&rel=0";
   assert.equal(src("https://www.youtube.com/watch?v=aqz-KE-bpKQ"), attendu);
   assert.equal(src("https://youtu.be/aqz-KE-bpKQ"), attendu);
   assert.equal(src("https://m.youtube.com/watch?v=aqz-KE-bpKQ&t=30"), attendu);
@@ -13,8 +13,8 @@ test("YouTube : toutes les formes d'adresse", () => {
 });
 
 test("autres sites connus", () => {
-  assert.equal(src("https://www.dailymotion.com/video/x8abcd1"), "https://www.dailymotion.com/embed/video/x8abcd1");
-  assert.equal(src("https://vimeo.com/123456789"), "https://player.vimeo.com/video/123456789");
+  assert.equal(src("https://www.dailymotion.com/video/x8abcd1"), "https://www.dailymotion.com/embed/video/x8abcd1?autoplay=1");
+  assert.equal(src("https://vimeo.com/123456789"), "https://player.vimeo.com/video/123456789?autoplay=1&playsinline=1");
   assert.equal(src("https://x.com/PSG_inside/status/1234567890123456789"), "https://platform.twitter.com/embed/Tweet.html?id=1234567890123456789&dnt=true");
   assert.equal(src("https://twitter.com/PSG_inside/status/1234567890123456789"), "https://platform.twitter.com/embed/Tweet.html?id=1234567890123456789&dnt=true");
   assert.equal(src("https://www.instagram.com/reel/C1a2b3c4d5/"), "https://www.instagram.com/reel/C1a2b3c4d5/embed/");

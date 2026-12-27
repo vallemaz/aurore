@@ -21,7 +21,7 @@ function youtube(u) {
     }
   }
   if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return null;
-  return { src: `https://www.youtube-nocookie.com/embed/${id}`, vertical };
+  return { src: `https://www.youtube-nocookie.com/embed/${id}?playsinline=1&autoplay=1&rel=0`, vertical };
 }
 
 function dailymotion(u) {
@@ -30,13 +30,13 @@ function dailymotion(u) {
   if (h === "dai.ly") id = u.pathname.slice(1);
   else if (h === "dailymotion.com") id = u.pathname.match(/^\/video\/([^/_]+)/)?.[1];
   if (!id || !/^[A-Za-z0-9]{5,12}$/.test(id)) return null;
-  return { src: `https://www.dailymotion.com/embed/video/${id}`, vertical: false };
+  return { src: `https://www.dailymotion.com/embed/video/${id}?autoplay=1`, vertical: false };
 }
 
 function vimeo(u) {
   if (hote(u) !== "vimeo.com") return null;
   const id = u.pathname.match(/^\/(\d{6,12})\/?$/)?.[1];
-  return id ? { src: `https://player.vimeo.com/video/${id}`, vertical: false } : null;
+  return id ? { src: `https://player.vimeo.com/video/${id}?autoplay=1&playsinline=1`, vertical: false } : null;
 }
 
 function x(u) {

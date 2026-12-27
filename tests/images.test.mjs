@@ -51,6 +51,7 @@ test("ajoute l'image de la première source qui en a une, avec crédit", async (
   await ajouterImages(edition, {
     lire: async (u) => ({ html: pages[u], adresseFinale: u }),
     verifier: async () => true,
+    lireWiki: async () => null,
   });
   assert.deepEqual(edition.items[0].image, { url: "https://img.lemonde.fr/vraie.jpg", credit: "Le Monde" });
   assert.equal(edition.items[1].image, undefined);
@@ -69,7 +70,7 @@ test("écarte l'image d'une page qui parle d'un autre sujet (page multi-sujets)"
     "https://f24.fr/emission": `<meta property="og:title" content="NBA : la revanche de Victor Wembanyama face aux Knicks"><meta property="og:image" content="https://f24.fr/wemby.jpg">`,
     "https://hb.com/doumbe": `<title>Cédric Doumbè met KO Jake Paul au sixième round</title><meta property="og:image" content="https://hb.com/doumbe.jpg">`,
   };
-  await ajouterImages(edition, { lire: async (u) => ({ html: pages[u], adresseFinale: u }), verifier: async () => true });
+  await ajouterImages(edition, { lire: async (u) => ({ html: pages[u], adresseFinale: u }), verifier: async () => true, lireWiki: async () => null });
   assert.deepEqual(edition.items[0].image, { url: "https://hb.com/doumbe.jpg", credit: "Hypebeast" });
 });
 
@@ -79,7 +80,7 @@ test("une même image ne sert jamais pour deux actus, et la réserve a aussi ses
     items: [{ title: "Wembanyama blessé à la cheville", sources: [{ name: "A", url: "https://x.fr/1" }] }],
     reserve: [{ title: "Les Spurs battent les Knicks, Wembanyama brille", sources: [{ name: "A", url: "https://x.fr/1" }] }],
   };
-  await ajouterImages(edition, { lire: async () => ({ html: page, adresseFinale: "https://x.fr/1" }), verifier: async () => true });
+  await ajouterImages(edition, { lire: async () => ({ html: page, adresseFinale: "https://x.fr/1" }), verifier: async () => true, lireWiki: async () => null });
   assert.equal(edition.items[0].image.url, "https://x.fr/meme.jpg");
   assert.equal(edition.reserve[0].image, undefined);
 });
@@ -103,4 +104,33 @@ test("pages fourre-tout écartées : résultats du jour, journal du matin", () =
 test("titres avec entités HTML décodées", async () => {
   const { extraireTitre } = await import("../scripts/images.mjs");
   assert.equal(extraireTitre('<meta property="og:title" content="Frappes isra&eacute;liennes&nbsp;: l&#x27;arm&#233;e">'), "Frappes israéliennes : l'armée");
+});
+
+test("toujours une image : autre article indiqué par Claude, puis Wikipédia", async () => {
+  const edition = {
+    items: [
+      { title: "ISS : deuxième sortie spatiale pour réparer le refroidissement", summary: "", details: "",
+        sources: [{ name: "Source", url: "https://s.fr/1" }],
+        illustration: { pages: ["https://autre.fr/iss"], wikipedia: "Station spatiale internationale" } },
+      { title: "Serbie : élection présidentielle ce dimanche", summary: "", details: "",
+        sources: [{ name: "Bloquée", url: "https://b.fr/1" }],
+        illustration: { wikipedia: "Élection présidentielle serbe" } },
+    ],
+  };
+  const pages = {
+    "https://s.fr/1": `<meta property="og:title" content="Résultats du jour"><meta property="og:image" content="https://s.fr/hors-sujet.jpg">`,
+    "https://autre.fr/iss": `<meta property="og:title" content="ISS : la NASA prépare une deuxième sortie spatiale"><meta property="og:image" content="https://autre.fr/iss.jpg">`,
+  };
+  const wiki = async (u) => (u.includes("summary/%C3%89lection") ? { originalimage: { source: "https://upload.wikimedia.org/serbie.jpg" } } : null);
+  await ajouterImages(edition, { lire: async (u) => (pages[u] ? { html: pages[u], adresseFinale: u } : null), verifier: async () => true, lireWiki: wiki });
+  assert.deepEqual(edition.items[0].image, { url: "https://autre.fr/iss.jpg", credit: "autre.fr" });
+  assert.deepEqual(edition.items[1].image, { url: "https://upload.wikimedia.org/serbie.jpg", credit: "Wikipédia" });
+  assert.equal(edition.items[0].illustration, undefined); // jamais publié
+});
+
+test("secours Wikipédia par recherche quand rien d'autre n'est disponible", async () => {
+  const edition = { items: [{ title: "Équateur : inondations meurtrières", summary: "", details: "", sources: [{ name: "X", url: "https://x.fr" }] }] };
+  const wiki = async (u) => (u.includes("generator=search") ? { query: { pages: { 1: { index: 2, thumbnail: { source: "https://upload.wikimedia.org/b.jpg" } }, 2: { index: 1, thumbnail: { source: "https://upload.wikimedia.org/a.jpg" } } } } } : null);
+  await ajouterImages(edition, { lire: async () => null, verifier: async () => true, lireWiki: wiki });
+  assert.equal(edition.items[0].image.url, "https://upload.wikimedia.org/a.jpg");
 });

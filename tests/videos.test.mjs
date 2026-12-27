@@ -30,12 +30,24 @@ test("garde un résumé YouTube de 3 min, retire une vidéo de 10 min ou introuv
   assert.ok(DUREE_MAX >= 180 && DUREE_MAX <= 300);
 });
 
-test("Dailymotion : durée lue par l'API ; autres sites : retirée seulement si introuvable", async () => {
-  assert.equal((await verifierVideo("https://dai.ly/x8abc12", { lireUrl: async () => reponse(200, '{"duration":200}') })).garder, true);
+test("Dailymotion : durée et autorisation de lecture lues par l'API", async () => {
+  assert.equal((await verifierVideo("https://dai.ly/x8abc12", { lireUrl: async () => reponse(200, '{"duration":200,"allow_embed":true,"status":"published"}') })).garder, true);
   assert.equal((await verifierVideo("https://dai.ly/x8abc12", { lireUrl: async () => reponse(200, '{"duration":900}') })).garder, false);
-  assert.equal((await verifierVideo("https://www.lequipe.fr/v", { lireUrl: async () => reponse(200) })).garder, true);
-  assert.equal((await verifierVideo("https://www.lequipe.fr/v", { lireUrl: async () => reponse(404) })).garder, false);
-  assert.equal((await verifierVideo("https://www.lequipe.fr/v", { lireUrl: async () => { throw new Error("réseau"); } })).garder, true);
+  assert.equal((await verifierVideo("https://dai.ly/x8abc12", { lireUrl: async () => reponse(200, '{"duration":100,"allow_embed":false}') })).garder, false);
+});
+
+test("seules les vidéos lisibles dans l'app sont gardées", async () => {
+  for (const url of ["https://www.lequipe.fr/video/resume", "https://x.com/NBA/status/1234567890123", "https://www.instagram.com/reel/abc123/", "https://www.tiktok.com/@ufc/video/7312345678901234567"]) {
+    assert.equal((await verifierVideo(url, { lireUrl: async () => reponse(200) })).garder, false, url);
+  }
+});
+
+test("YouTube : retire une vidéo dont la lecture est interdite hors de YouTube", async () => {
+  assert.equal((await verifierVideo("https://youtu.be/aaaaaaaaaaa", { lireUrl: async () => reponse(401) })).garder, false);
+  const bloquee = async (u) => (u.includes("oembed") ? reponse(200, "{}") : reponse(200, '"playableInEmbed":false,"lengthSeconds":"100"'));
+  assert.equal((await verifierVideo("https://youtu.be/aaaaaaaaaaa", { lireUrl: bloquee })).garder, false);
+  const age = async (u) => (u.includes("oembed") ? reponse(200, "{}") : reponse(200, '"playabilityStatus":{"status":"LOGIN_REQUIRED"}'));
+  assert.equal((await verifierVideo("https://youtu.be/aaaaaaaaaaa", { lireUrl: age })).garder, false);
 });
 
 test("retire la vidéo refusée de l'édition, y compris dans la réserve", async () => {
@@ -51,4 +63,11 @@ test("YouTube : retire une vidéo dont le titre ne correspond pas au sujet", asy
   assert.equal(bon.garder, true);
   const hors = await verifierVideo("https://youtu.be/aaaaaaaaaaa", { sujet: "Liverpool tenu en échec à Hull", lireUrl: lireUrl("Recette du gâteau au chocolat") });
   assert.equal(hors.garder, false);
+});
+
+test("YouTube : retire une vidéo réservée aux membres ou bloquée en France", async () => {
+  const page = (html) => async (u) => (u.includes("oembed") ? reponse(200, "{}") : reponse(200, html));
+  assert.equal((await verifierVideo("https://youtu.be/aaaaaaaaaaa", { lireUrl: page('"playabilityStatus":{"status":"UNPLAYABLE","reason":"membres"}') })).garder, false);
+  assert.equal((await verifierVideo("https://youtu.be/aaaaaaaaaaa", { lireUrl: page('"availableCountries":["US","GB"],"lengthSeconds":"100"') })).garder, false);
+  assert.equal((await verifierVideo("https://youtu.be/aaaaaaaaaaa", { lireUrl: page('"playabilityStatus":{"status":"OK"},"availableCountries":["BE","FR"],"lengthSeconds":"100"') })).garder, true);
 });

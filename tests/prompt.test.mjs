@@ -62,5 +62,8 @@ test("l'exemple de format donné à Claude passe le contrôleur (une fois les da
   json.items[0].publishedAt = "2026-12-26T06:30:00+01:00";
   json.items[0].summary = "Résumé en deux ou trois lignes, suffisamment long pour passer la vérification automatique.";
   json.items[0].details = "x".repeat(250);
+  // "illustration" est une indication pour scripts/images.mjs, qui la retire avant la vérification
+  assert.ok(json.items[0].illustration.wikipedia);
+  delete json.items[0].illustration;
   assert.deepEqual(validateEdition(json), []);
 });
