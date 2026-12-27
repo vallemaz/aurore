@@ -1,16 +1,15 @@
 {
   "version": 1,
   "date": "2026-12-27",
-  "generatedAt": "2026-12-27T18:48:34+01:00",
+  "generatedAt": "2026-12-27T19:00:58+01:00",
   "items": [
     {
       "id": "hezbollah-chef-militaire-tue",
       "rank": 1,
       "category": "international",
       "title": "Liban : Israël tue un chef militaire du Hezbollah, Beyrouth dénonce une « dangereuse escalade »",
-      "summary": "Après la frappe de samedi au sud de Beyrouth qui a tué le chef militaire du Hezbollah, Israël a de nouveau frappé l'est du Liban dimanche. Le Hezbollah promet de « dangereuses répercussions » ; le président Aoun parle de violation de la souveraineté libanaise.",
-      "details": "Le samedi 26 décembre, une frappe israélienne au sud de Beyrouth a tué le chef militaire du Hezbollah, que les médias nomment Mohammad Ali Sharaf (aussi appelé Bilal Abou Issa selon les sources ; les articles ne s'accordent pas sur le nom). L'armée israélienne le présente comme le « chef d'état-major » du mouvement et dit avoir voulu « éliminer une menace immédiate ». Selon les autorités libanaises, la frappe sur la banlieue de Beyrouth a fait trois morts. Le Hezbollah a confirmé la mort de son chef.\n\nDimanche 27 décembre, l'armée israélienne a visé l'est du Liban. Elle avait ordonné l'évacuation d'un secteur du village de Nabi Chit, dans la Békaa (son premier avertissement de ce type depuis septembre, selon l'agence officielle libanaise ANI), puis a frappé un bâtiment. Elle affirme avoir touché deux sites militaires du Hezbollah et un dépôt d'armes ; l'armée libanaise assure que des habitations civiles ont été visées, au-delà de la zone annoncée.\n\nAux funérailles dans la banlieue sud de Beyrouth, Ali Daamouche, chef du conseil exécutif du Hezbollah, a averti de « dangereuses répercussions » pour le Liban et la région, et promis de poursuivre la mobilisation contre le projet de désarmement du mouvement. Le Hezbollah avait suspendu pour la journée le blocage des routes menant à l'aéroport de Beyrouth ; le trafic aérien a repris.\n\nLe président libanais Joseph Aoun a dénoncé une « dangereuse escalade » et une « violation flagrante » de la souveraineté du pays, estimant que les frappes contreviennent au cadre d'accord négocié sous l'égide des États-Unis. L'Iran a qualifié la frappe d'« acte terroriste ». Selon le gouvernement libanais, plus de 4 300 personnes ont été tuées dans les opérations israéliennes au Liban depuis mars.",
-      "context": "Le Hezbollah, mouvement chiite armé libanais soutenu par l'Iran, est en conflit avec Israël depuis l'ouverture du front en mars 2026, dans le cadre d'une guerre régionale au Moyen-Orient. Selon le gouvernement libanais, plus de 4 300 personnes ont été tuées dans les opérations militaires israéliennes au Liban depuis mars. L'armée israélienne affirme que le chef tué samedi est le troisième chef militaire du Hezbollah visé depuis l'ouverture du front.\n\nLes personnes citées : Joseph Aoun est le président libanais, Nawaf Salam son Premier ministre ; tous deux ont condamné à la fois les frappes israéliennes et le blocage par le Hezbollah des routes vers l'aéroport de Beyrouth. Ali Daamouche dirige le conseil exécutif du Hezbollah. Le nom du chef tué diffère selon les médias (Mohammad Ali Sharaf ou Bilal Abou Issa) : les pages consultées sont elles-mêmes incohérentes sur ce point.\n\nLes enjeux : le gouvernement libanais cherche à faire désarmer le Hezbollah, ce que le mouvement conteste par des mobilisations de rue. Beyrouth estime que les frappes violent un cadre d'accord conclu sous médiation américaine. Dans le même communiqué, les autorités israéliennes ont salué la mort de Shakib Owewi, présenté comme chef d'état-major du Hamas pour la Cisjordanie, tué dans une frappe à Gaza.\n\nLa suite : le Hezbollah n'a pas précisé la nature d'une éventuelle riposte ; les sources évoquent seulement des « répercussions » et la poursuite de la mobilisation contre le désarmement. Le risque d'extension des frappes dans la Békaa et au sud de Beyrouth est au cœur des réactions libanaises et iraniennes.",
+      "summary": "Le chef militaire du Hezbollah, Mohammad Ali Sharaf (alias Bilal Abou Issa), a été tué samedi dans une frappe israélienne sur la banlieue sud de Beyrouth. Dimanche, ses obsèques ont eu lieu pendant que de nouvelles frappes visaient l'est du Liban.",
+      "details": "Selon franceinfo, l'armée israélienne a visé samedi 26 décembre, dans la banlieue sud de Beyrouth, le chef militaire du Hezbollah, Mohammad Ali Sharaf, aussi appelé Bilal Abou Issa. Le Hezbollah a confirmé sa mort. L'armée israélienne le décrit comme le chef d'état-major du mouvement. D'après les autorités libanaises, la frappe sur Beyrouth a fait trois morts.\n\nDimanche matin, l'armée israélienne a frappé un bâtiment à Nabi Chit, dans l'est du Liban, après avoir émis un ordre d'évacuation. Selon franceinfo, c'est le premier avertissement de ce type depuis septembre. L'agence officielle libanaise ANI fait état d'autres frappes sur des secteurs montagneux, au-delà de la zone visée par l'ordre.\n\nLe président libanais Joseph Aoun a dénoncé une « dangereuse escalade » et une « violation flagrante de la souveraineté du Liban », ainsi qu'une violation du cadre d'accord conclu avec Israël sous médiation américaine. L'Iran a condamné la frappe comme un « acte terroriste ».\n\nLes obsèques se sont tenues dimanche dans la banlieue sud de Beyrouth. Le Hezbollah a suspendu à cette occasion le blocage des routes menant à l'aéroport de Beyrouth. Ali Daamouche, responsable de son conseil exécutif, a averti que cette mort aurait de « dangereuses conséquences » pour le Liban et la région. Le mouvement a aussi dit qu'il poursuivrait sa mobilisation contre le gouvernement.",
       "publishedAt": "2026-12-27T17:46:00+01:00",
       "sensitive": true,
       "sources": [
@@ -19,14 +18,11 @@
           "url": "https://www.franceinfo.fr/monde/proche-orient/liban/direct-frappes-israeliennes-au-liban-le-president-libanais-denonce-une-dangereuse-escalade_8345849.html"
         },
         {
-          "name": "France 24",
-          "url": "https://www.france24.com/fr/moyen-orient/20261227-en-direct-un-haut-responsable-du-hezbollah-tu%C3%A9-par-une-frappe-isra%C3%A9lienne-au-sud-de-beyrouth"
-        },
-        {
-          "name": "La Libre (Belga)",
-          "url": "https://www.lalibre.be/dernieres-depeches/2026/12/27/guerre-au-moyen-orient-larmee-israelienne-frappe-un-village-de-lest-du-liban-apres-un-ordre-devacuation-W6POGG3YG5APDF6QO6YVFBNWD4/"
+          "name": "Le JDD",
+          "url": "https://www.lejdd.fr/International/liban-le-chef-militaire-du-hezbollah-tue-dans-une-frappe-israelienne-192339"
         }
       ],
+      "context": "Historique : le Hezbollah, mouvement chiite libanais fondé au début des années 1980 et soutenu par l'Iran, est à la fois un parti politique, une force armée et un acteur social. Il s'est engagé dans un affrontement avec Israël après le 7 octobre 2023, avec une guerre ouverte à l'automne 2024 au cours de laquelle son secrétaire général Hassan Nasrallah a été tué (27 septembre 2024). Un cessez-le-feu est entré en vigueur le 27 novembre 2024, sous médiation américaine et française, mais Israël a continué de mener des frappes ciblées au Liban. Selon les sources de l'actu, Israël et le Liban disposent d'un cadre d'accord sous médiation américaine, que le président Joseph Aoun juge violé par la frappe du 26 décembre 2026.\n\nPersonnes et acteurs : Mohammad Ali Sharaf, alias Bilal Abou Issa, présenté par Israël comme chef d'état-major du Hezbollah, a été tué samedi dans la banlieue sud de Beyrouth (trois morts selon les autorités libanaises). Joseph Aoun, président libanais, dénonce une « dangereuse escalade ». Ali Daamouche, responsable du conseil exécutif du Hezbollah, annonce de « dangereuses conséquences ». L'Iran qualifie la frappe d'« acte terroriste ». L'ordre d'évacuation visant Nabi Chit, dans l'est du pays, serait le premier de ce type depuis septembre, selon franceinfo.\n\nEnjeux : l'élimination d'un haut responsable militaire risque de fragiliser le cessez-le-feu et le cadre de négociation, alors que se pose la question du désarmement du Hezbollah et de l'autorité de l'État libanais. Le mouvement a aussi indiqué poursuivre sa mobilisation contre le gouvernement, ce qui ajoute une tension intérieure.\n\nLa suite : aucune riposte n'est annoncée dans les sources ; les réactions du Hezbollah, d'Israël, de Washington et de l'Iran, ainsi que la poursuite éventuelle des frappes dans l'est du Liban, seront à suivre.",
       "image": {
         "url": "https://www.franceinfo.fr/pictures/mUT99FTy_O9u5FPpkfCgKZfkwoA/0x0:8192x4608/1500x843/2026/12/27/6b311b76a8b70320748855.jpg",
         "credit": "franceinfo"
@@ -37,161 +33,243 @@
       "rank": 2,
       "category": "international",
       "title": "Serbie : présidentielle sous faible participation, Radomir Saičić grand favori",
-      "summary": "La participation était de 19,25 % à 14 h (heure de Paris), moins de la moitié de celle des législatives d'octobre. Le candidat de la Liste étudiante est largement favori ; le scrutin ferme à 20 h et aucun résultat n'est connu à ce stade.",
-      "details": "Les Serbes élisent leur président dimanche 27 décembre. Selon la commission électorale, la participation atteignait 19,25 % à 13 h GMT, soit moins de la moitié du taux des législatives d'octobre (environ 70 %). Les bureaux de vote (environ 8 300, pour 6,4 millions d'électeurs) ferment à 20 h, heure locale.\n\nLes causes évoquées de cette faible mobilisation : la catastrophe de Baric, l'absence du Parti progressiste serbe (SNS) dans la course, et une date proche des fêtes orthodoxes. Le 12 décembre, une usine d'armement a explosé à Baric, près de Belgrade, faisant vingt morts. Selon des éléments préliminaires du New York Times, le renseignement militaire russe pourrait être impliqué dans une possible attaque de drone ; Moscou dément et les autorités serbes n'ont pas établi la cause.\n\nRadomir Saičić, professeur de chimie de 65 ans soutenu par le mouvement étudiant, est donné grand favori face à Ivica Dačić (ancien ministre de l'Intérieur) et Bogoljub Karić (homme d'affaires). S'il n'obtient pas plus de 50 % des voix, un second tour l'opposera à un adversaire. Le SNS n'a présenté aucun candidat et n'a donné aucune consigne de vote. Aucun résultat officiel n'était publié à l'heure de cette édition.",
-      "context": "La Serbie est en pleine transition politique. Un mouvement étudiant de contestation du président Aleksandar Vučić et de son parti, le SNS, a conduit à des législatives anticipées en octobre 2026. La Liste étudiante y a obtenu environ 53 % des voix selon des estimations de l'institut Cesid rapportées par l'AFP (contre environ 39 % pour le SNS), soit 140 sièges sur 250, avec une participation d'environ 69-70 %. Vučić avait alors reconnu la défaite de son camp.\n\nLa présidentielle du 27 décembre est le premier test électoral de la Liste étudiante depuis cette victoire. Le SNS n'y présente pas de candidat. Radomir Saičić, professeur de chimie à l'université de Belgrade et membre de l'Académie serbe des sciences et des arts, est le candidat du mouvement. Ses concurrents, Ivica Dačić (SPS) et Bogoljub Karić (PSS), ont des chances jugées infimes.\n\nLe principal enjeu était la participation : à midi, elle était de 12,32 % selon un média, contre 34,55 % à la même heure en octobre et 20,52 % à la présidentielle de 2022. Contexte particulier : l'explosion de l'usine d'armement de Baric (20 morts, 12 décembre), dont la cause reste inconnue.\n\nLa suite : fermeture des bureaux à 20 h, puis résultats préliminaires dans la soirée. Un second tour aurait lieu si aucun candidat ne dépasse 50 %. Un média affiche déjà des pourcentages sur une page encyclopédique, mais ces chiffres ne sont pas confirmés et ne sont pas repris ici.",
-      "publishedAt": "2026-12-27T16:30:00+01:00",
+      "summary": "Les Serbes élisent leur président ce dimanche. Le candidat de la Liste étudiante, Radomir Saičić, est donné favori. Le parti de Vučić boycotte le scrutin et la participation est très inférieure à celle d'octobre : 5 % à 9 h GMT.",
+      "details": "Radomir Saičić, 65 ans, universitaire en chimie et membre de l'Académie serbe des sciences et des arts, se présente pour la Liste étudiante. Il est considéré comme le grand favori, selon le Boston Globe. Il est présenté comme conservateur : il soutient les réformes nécessaires à l'adhésion à l'UE mais s'oppose aux sanctions contre la Russie. Deux autres candidats sont cités : Ivica Dačić, ministre de l'Intérieur sortant et chef du Parti socialiste, et l'homme d'affaires Bogoljub Karić.\n\nLe Parti progressiste serbe (SNS) d'Aleksandar Vučić boycotte l'élection, après une série d'arrestations et d'enquêtes sur des abus de pouvoir présumés. Vučić ne peut pas se représenter.\n\nLa participation est faible : la commission électorale la donnait à 5 % à 9 h GMT, soit près d'un quart du chiffre d'octobre à la même heure, selon l'AFP. Les analystes s'attendaient à une participation nettement inférieure aux près de 70 % des législatives d'octobre. Ils invoquent le boycott du SNS, les fêtes de fin d'année et le sentiment que la mobilisation massive n'est plus nécessaire. L'AFP note qu'il n'existe pas de sondage préélectoral fiable. Si aucun candidat n'obtient la majorité absolue, un second tour opposera les deux premiers.\n\nLe vote se déroule dans l'ombre des explosions du 12 décembre à l'usine Prva Iskra de Baric, un des rares producteurs de TNT en Europe : 20 morts, plus de 1 700 blessés, et une grande partie de la ville détruite. Des responsables américains et alliés soupçonnent un sabotage russe, ce que Moscou dément. L'enquête est menée par le parquet serbe chargé du crime organisé. Les résultats sont attendus après la clôture du scrutin.",
+      "publishedAt": "2026-12-27T14:00:00+01:00",
       "sensitive": true,
       "sources": [
         {
-          "name": "AFP via Boursorama",
-          "url": "https://www.boursorama.com/actualite-economique/actualites/en-serbie-faible-participation-a-la-presidentielle-apres-les-explosions-25686d21f7280ea087a14815cde77f62"
+          "name": "The Boston Globe",
+          "url": "https://www.bostonglobe.com/2026/12/27/world/serbia-votes-presidential-election/"
         },
         {
-          "name": "L'Actualité",
-          "url": "https://lactualite.com/actualites/la-serbie-se-rend-aux-urnes-pour-lelection-presidentielle-dimanche/"
+          "name": "AFP via The Sun Malaysia",
+          "url": "https://thesun.my/news/world-news/serbia-votes-for-president-in-shadow-of-deadly-factory-blast-2/"
         }
-      ]
+      ],
+      "context": "Historique : la Serbie est dirigée depuis plus de dix ans par Aleksandar Vučić et son Parti progressiste serbe (SNS), d'abord Premier ministre puis président depuis 2017. Depuis l'effondrement de l'auvent de la gare de Novi Sad en novembre 2024, un mouvement de contestation mené par des étudiants remet en cause son pouvoir. Selon les sources, des législatives ont eu lieu en octobre 2026 avec une participation proche de 70 %, et une Liste étudiante s'est constituée comme force politique. Vučić ne peut pas se représenter à la présidentielle du 27 décembre.\n\nPersonnes : Radomir Saičić, 65 ans, chimiste et membre de l'Académie serbe des sciences et des arts, est le candidat de la Liste étudiante et grand favori selon le Boston Globe ; il est présenté comme conservateur, favorable aux réformes liées à l'adhésion à l'UE mais opposé aux sanctions contre la Russie. Ivica Dačić, ministre de l'Intérieur sortant et chef du Parti socialiste, et l'homme d'affaires Bogoljub Karić sont aussi candidats. Le SNS boycotte le scrutin après des arrestations et enquêtes pour abus de pouvoir présumés.\n\nContexte du jour : la participation était de 5 % à 9 h GMT, environ un quart du niveau d'octobre à la même heure ; aucun sondage fiable n'existe. Le scrutin se tient après les explosions du 12 décembre à l'usine Prva Iskra de Baric (20 morts, plus de 1 700 blessés), un sabotage russe étant soupçonné par des responsables américains et alliés, ce que Moscou dément ; le parquet serbe chargé du crime organisé enquête.\n\nEnjeux et suite : le scrutin teste le rapport de force entre le pouvoir sortant et le mouvement étudiant, ainsi que l'orientation européenne et russe du pays. Si aucun candidat n'a la majorité absolue, un second tour opposera les deux premiers. Les résultats sont attendus après la clôture du scrutin.",
+      "image": {
+        "url": "https://bostonglobe-prod.cdn.arcpublishing.com/resizer/v2/RWTGYW5MIBACDJV57D2UGPQAJQ.jpg?auth=0f93d0cb86b585ec6984e7365728141f8703444d8436aec0f6022b33d11d9fe6&width=1440",
+        "credit": "The Boston Globe"
+      }
+    },
+    {
+      "id": "cuba-navire-guerre-americain-menaces",
+      "rank": 3,
+      "category": "international",
+      "title": "Cuba : un navire de guerre américain près de l'île, Trump menace de décider d'une action « dans les prochaines semaines »",
+      "summary": "Le USS Hershel « Woody » Williams a été filmé au large de Cuba le 24 décembre. Donald Trump dit qu'il décidera sous quelques semaines d'éventuelles opérations militaires. Pékin et plusieurs élus américains appellent à la prudence.",
+      "details": "Selon Al Jazeera, des passagers d'un bateau de croisière ont filmé, près de la côte nord de l'est de Cuba, le USS Hershel « Woody » Williams, avec des hélicoptères visibles sur le pont. Ces images ont alimenté les craintes d'une frappe imminente. Reuters a confirmé l'identité du navire, qui se dirigeait vers la base de Guantánamo, selon les sources consultées.\n\nDonald Trump affirme que Cuba ne doit pas posséder d'armes offensives menaçant les États-Unis. Il a dit qu'il déciderait dans « les deux prochaines semaines » si des opérations militaires sont nécessaires, et que cela « pourrait arriver plus tôt ». Il a aussi évoqué une possible « prise de contrôle amicale » de l'île et indiqué que Marco Rubio parlait beaucoup avec La Havane.\n\nCuba subit un blocus pétrolier américain qui aggrave sa crise économique. Le président Miguel Díaz-Canel a évoqué de « hauts niveaux de préparation au combat ». Pékin demande à Washington d'arrêter « immédiatement » ses menaces. Trinidad-et-Tobago a rétrogradé ses relations diplomatiques avec Cuba. Des élus américains des deux partis mettent en garde contre une action sans accord du Congrès. Au 26 décembre, Washington n'avait annoncé aucune décision.\n\nPar rapport à l'édition d'hier, les éléments nouveaux sont la rétrogradation des relations par Trinidad-et-Tobago, l'élargissement des critiques au Congrès, y compris chez les républicains, et le calendrier flou de « quelques semaines » avancé par Trump.",
+      "publishedAt": "2026-12-26T18:00:00+01:00",
+      "sensitive": true,
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/26/us-warship-seen-near-cuba-after-trumps-latest-threat-what-we-know-so-far"
+        },
+        {
+          "name": "France 24",
+          "url": "https://www.france24.com/fr/am%C3%A9riques/20261226-navire-guerre-am%C3%A9ricain-uss-hershel-woody-williams-rep%C3%A9r%C3%A9-large-cuba"
+        },
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/26/us-cuba-navy-warship.html"
+        }
+      ],
+      "context": "Historique : Cuba et les États-Unis sont en conflit politique depuis la révolution de 1959 ; Washington maintient un embargo économique depuis les années 1960 et occupe la base navale de Guantánamo, à l'est de l'île, depuis 1903. Les relations ont connu un dégel sous Barack Obama (2014-2016), puis un durcissement sous Donald Trump. Selon les sources de l'actu, Cuba subit désormais un blocus pétrolier américain qui aggrave une crise économique déjà sévère.\n\nFaits récents : le USS Hershel « Woody » Williams, navire de la marine américaine (nommé d'après un récipiendaire de la Medal of Honor), a été filmé le 24 décembre au large de l'est de Cuba par des passagers d'un bateau de croisière, avec des hélicoptères sur le pont ; Reuters a confirmé son identité et sa route vers Guantánamo. Donald Trump a dit qu'il déciderait dans « les deux prochaines semaines » d'éventuelles opérations militaires, évoqué une possible « prise de contrôle amicale » de l'île et indiqué que Marco Rubio, secrétaire d'État, parlait souvent avec La Havane.\n\nRéactions : le président cubain Miguel Díaz-Canel parle de « hauts niveaux de préparation au combat ». Pékin demande l'arrêt immédiat des menaces. Trinidad-et-Tobago a rétrogradé ses relations diplomatiques avec Cuba. Des élus américains des deux partis avertissent qu'une action nécessite l'accord du Congrès.\n\nEnjeux et suite : risque d'intervention militaire, effets humanitaires de la crise énergétique, débat sur les pouvoirs de guerre du président. Au 26 décembre, aucune décision n'avait été annoncée ; le délai de quelques semaines évoqué par Trump reste flou et pourrait être raccourci selon ses propres termes.",
+      "image": {
+        "url": "https://s.france24.com/media/display/05f0416a-0119-11f2-bbca-93f4f5b28d02/w:1280/p:16x9/2026-12-26T055813Z-1807321151-RC2BFPACF8Z6-RTRMADP-3-USA-DEFENCE-CUBA.jpg",
+        "credit": "France 24"
+      }
     },
     {
       "id": "bhv-fermeture-definitive",
-      "rank": 3,
+      "rank": 4,
       "category": "societe",
       "title": "BHV : le grand magasin parisien ferme définitivement ses portes ce dimanche soir",
-      "summary": "Après 170 ans d'existence, le BHV Marais et sa succursale de Parly 2 baissent le rideau à 19 h. 660 salariés perdent leur emploi ; la liquidation judiciaire doit être prononcée le 11 janvier 2027.",
-      "details": "Le BHV Marais, le Bazar de l'Hôtel de Ville, ferme définitivement ses portes dimanche 27 décembre à 19 h, tout comme le BHV de Parly 2 (Yvelines). Quelques dizaines de clients sont venus arpenter ses rayons une dernière fois.\n\nLa direction a annoncé la date de fermeture jeudi 24 décembre à l'AFP, alors que le magasin devait initialement rester ouvert jusqu'au 11 janvier. Le magasin est en redressement judiciaire depuis début novembre et aucune offre de reprise n'a rempli les conditions requises. Environ 660 salariés perdent leur emploi.\n\nLa liquidation judiciaire doit encore être prononcée officiellement, la décision du tribunal étant attendue le 11 janvier 2027. Par ailleurs, 29 entreprises et la Fédération française du prêt-à-porter féminin ont déposé plainte pour abus de confiance, dénonçant 2,9 millions d'euros d'impayés.",
-      "context": "Le BHV (Bazar de l'Hôtel de Ville), installé rue de Rivoli dans le Marais, à Paris, est l'un des grands magasins historiques de la capitale ; il compte environ 170 ans d'existence. Il a connu ces dernières années plusieurs étapes : la séparation d'avec les Galeries Lafayette, l'arrivée puis la fin d'un partenariat avec Shein, et le départ de grandes marques.\n\nLe magasin a été placé en redressement judiciaire début novembre 2026. Les offres de reprise examinées n'ont pas satisfait aux conditions requises, ce qui a conduit la direction à avancer la fermeture au 27 décembre, alors qu'une ouverture jusqu'au 11 janvier avait été évoquée. La succursale BHV Parly 2, dans les Yvelines, ferme le même jour.\n\nLes enjeux : le sort de 660 salariés, les dettes envers les fournisseurs (29 entreprises et la Fédération française du prêt-à-porter féminin ont déposé plainte pour abus de confiance, évoquant 2,9 millions d'euros d'impayés), et l'avenir du bâtiment du Marais.\n\nLa suite : le tribunal doit prononcer la liquidation judiciaire le 11 janvier 2027. Les sources consultées ne détaillent pas les modalités pour les clients (cartes cadeaux, avoirs), ni la destination du site.",
-      "publishedAt": "2026-12-27T07:00:00+01:00",
+      "summary": "Après 170 ans, le BHV Marais et le magasin de Parly 2 ferment pour de bon à 19 h, faute de repreneur. Environ 660 salariés sont concernés.",
+      "details": "La direction avait annoncé le 24 décembre que la fermeture, prévue initialement en janvier, aurait lieu dimanche 27 décembre à 19 h. Le magasin était en redressement judiciaire depuis début novembre. Aucune offre de reprise n'a rempli les conditions lors de l'audience du 18 décembre. La liquidation judiciaire doit encore être prononcée le 11 janvier 2027.\n\nSelon les médias consultés, le seul candidat encore présent à l'audience, Cédric Meston, proposait de garder 106 salariés sur 660. Son offre a été jugée irrecevable ; un autre compte rendu indique qu'il n'avait pas déposé d'offre ferme, faute d'accord avec le propriétaire des murs, le fonds Brookfield.\n\nDimanche, les clients étaient nombreux dès l'ouverture. Un rassemblement de salariés, actuels ou passés, est prévu devant le magasin à l'heure de la fermeture. La maire de Paris, Emmanuel Grégoire, a exprimé sa colère et demandé aux pouvoirs publics d'obtenir des garanties concrètes pour les salariés. Les clients détenant une carte cadeau ou un avoir émis avant le 2 novembre 2026 pourront encore les réclamer après la fermeture. Les chiffres d'emplois varient légèrement selon les sources (650 à 660).",
+      "publishedAt": "2026-12-27T16:27:00+01:00",
       "sensitive": false,
       "sources": [
         {
-          "name": "Sortiraparis",
-          "url": "https://www.sortiraparis.com/actualites/a-paris/guides/197756-que-faire-ce-dimanche-27-decembre-2026-a-paris-les-sorties-du-jour"
+          "name": "Boursorama (AFP)",
+          "url": "https://www.boursorama.com/bourse/actualites/c-est-terrible-pour-la-vie-du-quartier-le-rideau-se-ferme-sur-le-bhv-emblematique-grand-magasin-parisien-47aed8ae123bef7aaebda42711d3e470"
         },
         {
-          "name": "La Libre (AFP)",
-          "url": "https://lalibre.be/dernieres-depeches/2026/12/24/le-bhv-fermera-definitivement-ses-portes-le-27-decembre-au-soir-annonce-la-direction-CDCMH34HXNFJDMQ7MPKMIEU7GA"
+          "name": "La Libre",
+          "url": "https://www.lalibre.be/dernieres-depeches/2026/12/27/cest-terrible-pour-la-vie-du-quartier-le-rideau-se-ferme-sur-le-bhv-emblematique-grand-magasin-parisien-WDSAEGUHHVHGHDK72DAOBKVCCI/"
         },
         {
           "name": "Le Tribunal du Net",
           "url": "https://www.letribunaldunet.fr/argent/bhv-fermeture-definitive-dimanche-660-salaries.html"
         }
       ],
+      "context": "Historique : le BHV (Bazar de l'Hôtel de Ville), grand magasin de la rue de Rivoli à Paris, est né en 1856 à l'initiative de Xavier Ruel et a marqué le quartier du Marais pendant 170 ans. Il a connu plusieurs propriétaires ; selon les sources de l'actu, il était en redressement judiciaire depuis début novembre 2026. À l'audience du 18 décembre, aucune offre de reprise n'a rempli les conditions. La direction a annoncé le 24 décembre que la fermeture, d'abord prévue en janvier, aurait lieu le dimanche 27 décembre à 19 h, pour le magasin du Marais comme pour celui de Parly 2.\n\nActeurs : Cédric Meston, seul candidat encore présent à l'audience, proposait de garder 106 salariés sur environ 660 ; son offre a été jugée irrecevable, un autre compte rendu indiquant qu'il n'avait pas déposé d'offre ferme faute d'accord avec le propriétaire des murs, le fonds Brookfield. Les effectifs cités varient de 650 à 660 selon les sources. La maire de Paris, Emmanuel Grégoire, a exprimé sa colère et demandé aux pouvoirs publics d'obtenir des garanties concrètes pour les salariés.\n\nEnjeux : environ 660 emplois, la vie commerciale du quartier et le sort de l'immeuble. Les clients disposant d'une carte cadeau ou d'un avoir émis avant le 2 novembre 2026 pourront les réclamer après la fermeture. Un rassemblement de salariés actuels et anciens est prévu devant le magasin à l'heure de la fermeture.\n\nLa suite : la liquidation judiciaire doit être prononcée le 11 janvier 2027, ce qui ouvrira les procédures de licenciement et d'indemnisation des salariés, ainsi que la question de l'avenir du bâtiment.",
       "image": {
         "url": "https://www.lalibre.be/resizer/v2/ODKLKJBY5JHBZGGEX5JO7VIOG4.png?auth=99992c0249edfd0f59ed7caae24c0f483574cfcaa1b362acfcac9717c690a301&width=1200&height=630&quality=85&smart=true",
-        "credit": "La Libre (AFP)"
+        "credit": "La Libre"
       }
     },
     {
-      "id": "chelsea-coventry-triple-joao-pedro",
-      "rank": 4,
-      "category": "sport",
-      "title": "Premier League : Chelsea s'impose à Coventry (3-1) grâce à un triplé de João Pedro",
-      "summary": "João Pedro a inscrit trois buts (7e, 56e, 62e) pour Chelsea à Coventry. Ephron Mason-Clark a réduit l'écart pour les locaux à la 76e minute.",
-      "details": "Chelsea a gagné 3-1 à Coventry City, dimanche 27 décembre, lors de la 17e journée de Premier League, disputée à la Coventry Building Society Arena.\n\nJoão Pedro a signé un triplé, aux 7e, 56e et 62e minutes. Coventry n'a marqué que par Ephron Mason-Clark à la 76e minute.\n\nUne présentation d'avant-match indiquait que Chelsea avait besoin d'une victoire pour revenir dans la course à la qualification en Ligue des champions.",
-      "context": "Coventry City recevait Chelsea pour la 17e journée du championnat 2026-2027. Les présentations d'avant-match citent Frank Lampard comme entraîneur de Coventry et Xabi Alonso comme entraîneur de Chelsea (certaines sources plus anciennes évoquent un autre entraîneur à Chelsea : les articles ne concordent pas, aucune précision n'est donnée ici).\n\nJoão Pedro, attaquant brésilien de Chelsea, avait déjà réalisé son premier triplé en Premier League en mars 2026 lors d'une victoire 4-1 à Aston Villa. Avec ce nouveau triplé, il confirme son rôle de principal buteur de l'équipe cette saison.\n\nLes enjeux : Chelsea cherche à revenir dans le top 4 qualificatif pour la Ligue des champions.\n\nLa suite : le calendrier de fêtes de la Premier League se poursuit avec des matchs tous les trois ou quatre jours. Les sources consultées ne détaillent pas le classement actualisé après cette journée.",
-      "publishedAt": "2026-12-27T17:00:00+01:00",
+      "id": "iss-refroidissement-deuxieme-sortie",
+      "rank": 5,
+      "category": "sciences",
+      "title": "ISS : deuxième sortie spatiale en cours pour remplacer la pompe du circuit de refroidissement",
+      "summary": "Anil Menon et Joshua Kutryk ont commencé dimanche une deuxième sortie pour remplacer la pompe défaillante. La conduite d'ammoniac bloquée lors de la première sortie a été déconnectée. Le résultat final n'était pas connu.",
+      "details": "La pompe du circuit de refroidissement B de la Station spatiale internationale s'est arrêtée le 21 décembre à 9 h 30 (heure de l'Est). Les tentatives de redémarrage ont échoué. La NASA prévoit de la remplacer par une pompe de rechange déjà à bord. Le circuit A fonctionne normalement et les sept astronautes sont en sécurité, selon l'agence.\n\nLors de la première sortie, le 24 décembre, les astronautes n'avaient pas pu retirer un raccord de fluide bloqué. Dimanche, la sortie était prévue à 7 h 30 (heure de l'Est) ; une source indique qu'elle a commencé à 7 h 14. Selon les comptes rendus du matin, la conduite d'ammoniac coincée a été déconnectée avec succès, ce qui ouvre la voie au remplacement du module de pompe de 354 kg.\n\nLe plan : débrancher les lignes restantes, mettre la pompe défaillante en rangement provisoire et, si le temps le permet, installer la pompe de rechange. Une troisième sortie est prévue en secours, évoquée pour mardi 29 décembre. Au moment de nos sources, la NASA n'avait pas confirmé l'installation de la nouvelle pompe ni le retour à pleine capacité de refroidissement.",
+      "publishedAt": "2026-12-27T13:30:00+01:00",
       "sensitive": false,
       "sources": [
         {
-          "name": "Fox Sports",
-          "url": "https://www.foxsports.com/soccer/premier-league-coventry-city-vs-chelsea-dec-27-2026-game-boxscore-891227"
+          "name": "Phys.org",
+          "url": "https://phys.org/news/2026-12-astronauts-spacewalk-iss-cooling.html"
+        },
+        {
+          "name": "SpacePolicyOnline",
+          "url": "https://spacepolicyonline.com/news/sudden-iss-cooling-loop-failure-prompts-at-least-two-evas-this-week/"
+        },
+        {
+          "name": "Space.com",
+          "url": "https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today"
         }
-      ]
+      ],
+      "context": "Historique : la Station spatiale internationale (ISS), en orbite depuis 1998, utilise des circuits de refroidissement à l'ammoniac, A et B, pour évacuer la chaleur de ses équipements. Selon la NASA, la pompe du circuit B s'est arrêtée le 21 décembre 2026 à 9 h 30 (heure de l'Est) et les tentatives de redémarrage ont échoué. Le circuit A fonctionne normalement et les sept astronautes à bord sont en sécurité. La NASA a décidé de la remplacer par une pompe de rechange déjà stockée à bord.\n\nÉvénements : lors de la première sortie, le 24 décembre, les astronautes n'ont pas pu retirer un raccord de fluide bloqué. La deuxième sortie, prévue à 7 h 30 (heure de l'Est) le 27 décembre (une source indique un début à 7 h 14), est menée par Anil Menon, astronaute de la NASA, et Joshua Kutryk, astronaute de l'Agence spatiale canadienne. Selon les comptes rendus du matin, la conduite d'ammoniac coincée a été déconnectée, ce qui ouvre la voie au remplacement du module de pompe de 354 kg.\n\nPlan : débrancher les lignes restantes, ranger provisoirement la pompe défaillante et, si le temps le permet, installer la pompe de rechange.\n\nEnjeux : sans refroidissement complet, la station doit limiter certains systèmes et expériences ; la réparation vise à restaurer la pleine capacité.\n\nLa suite : une troisième sortie est prévue en secours, évoquée pour le mardi 29 décembre. Au moment des sources, la NASA n'avait pas confirmé l'installation de la nouvelle pompe ni le retour à la pleine capacité."
+    },
+    {
+      "id": "chelsea-coventry-triple-joao-pedro",
+      "rank": 6,
+      "category": "sport",
+      "title": "Premier League : Chelsea s'impose à Coventry (3-1) grâce à un triplé de João Pedro",
+      "summary": "João Pedro a marqué trois fois (7e, 56e, 62e) pour sa première titularisation depuis octobre. Chelsea passe 8e, mais l'attaquant est sorti blessé au genou.",
+      "details": "Chelsea a battu Coventry 3-1 dimanche 27 décembre lors de la 17e journée de Premier League. João Pedro a inscrit les trois buts de son équipe, aux 7e, 56e et 62e minutes, lors de sa première titularisation depuis octobre contre Everton. Il compte huit buts en sept matchs de championnat cette saison.\n\nCoventry a réduit l'écart par Ephron Mason-Clark à la 76e minute, après une longue revue VAR qui a annulé un hors-jeu initialement signalé. Chelsea, qui avait perdu quatre de ses sept derniers matchs, remonte à la 8e place, à deux points de la 5e. Coventry est 16e.\n\nJoão Pedro a quitté le terrain sur blessure au genou, et l'entraîneur Xabi Alonso n'avait pas encore de nouvelles. Côté Coventry, Frank Lampard, ancien joueur de Chelsea, dirigeait l'équipe ; les supporters de Chelsea ont chanté son nom.",
+      "publishedAt": "2026-12-27T18:10:00+01:00",
+      "sensitive": false,
+      "sources": [
+        {
+          "name": "Sky Sports",
+          "url": "https://www.skysports.com/football/coventry-city-vs-chelsea/559605"
+        },
+        {
+          "name": "NBC Sports",
+          "url": "https://www.nbcsports.com/soccer/live/coventry-city-vs-chelsea-live-updates-score-goals-highlights-stats-2026-december-27"
+        }
+      ],
+      "context": "Contexte : Chelsea s'est imposé 3-1 à Coventry le dimanche 27 décembre 2026, lors de la 17e journée de Premier League. João Pedro, attaquant brésilien, a marqué les trois buts (7e, 56e, 62e minute) pour sa première titularisation depuis octobre contre Everton ; il compte huit buts en sept matchs de championnat cette saison. Il est sorti blessé au genou, et l'entraîneur de Chelsea, Xabi Alonso, n'avait pas de nouvelles à l'issue du match.\n\nÉquipes : Chelsea, club londonien, avait perdu quatre de ses sept derniers matchs avant cette rencontre ; la victoire le fait remonter à la 8e place, à deux points de la 5e. Coventry, 16e, a réduit le score par Ephron Mason-Clark à la 76e minute, après une longue revue VAR qui a annulé un hors-jeu initialement signalé. Le club est dirigé par Frank Lampard, ancien joueur emblématique de Chelsea, dont le nom a été chanté par les supporters adverses.\n\nEnjeux : la qualification européenne se joue dans le ventre mou du classement, où les écarts sont minimes. L'état du genou de João Pedro est la principale inquiétude pour Chelsea, qui dépend beaucoup de ses buts.\n\nLa suite : les résultats des examens médicaux de João Pedro et la durée de son éventuelle indisponibilité sont à suivre, avant les prochains matchs de Premier League pendant la période des fêtes, très chargée en rencontres. Les sources ne donnent pas de calendrier précis.",
+      "image": {
+        "url": "https://e0.365dm.com/26/12/1600x900/skysports-joao-pedro-premier-league_7442496.jpg?20261227152749&outputformat=webp",
+        "credit": "Sky Sports"
+      }
     },
     {
       "id": "hull-liverpool-match-nul-controverse",
-      "rank": 5,
+      "rank": 7,
       "category": "sport",
       "title": "Premier League : Liverpool tenu en échec à Hull (1-1) dans la polémique arbitrale",
-      "summary": "Liverpool a concédé le nul (1-1) sur la pelouse de Hull City le jour du Boxing Day. Alexis Mac Allister a marqué pour les Reds, John Egan a égalisé pour Hull ; l'égalisation fait débat chez les supporters.",
-      "details": "Hull City et Liverpool ont fait match nul 1-1 samedi 26 décembre au MKM Stadium, pour la 17e journée de Premier League.\n\nSelon les résumés vidéo du match, Alexis Mac Allister a ouvert le score pour Liverpool juste avant la pause et John Egan a égalisé pour Hull à la 60e minute. Des vidéos de supporters jugent l'égalisation contestable, estimant qu'une faute n'avait pas été sifflée ; ces commentaires n'ont pas été recoupés par une source officielle.",
-      "context": "Hull City accueillait Liverpool au MKM Stadium pour la journée de Boxing Day, traditionnellement chargée en Angleterre. Le championnat 2026-2027 en est à sa 17e journée.\n\nAlexis Mac Allister est le milieu de terrain international argentin de Liverpool. John Egan, défenseur irlandais, joue à Hull City.\n\nLe même jour, d'autres matchs de la journée ont donné : Aston Villa 2-0 Leeds, Everton 0-2 Sunderland, Fulham 0-4 Brighton, Tottenham 1-0 Bournemouth, Ipswich 0-0 Brentford, et Newcastle 1-2 Manchester City.\n\nLes enjeux : chaque point compte dans la course au titre et aux places européennes, avec un calendrier de fêtes dense. Un nul à Hull est jugé décevant pour Liverpool.\n\nLa suite : les sources consultées ne donnent ni l'opinion officielle de la fédération arbitrale sur l'égalisation, ni le classement actualisé. Il convient d'attendre les analyses d'arbitrage habituellement publiées en début de semaine.",
-      "publishedAt": "2026-12-26T22:00:00+01:00",
+      "summary": "Mac Allister a ouvert le score avant la pause, mais Hull a égalisé par John Egan (60e) alors que Joe Gomez était sorti du terrain sur décision de l'arbitre. Liverpool voit sa série de huit victoires stoppée.",
+      "details": "Samedi 26 décembre, Hull City et Liverpool ont fait 1-1 au MKM Stadium. Alexis Mac Allister a ouvert le score de la tête sur corner de Szoboszlai (45e+1). John Egan a égalisé à la 60e minute.\n\nLa polémique porte sur l'action précédant l'égalisation : Joe Gomez avait été fauché par Matt Crooks, mais l'arbitre Darren England a arrêté le jeu et exigé qu'il quitte la pelouse. Selon la règle, il devait rester dehors au moins une minute après la reprise, et Hull a marqué pendant ce temps, face à des Liverpuldiens en infériorité numérique.\n\nSelon Sky Sports, le technicien de Liverpool Andoni Iraola a estimé que l'arbitre avait « enchaîné beaucoup d'erreurs » sur cette action. Jamie Carragher a parlé d'« absurdité totale », et Joe Gomez a dit que la décision « leur avait coûté ». Egan a dit ne pas avoir su que Gomez était sorti.\n\nLiverpool a manqué plusieurs occasions, notamment par Alexander Isak, et n'a pas pu prendre la 3e place. Hull prolonge à neuf matchs sa série d'invincibilité à domicile.",
+      "publishedAt": "2026-12-26T22:09:00+01:00",
       "sensitive": false,
       "sources": [
         {
-          "name": "Foot Mercato",
-          "url": "https://www.footmercato.net/live/2026-12-26"
+          "name": "Sky Sports",
+          "url": "https://www.skysports.com/football/hull-city-vs-liverpool/8435814897537915232"
         },
         {
-          "name": "CNews",
-          "url": "https://www.cnews.fr/sport/2026-12-27/football-voici-les-resultats-et-le-programme-tv-complets-du-boxing-day-en-premier"
+          "name": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50884644/hull-liverpool-live-premier-league-updates"
         }
       ],
       "video": {
-        "url": "https://www.youtube.com/watch?v=EfIcAFND0uM",
+        "url": "https://www.youtube.com/watch?v=rVFSJ53_mxk",
         "title": "Résumé : Hull City - Liverpool (1-1)"
+      },
+      "context": "Contexte : le samedi 26 décembre 2026, Hull City et Liverpool ont fait match nul 1-1 au MKM Stadium en Premier League. Alexis Mac Allister a ouvert le score de la tête sur un corner de Dominik Szoboszlai (45e+1) ; John Egan a égalisé à la 60e minute. Liverpool voit sa série de huit victoires s'arrêter ; Hull prolonge à neuf matchs sa série d'invincibilité à domicile. Liverpool a manqué plusieurs occasions, notamment par Alexander Isak, et n'a pas pu prendre la 3e place.\n\nLa polémique : avant l'égalisation, Joe Gomez avait été fauché par Matt Crooks, mais l'arbitre Darren England a arrêté le jeu et lui a demandé de quitter la pelouse. Selon la règle, le joueur devait rester dehors au moins une minute après la reprise, et Hull a marqué pendant ce temps, face à des Liverpuldiens en infériorité numérique. Selon Sky Sports, l'entraîneur de Liverpool Andoni Iraola a jugé que l'arbitre avait « enchaîné beaucoup d'erreurs » ; Jamie Carragher a parlé d'« absurdité totale » ; Joe Gomez a dit que la décision « leur avait coûté ». John Egan a dit ne pas avoir su que Gomez était sorti.\n\nEnjeux : deux points perdus dans la course aux places européennes, au moment où City revient sur Arsenal en tête du classement, et un nouveau débat sur le niveau de l'arbitrage et l'application du protocole sur les joueurs soignés.\n\nLa suite : les sources ne mentionnent pas de réaction officielle de la Premier League ou de l'association des arbitres ; Liverpool reprendra le championnat lors de la prochaine journée du calendrier des fêtes.",
+      "image": {
+        "url": "https://e0.365dm.com/26/12/1600x900/skysports-john-egan-hull-liverpool_7442075.jpg?20261226185513&outputformat=webp",
+        "credit": "Sky Sports"
       }
     },
     {
       "id": "premier-league-boxing-day-resultats",
-      "rank": 6,
+      "rank": 8,
       "category": "sport",
-      "title": "Premier League, Boxing Day : Manchester City gagne à Newcastle, Brighton écrase Fulham (4-0)",
-      "summary": "Sur la journée du 26 décembre, Manchester City s'impose 2-1 à Newcastle, Brighton gagne 4-0 à Fulham, Aston Villa bat Leeds 2-0, Tottenham bat Bournemouth 1-0 et Sunderland gagne 2-0 à Everton.",
-      "details": "Résultats du Boxing Day en Premier League (17e journée) : Newcastle 1-2 Manchester City, Fulham 0-4 Brighton, Aston Villa 2-0 Leeds, Tottenham 1-0 Bournemouth, Everton 0-2 Sunderland, Ipswich 0-0 Brentford et Hull City 1-1 Liverpool.\n\nLes buteurs des matchs de Newcastle et de Fulham ne figurent pas dans les pages consultées ; seuls les scores sont indiqués. Une page de résultats signalait encore le match Newcastle-City comme en cours à un moment de la journée, le score final est donc à vérifier auprès d'une source officielle.\n\nLa journée se poursuit dimanche : Coventry-Chelsea s'est terminé sur une victoire de Chelsea (3-1).",
-      "context": "La Premier League 2026-2027 en est à sa 17e journée, avec un programme resserré pendant les fêtes de fin d'année. D'après des résultats du 19 décembre rapportés par la presse, Manchester City comptait alors 31 points, à trois longueurs d'Arsenal, leader du championnat ; Erling Haaland avait inscrit un doublé contre Hull (2-1) et totalisait 15 buts en championnat. Ces chiffres datent d'avant le Boxing Day et ne tiennent pas compte de la journée du 26.\n\nNewcastle United, de son côté, avait battu Brentford 4-1 le 19 décembre.\n\nLes enjeux : course au titre derrière Arsenal, places européennes et lutte pour la qualification en Ligue des champions. Le Boxing Day est une date traditionnelle du football anglais, avec plusieurs matchs en 24 heures.\n\nLes sources consultées (pages de résultats de Foot Mercato et de CNews) ne donnent pas le classement actualisé ni les buteurs de ces rencontres. La suite du calendrier se joue dans les jours qui viennent, avec des journées rapprochées entre Noël et le Nouvel An.",
-      "publishedAt": "2026-12-27T08:00:00+01:00",
+      "title": "Premier League, Boxing Day : Manchester City gagne à Newcastle (2-1), Brighton écrase Fulham (4-0)",
+      "summary": "City s'impose 2-1 à Newcastle et revient à trois points d'Arsenal. Brighton, auteur d'un 4-0 à Fulham, est deuxième.",
+      "details": "À Newcastle, Manchester City l'a emporté 2-1. Erling Haaland a ouvert le score, Jacob Murphy a égalisé après une erreur de Gianluigi Donnarumma, puis Jérémy Doku a redonné l'avantage à City. Donnarumma a ensuite réalisé un arrêt tardif pour préserver la victoire. City réduit à trois points l'avance d'Arsenal en tête.\n\nÀ Craven Cottage, Brighton a battu Fulham 4-0. Jack Hinshelwood a marqué deux fois, Charalampos Kostoulas et Yasin Ayari ont complété le score. Brighton a tiré 21 fois contre 4 pour Fulham et s'installe à la deuxième place. Fulham reste sans victoire depuis 10 matchs. Les sources divergent légèrement sur certains détails des buts.",
+      "publishedAt": "2026-12-26T21:00:00+01:00",
       "sensitive": false,
       "sources": [
         {
-          "name": "Foot Mercato",
-          "url": "https://www.footmercato.net/live/2026-12-26"
+          "name": "TheSports247",
+          "url": "https://www.thesports247.com/football/manchester-city-beat-newcastle-to-close-gap-on-arsenal-as-liverpool-drop-points-at-hull/"
         },
         {
-          "name": "CNews",
-          "url": "https://www.cnews.fr/sport/2026-12-27/football-voici-les-resultats-et-le-programme-tv-complets-du-boxing-day-en-premier"
-        }
-      ]
-    },
-    {
-      "id": "iss-refroidissement-deuxieme-sortie",
-      "rank": 7,
-      "category": "sciences",
-      "title": "ISS : une deuxième sortie spatiale prévue dimanche pour réparer le refroidissement",
-      "summary": "Après la sortie du 24 décembre qui n'a pas suffi (un collier bloqué), la NASA prévoyait une deuxième sortie dimanche 27 décembre pour remplacer la pompe défaillante. Le résultat n'est pas encore connu.",
-      "details": "Une des deux boucles de refroidissement externes de la Station spatiale internationale s'est arrêtée de façon inattendue lundi 21 décembre. L'autre boucle fonctionne normalement ; selon la NASA, l'équipage est en sécurité et la station reste stable.\n\nLe 24 décembre, les astronautes Anil Menon (NASA) et Joshua Kutryk (Agence spatiale canadienne) ont passé 6 h 20 dehors pour remplacer la pompe défectueuse. Ils ont débranché deux des quatre conduites de fluide (ammoniac), mais un collier bloqué a empêché de terminer.\n\nUne deuxième sortie était prévue dimanche 27 décembre à partir de 12 h 30 GMT, une troisième restant possible si nécessaire. Un récapitulatif du matin évoque deux astronautes sortis dimanche pour poursuivre la réparation. Le module de pompe de rechange est déjà à bord. Aucune source consultée n'indique encore l'issue de cette sortie.",
-      "context": "La panne du circuit de refroidissement externe B a obligé la NASA à économiser la capacité de refroidissement de la station, la boucle A permettant un fonctionnement normal. La sortie du 24 décembre était la 287e sortie extravéhiculaire consacrée à l'assemblage, la maintenance et l'amélioration de la station.\n\nLes astronautes : Anil Menon est un astronaute américain de la NASA ; Joshua Kutryk est un astronaute canadien de l'Agence spatiale canadienne.\n\nLes enjeux : sans refroidissement redondant, la station doit limiter certains équipements ; l'objectif est de remplacer le module de pompe défaillant, dont une pièce de rechange est à bord. Une vis ou fixation bloquée a empêché de finir le travail le 24 décembre.\n\nLa suite : après la sortie de dimanche, une troisième sortie est possible, et la NASA a indiqué que les dates des prochaines sorties étaient réévaluées. Une source donnait aussi une sortie de suivi le 26 décembre et une troisième possible le 29, ce qui montre que le calendrier a évolué. Le point de situation officiel de la NASA fera foi.",
-      "publishedAt": "2026-12-27T07:00:00+01:00",
-      "sensitive": false,
-      "sources": [
-        {
-          "name": "Anadolu",
-          "url": "https://aa.com.tr/en/science-technology/nasa-plans-second-spacewalk-after-christmas-eve-repairs-fall-short/4170804"
+          "name": "SportsAdda",
+          "url": "https://www.sportsadda.asia/football/news-football/fulham-did-not-have-a-shot-before-half-time-and-hinshelwoods-double-has-brighton-a-point-behind-manchester-city/"
         },
         {
-          "name": "Euronews",
-          "url": "https://fr.euronews.com/video/2026/12/27/linfo-du-jour-27-decembre-2026-matin"
+          "name": "Morung Express",
+          "url": "https://www.morungexpress.com/premier-league-man-city-close-gap-on-leaders-arsenal-liverpool-held-by-hull-city"
         }
-      ]
+      ],
+      "context": "Contexte : la journée de Boxing Day, le 26 décembre, est une tradition du football anglais, avec un programme dense pendant les fêtes. En 2026, Manchester City a battu Newcastle 2-1 : Erling Haaland a ouvert le score, Jacob Murphy a égalisé après une erreur du gardien de City Gianluigi Donnarumma, puis Jérémy Doku a redonné l'avantage ; Donnarumma a ensuite réalisé un arrêt tardif pour préserver la victoire. City revient à trois points d'Arsenal, leader du championnat.\n\nÀ Craven Cottage, Brighton a battu Fulham 4-0 : Jack Hinshelwood a marqué deux fois, Charalampos Kostoulas et Yasin Ayari ont complété le score. Brighton a tiré 21 fois contre 4 pour Fulham et s'installe à la deuxième place, à un point de City selon l'une des sources. Fulham reste sans victoire depuis 10 matchs. Les sources divergent légèrement sur certains détails des buts.\n\nÉquipes : Manchester City, entraîné par Pep Guardiola, est un habitué de la course au titre ; Arsenal mène le classement ; Brighton fait une saison remarquée dans la partie haute du tableau. Liverpool, de son côté, a été tenu en échec à Hull le même jour.\n\nEnjeux : la course au titre entre Arsenal et City se resserre, et la lutte pour les places européennes reste très ouverte, avec des écarts faibles.\n\nLa suite : les équipes enchaînent plusieurs rencontres dans les jours qui viennent, durant la période des fêtes ; les sources ne détaillent pas le calendrier précis.",
+      "image": {
+        "url": "https://www.sportsadda.asia/wp-content/uploads/2026/12/fulham-0-4-brighton-hinshelwood-double.webp",
+        "credit": "SportsAdda"
+      }
     }
   ],
   "reserve": [
     {
-      "id": "equateur-inondations-el-nino",
-      "rank": 8,
+      "id": "ukraine-frappes-fin-treve-noel",
+      "rank": 9,
       "category": "international",
-      "title": "Équateur : au moins 17 morts dans des inondations et glissements de terrain liés à El Niño",
-      "summary": "Des pluies torrentielles ont provoqué inondations et glissements de terrain en Équateur, avec au moins 17 morts selon Euronews ; un bilan de 19 morts avait été rapporté le 21 décembre pour le seul village de San Vicente. La plus grande raffinerie du pays a suspendu son activité.",
-      "details": "Euronews rapporte, le 26 décembre, au moins 17 morts dans des inondations et des glissements de terrain en Équateur. Les fortes pluies ont conduit à suspendre l'activité de la plus grande raffinerie du pays. Le Pérou et le Paraguay connaissent eux aussi de graves inondations.\n\nLes chiffres divergent selon les dates et le périmètre : Al Jazeera avait rapporté le 21 décembre un bilan de 19 morts, liés à El Niño, avec une personne disparue à San Vicente, village de la côte Pacifique où les crues ont emporté des tombes du cimetière ; trois autres morts ont été recensés à Manta. Ces bilans ne sont pas additionnables, et il n'est pas précisé comment le chiffre de 17 est établi.\n\nLes autorités décrivent l'épisode comme le plus intense jamais observé ; l'état d'urgence national a été décrété, et le phénomène pourrait durer jusqu'à la mi-2027.",
-      "context": "L'Équateur subit depuis la fin août 2026 une alerte liée au phénomène climatique El Niño, déclarée par le Secrétariat national de la gestion des risques (SNGR). Des pluies intenses ont déjà provoqué plusieurs épisodes meurtriers en décembre, notamment sur la côte de la province de Manabí, où le village de San Vicente avait déjà subi une coulée de boue deux semaines avant les crues du 20-21 décembre.\n\nLes bilans nationaux cités par la presse varient : une source parle de 47 morts le 8 décembre, d'autres de 74 puis 85 morts depuis le début de l'alerte, sans que l'écart soit expliqué ; ils sont à prendre avec prudence.\n\nLes enjeux : sécurité des populations côtières, perturbations de l'économie (la plus grande raffinerie du pays a suspendu son activité à cause des pluies), et ampleur régionale du phénomène, puisque le Pérou et le Paraguay connaissent aussi de graves inondations.\n\nLa suite : les autorités équatoriennes indiquent que l'épisode pourrait durer jusqu'à la mi-2027. Les sources consultées ne donnent pas d'échéance précise sur la reprise de la raffinerie ni sur l'aide internationale.",
-      "publishedAt": "2026-12-26T19:06:00+01:00",
+      "title": "Ukraine : la Russie frappe Kiev et Zaporijjia dès la fin de la trêve de Noël",
+      "summary": "Moins d'une heure après l'expiration de la trêve de 48 heures, la Russie a relancé ses frappes. À Kiev, des quartiers sont privés de chauffage et d'électricité.",
+      "details": "La trêve de Noël a expiré vendredi 25 décembre à 23 h 01 (heure de Kiev). La Russie a repris ses frappes environ une heure plus tard, selon plusieurs médias. À Kiev, des missiles et des drones ont fait un mort et 13 à 14 blessés, et coupé électricité, eau et chauffage dans des quartiers. Le ministère russe de la Défense dit avoir visé une centrale de cogénération qui, selon lui, alimente l'armée ukrainienne. Au moins 3 000 immeubles de Kiev sont sans chauffage après cette attaque et la précédente.\n\nÀ Zaporijjia, une frappe sur un immeuble de neuf étages a tué un homme et blessé cinq personnes, selon le gouverneur régional. Dans l'ensemble du pays, les autorités ukrainiennes ont fait état de missiles balistiques et de 73 drones durant la nuit, avec au moins deux morts et une vingtaine de blessés. Les bilans varient selon les sources, de deux à quatre morts au total : ils restent provisoires.\n\nCette trêve était la première de trois pauses de deux jours prévues pendant les fêtes. La Russie avait rejeté les appels ukrainiens et européens à la prolonger. Chaque camp accuse l'autre de violations : l'état-major ukrainien en a recensé 7 383, surtout sur la ligne de front, tandis que Moscou juge la trêve globalement respectée.",
+      "publishedAt": "2026-12-26T12:00:00+01:00",
       "sensitive": true,
       "sources": [
         {
-          "name": "Euronews",
-          "url": "https://fr.euronews.com/video/2026/12/26/equateur-au-moins-17-morts-dans-des-inondations-et-des-glissements-de-terrain"
+          "name": "NPR",
+          "url": "https://www.npr.org/2026/12/26/g-s1-161161/russia-hits-kyiv-with-missiles-after-christmas-truce-ends"
         },
         {
-          "name": "Al Jazeera",
-          "url": "https://aljazeera.com/news/2026/12/21/death-toll-rises-to-19-in-ecuador-floods-linked-to-el-nino"
+          "name": "UPI",
+          "url": "https://www.upi.com/Top_News/World-News/2026/12/26/ukraine-4-dead-russia-attacks-christmas-truce/1901798301391/"
+        },
+        {
+          "name": "ABC News",
+          "url": "https://abcnews.com/International/russian-strikes-kill-2-injure-20-ukraine-after/story?id=139184448"
         }
       ],
-      "image": {
-        "url": "https://images.euronews.com/articles/stories/10/04/53/37/1200x675_cmsv2_6f89d13f-d842-5456-b056-f38bf34fc73d-10045337.jpg",
-        "credit": "Euronews"
-      }
+      "context": "Historique : la Russie a lancé son invasion à grande échelle de l'Ukraine le 24 février 2022 ; les trêves ponctuelles, notamment à Pâques ou à Noël, ont été rares et souvent contestées. Selon les sources, la trêve de Noël de 48 heures, première de trois pauses de deux jours prévues pendant les fêtes, a expiré le vendredi 25 décembre à 23 h 01 (heure de Kiev). La Russie avait rejeté les appels ukrainiens et européens à la prolonger.\n\nFaits : la Russie a repris ses frappes environ une heure plus tard. À Kiev, missiles et drones ont fait un mort et 13 à 14 blessés et coupé électricité, eau et chauffage dans des quartiers ; au moins 3 000 immeubles sont sans chauffage après cette attaque et la précédente. Le ministère russe de la Défense dit avoir visé une centrale de cogénération qui alimenterait l'armée ukrainienne. À Zaporijjia, une frappe sur un immeuble de neuf étages a tué un homme et fait cinq blessés, selon le gouverneur régional. Au niveau national, les autorités citent des missiles balistiques et 73 drones, au moins deux morts et une vingtaine de blessés. Les bilans varient de deux à quatre morts et restent provisoires.\n\nAccusations : l'état-major ukrainien a recensé 7 383 violations de la trêve, surtout sur la ligne de front ; Moscou juge la trêve globalement respectée.\n\nEnjeux : la situation des civils en plein hiver, avec des infrastructures énergétiques ciblées, et les perspectives de négociation.\n\nLa suite : deux autres pauses de deux jours sont prévues pendant les fêtes selon les sources, sans que leurs dates précises soient détaillées ; leur respect reste incertain."
+    },
+    {
+      "id": "nba-noel-celtics-jokic-sga",
+      "rank": 10,
+      "category": "sport",
+      "title": "NBA, Noël : Wembanyama (41 points) fait gagner les Spurs, les Celtics écrasent le Heat (131-85)",
+      "summary": "Les Spurs battent les Knicks 93-91 grâce à Wembanyama (41 points, 13 rebonds). Boston signe la plus large victoire de Noël depuis 1960 ; Jokić réussit un triple-double.",
+      "details": "Spurs 93, Knicks 91 : Victor Wembanyama a marqué 41 points avec 13 rebonds, 2 contres et 2 interceptions, dont 18 points dans le 4e quart. Il est le premier joueur à réunir ces statistiques un jour de Noël depuis qu'elles sont comptabilisées (1973-74). Jalen Brunson a répondu avec 32 points pour New York. Les Spurs mènent la NBA avec un bilan de 27-6.\n\nCeltics 131, Heat 85 : Jayson Tatum a signé 30 points et 9 passes en trois quarts-temps. Boston a inscrit 21 paniers à trois points et réalisé la plus large victoire de Noël (+46) depuis 1960, avec 11 succès de suite. Nuggets 116, Warriors 108 : Nikola Jokić a réussi son troisième triple-double un jour de Noël (22 points, 14 rebonds, 14 passes). Thunder 114, Wolves 107 : Shai Gilgeous-Alexander a marqué 38 points.\n\nÀ Los Angeles, les 76ers ont battu les Lakers 126-104. Ce match a opposé LeBron James à son fils Bronny, une première pour un père et son fils dans les grands sports américains.",
+      "publishedAt": "2026-12-26T12:00:00+01:00",
+      "sensitive": false,
+      "sources": [
+        {
+          "name": "NBA.com",
+          "url": "https://www.nba.com/news/starting-5-december-26-2026"
+        },
+        {
+          "name": "Channels Television",
+          "url": "https://www.channelstv.com/2026/12/26/wembanyama-leads-spurs-past-knicks-lebron-makes-triumphant-return-to-la/"
+        }
+      ],
+      "video": {
+        "url": "https://www.youtube.com/watch?v=xJVyu3weBLc",
+        "title": "Résumé : Spurs - Knicks, Wembanyama (Noël)"
+      },
+      "context": "Contexte : la NBA organise traditionnellement des matchs le 25 décembre, vitrine du championnat aux États-Unis. Pour Noël 2026, les Spurs ont battu les Knicks 93-91 : Victor Wembanyama a marqué 41 points avec 13 rebonds, 2 contres et 2 interceptions, dont 18 points au 4e quart ; il est, selon la NBA, le premier joueur à réunir ces statistiques un jour de Noël depuis qu'elles sont comptabilisées (1973-74). Jalen Brunson a répondu avec 32 points pour New York. Les Spurs mènent la ligue avec un bilan de 27-6. Wembanyama, Français, a été choisi en première position de la draft 2023 par San Antonio.\n\nAutres résultats : Celtics 131, Heat 85, avec 30 points et 9 passes de Jayson Tatum en trois quarts-temps, 21 paniers à trois points et un écart de 46 points, la plus large victoire de Noël depuis 1960, soit 11 succès de suite pour Boston. Nuggets 116, Warriors 108 : Nikola Jokić a signé son troisième triple-double un jour de Noël (22 points, 14 rebonds, 14 passes). Thunder 114, Wolves 107 : Shai Gilgeous-Alexander a marqué 38 points. À Los Angeles, les 76ers ont battu les Lakers 126-104, match qui a opposé LeBron James à son fils Bronny, une première pour un père et son fils dans les grands sports américains.\n\nEnjeux : ces performances alimentent la course au meilleur bilan de la saison régulière et les débats sur les candidats au titre de MVP.\n\nLa suite : la saison régulière se poursuit jusqu'au printemps 2027, avec la fin de l'année civile chargée en matchs ; les sources ne donnent pas de calendrier précis des prochaines rencontres des équipes citées."
     }
   ]
 }
