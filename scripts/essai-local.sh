@@ -13,12 +13,12 @@ echo "1/4 Préparation des consignes…"
 node scripts/prompt.mjs "$SORTIE" > sortie/consignes.txt
 
 echo "2/4 Claude prépare l'édition (10 à 20 minutes)…"
-# --tools          : seuls ces 3 outils existent pour Claude (pas de shell, pas de lecture de fichiers)
+# --tools          : seuls ces outils existent pour Claude (pas de shell, pas de lecture de fichiers)
 # --allowedTools   : écriture autorisée uniquement dans sortie/edition.json
 #                    (une règle Edit(...) couvre tous les outils d'écriture, Write compris)
 # dontAsk          : tout ce qui n'est pas autorisé est refusé automatiquement
 claude -p "$(cat sortie/consignes.txt)" \
-  --tools "WebSearch,WebFetch,Write" \
+  --tools "WebSearch,WebFetch,Write,Edit" \
   --allowedTools "WebSearch,WebFetch,Edit(./$SORTIE)" \
   --permission-mode dontAsk \
   --max-turns 80 \

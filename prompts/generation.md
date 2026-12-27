@@ -61,13 +61,18 @@ En français, ton neutre et factuel, phrases claires. Pas de HTML ni de Markdown
 - `title` : titre informatif (10 à 140 caractères).
 - `summary` : 2 à 3 lignes qui donnent l'essentiel (60 à 500 caractères).
 - `details` : le développement, préparé à l'avance : contexte, faits clés, chiffres, ce qui va suivre (200 à 5000 caractères). Sépare les paragraphes par une ligne vide (`\n\n`).
-- `context` : **base de contexte pour l'assistant qui répondra aux questions du lecteur sur cette actu.** Elle n'est jamais affichée. 800 à 4000 caractères, en paragraphes, sur ces points : historique du sujet (origines, étapes clés, précédents) ; qui sont les personnes, équipes, organisations ou pays cités (rôle, parcours, chiffres utiles) ; enjeux ; ce qui va se passer ensuite (prochaines échéances, dates, scénarios évoqués par les sources). Appuie-toi sur tes recherches du jour (articles de fond, pages de présentation, fiches de référence) ; ne mets rien que tu n'aies pas lu ou que tu ne sois pas sûr. Pas d'opinion.
+- `context` : **base de contexte pour l'assistant qui répondra aux questions du lecteur sur cette actu.** Elle n'est jamais affichée. 800 à 2500 caractères, en paragraphes, sur ces points : historique du sujet (origines, étapes clés, précédents) ; qui sont les personnes, équipes, organisations ou pays cités (rôle, parcours, chiffres utiles) ; enjeux ; ce qui va se passer ensuite (prochaines échéances, dates, scénarios évoqués par les sources). Appuie-toi sur tes recherches du jour (articles de fond, pages de présentation, fiches de référence) ; ne mets rien que tu n'aies pas lu ou que tu ne sois pas sûr. Pas d'opinion.
 - `category` : l'une de `sport`, `politique`, `economie`, `international`, `societe`, `sciences`, `tech`, `culture`, `autre`.
 - `id` : identifiant court en minuscules, chiffres et tirets (ex. `psg-qualification-quarts`), unique.
 
 # Format exact du fichier
 
-Écris avec l'outil Write, dans `{{SORTIE}}`, uniquement ce JSON (pas de texte autour) :
+Le fichier est long. **Écris-le en deux temps** pour ne rien couper :
+1. Write : le fichier complet avec tout le fil (`items`) et `"reserve": []`.
+2. Edit : remplace `"reserve": []` par la réserve complète (3 actus).
+Ne réduis jamais le nombre d'actus ni la longueur des textes pour faire tenir le fichier : écris en plusieurs fois si besoin (Edit permet d'ajouter du contenu).
+
+Le fichier `{{SORTIE}}` contient uniquement ce JSON (pas de texte autour) :
 
 ```json
 {

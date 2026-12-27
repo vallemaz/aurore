@@ -65,20 +65,20 @@ jobs:
           github_token: ${{ github.token }}
           prompt: ${{ steps.consignes.outputs.texte }}
           # Sécurité :
-          #  --tools          seuls ces 3 outils existent pour Claude (pas de shell, pas de lecture de fichiers)
+          #  --tools          seuls ces outils existent pour Claude (pas de shell, pas de lecture de fichiers)
           #  --allowedTools   écriture autorisée uniquement dans sortie/edition.json
           #  dontAsk          tout le reste est refusé automatiquement
           claude_args: |
-            --tools "WebSearch,WebFetch,Write"
+            --tools "WebSearch,WebFetch,Write,Edit"
             --allowedTools "WebSearch,WebFetch,Edit(./sortie/edition.json)"
             --permission-mode dontAsk
             --max-turns 120
           # NE JAMAIS activer : dépôt public, tout le détail serait lisible dans les journaux
           show_full_output: false
 
-      # En cas d'échec : affiche UNIQUEMENT le message d'erreur final de Claude (pas son travail)
-      - name: Diagnostic (si Claude échoue)
-        if: failure()
+      # Bilan : nombre d'étapes, fin normale ou limite atteinte, et le court message final de Claude (pas son travail)
+      - name: Bilan de Claude
+        if: always()
         run: |
           F="$RUNNER_TEMP/claude-execution-output.json"
           [ -f "$F" ] || { echo "Pas de journal Claude"; exit 0; }
@@ -89,6 +89,7 @@ jobs:
             const dernier = liste.filter(m => m.type === "assistant").pop();
             const texte = r.result || r.error || (r.errors || []).join(" ; ")
               || (dernier?.message?.content || []).map(c => c.text || "").join(" ");
+            console.log("Fin :", r.subtype || "?", "| étapes :", r.num_turns ?? "?", "| durée :", Math.round((r.duration_ms || 0) / 60000), "min");
             console.log("Message de Claude :", String(texte || "(aucun)").slice(0, 600));
           ' "$F"
 
