@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "date": "2026-12-27",
+  "generatedAt": "2026-12-27T10:35:42+01:00",
+  "items": [
+    {
+      "id": "liban-chef-militaire-hezbollah-tue",
+      "rank": 1,
+      "category": "international",
+      "title": "Liban : le chef militaire du Hezbollah tué dans une frappe israélienne près de Beyrouth",
+      "summary": "Le Hezbollah a confirmé la mort de son chef militaire, Hajj Abou Issa, tué samedi par une frappe israélienne dans la banlieue sud de Beyrouth. Le président libanais Joseph Aoun dénonce une « dangereuse escalade ».",
+      "details": "Le Hezbollah a confirmé que son chef militaire est mort dans une frappe israélienne à Dawhat al-Hoss, au sud de Beyrouth. Selon l'agence officielle libanaise ANI, la frappe a touché un appartement dans un ensemble résidentiel. Le mouvement le nomme Mohammed Ali Charaf, dit Hajj Abou Issa ; franceinfo/AFP l'identifient comme Bilal Abou Issa, 55 ans. Il avait rejoint le Hezbollah au milieu des années 1980 et dirigeait son commandement militaire depuis 2025.\n\nSamedi soir, l'armée israélienne avait dit l'avoir visé pour écarter une « menace immédiate », sans confirmer sa mort. Elle le présente comme le troisième chef militaire du Hezbollah ciblé depuis 2023. Selon franceinfo/AFP, c'est la première frappe aussi proche de la capitale libanaise depuis que Gadi Eisenkot est Premier ministre israélien.\n\nLe président libanais Joseph Aoun a dénoncé une « dangereuse escalade » et une violation de la souveraineté du Liban. Selon l'ANI, des frappes israéliennes successives ont aussi visé un massif de l'est du pays, et un ordre d'évacuation a visé un bâtiment à Nabi Chit, le premier au Liban depuis septembre.\n\nLes funérailles sont prévues dimanche après-midi dans la banlieue sud de Beyrouth, un fief du Hezbollah. Le mouvement avait bloqué les axes menant à l'aéroport de Beyrouth ; il a suspendu ce blocage pour les obsèques et le trafic aérien a repris, selon France 24.\n\nÀ Gaza, France 24 rapporte que les frappes de samedi ont fait 11 morts. Elles auraient aussi tué Shakib Owewi, chef de la branche militaire du Hamas en Cisjordanie.",
+      "publishedAt": "2026-12-27T07:14:00+01:00",
+      "sensitive": true,
+      "sources": [
+        {
+          "name": "franceinfo (AFP)",
+          "url": "https://www.franceinfo.fr/monde/proche-orient/liban/le-hezbollah-confirme-la-mort-de-son-chef-militaire-dans-une-frappe-israelienne-au-sud-de-beyrouth_8345765.html"
+        },
+        {
+          "name": "France 24",
+          "url": "https://www.france24.com/fr/moyen-orient/20261227-en-direct-un-haut-responsable-du-hezbollah-tu%C3%A9-par-une-frappe-isra%C3%A9lienne-au-sud-de-beyrouth"
+        }
+      ],
+      "image": {
+        "url": "https://www.franceinfo.fr/pictures/BaSZQx0HpkzTwPRA1nfy9WcurM8/0x860:8256x5504/1500x843/2026/12/27/6b30aca55bb29961913788.jpg",
+        "credit": "franceinfo (AFP)"
+      }
+    },
+    {
+      "id": "ukraine-frappes-fin-treve-drone-pologne",
+      "rank": 2,
+      "category": "international",
+      "title": "Ukraine : frappes russes après la trêve de Noël, un drone s'écrase en Pologne",
+      "summary": "Un drone « très probablement russe » s'est écrasé samedi soir dans le sud-est de la Pologne, au lendemain de la reprise des frappes russes. La Russie avait recommencé à frapper environ une heure après la fin de la trêve de Noël.",
+      "details": "Un drone « très probablement russe » s'est écrasé samedi 26 décembre au soir dans un champ du sud-est de la Pologne, loin de toute habitation, près de Mietkie-Kolonia, à environ 20 km de la frontière ukrainienne. Le ministre polonais de la Défense, Władysław Kosiniak-Kamysz, affirme que sa trajectoire a probablement été perturbée par l'armée ukrainienne. Selon France 24, l'armée polonaise indique qu'il est entré dans l'espace aérien à 19 h 24 et qu'il y est resté environ 2 min 30.\n\nLe même jour, des chasseurs polonais ont intercepté un avion de reconnaissance russe Il-20 au-dessus de la Baltique, sans que l'appareil entre dans l'espace aérien polonais.\n\nCes incidents suivent la fin, vendredi soir, d'une trêve de Noël de 48 heures entre Moscou et Kiev, négociée par les États-Unis. La Russie a repris ses frappes environ une heure plus tard. Chaque camp accuse l'autre de violations : 3 556 selon Moscou, 7 383 selon Kiev.\n\nBilan : les sources divergent. Le titre de franceinfo évoque au moins deux morts à Kiev et Zaporijjia ; le direct de France 24 (mis à jour à 22 h 20 samedi) fait état de 11 blessés à Kiev, selon le maire Vitali Klitschko, sans mort. Plus de 3 000 immeubles d'habitation de la capitale sont privés de chauffage, selon Volodymyr Zelensky, et des coupures d'électricité touchent plusieurs régions. Odessa et Ternopil ont aussi été frappées.\n\nÀ noter également : la Finlande a convoqué l'ambassadeur de Russie après qu'un objet aérien, probablement un missile de croisière russe, a été abattu dans son espace aérien.\n\nPar rapport à l'édition d'hier : les frappes sur Kiev étaient déjà signalées ; les nouveautés sont l'incident en Pologne et les premiers bilans.",
+      "publishedAt": "2026-12-27T09:38:00+01:00",
+      "sensitive": true,
+      "sources": [
+        {
+          "name": "franceinfo (AFP)",
+          "url": "https://www.franceinfo.fr/monde/russie/un-drone-tres-probablement-russe-s-est-ecrase-en-pologne_8345831.html"
+        },
+        {
+          "name": "France 24",
+          "url": "https://www.france24.com/fr/europe/20261226-ukraine-en-direct-kiev-cibl%C3%A9e-frappes-russes-apr%C3%A8s-tr%C3%AAve-no%C3%ABl"
+        }
+      ],
+      "image": {
+        "url": "https://www.franceinfo.fr/pictures/PaqY82EMqIF2HlSV7nd1bVso7YE/0x0:3589x2018/1500x843/2026/12/27/6b30ce5270933678563910.jpg",
+        "credit": "franceinfo (AFP)"
+      }
+    },
+    {
+      "id": "cuba-avions-ravitailleurs-etats-unis",
+      "rank": 3,
+      "category": "international",
+      "title": "Cuba : Washington déploie au moins 22 avions ravitailleurs en Floride, La Havane refuse toute « reddition »",
+      "summary": "Selon une analyse de l'AFP, l'armée américaine a déployé au moins 22 avions ravitailleurs en Floride, près de Cuba. Le président Díaz-Canel répond qu'il n'y aura « ni reddition, ni surprise ».",
+      "details": "Une analyse de l'AFP des données de vol publiques (ADS-B Exchange) montre qu'au moins 22 avions de ravitaillement en vol, des KC-135 et KC-46A, ont été déployés vers des bases de Floride, notamment MacDill (Tampa) et Cecil (Jacksonville). Certains viennent de la base de Fairchild, dans l'État de Washington. Samedi, trois avions de recherche et de sauvetage ont aussi volé entre la base de Moody, en Géorgie, et les Keys, à environ 190 km de La Havane. Ces données peuvent ne pas rendre compte de tous les mouvements militaires.\n\nLe navire de guerre américain USS Hershel « Woody » Williams, vu jeudi au large de Cuba avec au moins quatre hélicoptères, se trouvait vendredi à environ 50 km des côtes. Le Commandement Sud américain n'a pas voulu expliquer ces mouvements.\n\nDonald Trump a dit jeudi qu'il déciderait « au cours des prochaines semaines » d'une éventuelle opération militaire. Plusieurs médias rapportent que l'armée américaine a préparé des plans d'intervention. Cuba subit un blocus pétrolier américain depuis janvier.\n\nCe qui change depuis hier : le déploiement aérien est nouveau, ainsi que la réponse de Miguel Díaz-Canel, qui a déclaré à Granma que Cuba se prépare à une éventuelle agression et qu'il n'y aurait « ni reddition, ni surprise ». L'ambassadeur américain à l'ONU, Mike Waltz, juge le gouvernement cubain « plus isolé diplomatiquement que jamais », et la Chine appelle à la fin des sanctions et du blocus. L'ancien président Raúl Castro fait l'objet d'une inculpation aux États-Unis.",
+      "publishedAt": "2026-12-27T07:41:00+01:00",
+      "sensitive": true,
+      "sources": [
+        {
+          "name": "franceinfo (AFP)",
+          "url": "https://www.franceinfo.fr/monde/cuba/les-etats-unis-deploient-des-avions-pres-de-cuba-le-president-cubain-avertit-que-le-pays-ne-se-rendra-pas-en-cas-d-agression-americaine_8345774.html"
+        },
+        {
+          "name": "France 24",
+          "url": "https://www.france24.com/fr/am%C3%A9riques/20261227-les-%C3%A9tats-unis-d%C3%A9ploient-des-avions-pr%C3%A8s-de-cuba-accentuant-la-menace-d-une-intervention-militaire"
+        }
+      ],
+      "image": {
+        "url": "https://www.franceinfo.fr/pictures/kIJnUMrs2wYNtRQOUb-p0Z6saMc/0x0:6000x3375/1500x843/2026/12/27/6b30b3061a68b967317530.jpg",
+        "credit": "franceinfo (AFP)"
+      }
+    },
+    {
+      "id": "presidentielle-riner-meeting-guadeloupe",
+      "rank": 4,
+      "category": "politique",
+      "title": "Présidentielle : Teddy Riner tient son premier meeting en Guadeloupe, le scrutin avancé au 11 avril",
+      "summary": "Candidat déclaré à la présidentielle, Teddy Riner a tenu samedi en Guadeloupe son premier meeting. Le premier tour a été avancé du 18 au 11 avril 2027, le second au 25 avril, a annoncé l'Élysée mercredi.",
+      "details": "Teddy Riner, champion olympique de judo et candidat à la présidentielle, a tenu samedi 26 décembre son premier meeting de campagne en Guadeloupe, devant plus de 400 personnes. Il a plaidé pour les territoires d'outre-mer : « Je veux une France qui n'oublie aucun de ses territoires ». Il a abordé l'accès à l'eau, la vie chère et le chlordécone, et dénoncé de fausses informations à son sujet.\n\nSelon franceinfo, il est entré dans la course début novembre et sa campagne a été marquée par des maladresses, notamment sur l'aide à l'Ukraine (« pas notre guerre »). Il est crédité de moins de 2 % des intentions de vote et a remanié son équipe après plusieurs départs. Ce meeting visait à relancer sa campagne à moins de quatre mois du premier tour.\n\nCalendrier : l'Élysée a annoncé mercredi 23 décembre que le premier tour aurait lieu le 11 avril 2027 au lieu du 18, et le second le 25 avril au lieu du 2 mai, après une nouvelle consultation des forces politiques. Le mandat d'Emmanuel Macron expire le 13 mai 2027 et l'article 7 de la Constitution limite les dates possibles. Ce changement place le premier tour le même jour que Paris-Roubaix, dont les organisateurs cherchent une solution.",
+      "publishedAt": "2026-12-27T07:59:00+01:00",
+      "sensitive": true,
+      "sources": [
+        {
+          "name": "franceinfo (AFP)",
+          "url": "https://www.franceinfo.fr/sports/judo/teddy-riner/je-veux-une-france-qui-n-oublie-aucun-de-ses-territoires-en-guadeloupe-teddy-riner-defend-sa-candidature-lors-de-son-premier-meeting_8345795.html"
+        },
+        {
+          "name": "LCP",
+          "url": "https://lcp.fr/actualites/presidentielle-2027-les-dates-de-l-election-avancees-aux-11-et-25-avril-annonce-l-elysee"
+        }
+      ],
+      "image": {
+        "url": "https://www.franceinfo.fr/pictures/atLngiY-ROHxXCjR9XiWaESlVXo/0x0:3862x2172/1500x843/2026/12/27/6b30b74515e2b760560551.jpg",
+        "credit": "franceinfo (AFP)"
+      }
+    },
+    {
+      "id": "nba-wembanyama-entorse-cheville",
+      "rank": 5,
+      "category": "sport",
+      "title": "NBA : Wembanyama souffre d'une entorse à la cheville, incertain contre Atlanta",
+      "summary": "Les Spurs ont annoncé samedi que Victor Wembanyama souffre d'une « petite entorse » à la cheville gauche, contractée lors de la victoire à New York. Il est incertain pour le match de dimanche soir contre Atlanta.",
+      "details": "Victor Wembanyama s'est blessé à la cheville gauche vendredi 25 décembre, lors du match de Noël au Madison Square Garden, remake des Finales NBA. Il est retombé sur le pied de Karl-Anthony Towns, qui a écopé d'une faute flagrante. Le Français a quitté brièvement le terrain, puis est revenu après avoir été de nouveau strappé et avoir changé de chaussures.\n\nMalgré cela, il a terminé avec 41 points et 13 rebonds, et San Antonio s'est imposé 93-91 face aux Knicks, six mois après sa défaite en finale. C'est la quatrième victoire consécutive des Spurs, selon France 24.\n\nLes Spurs ont annoncé le diagnostic samedi 26 décembre. La durée d'absence n'est pas précisée : Wembanyama est simplement incertain pour la réception d'Atlanta, dimanche soir.\n\nPar rapport à l'édition d'hier : on connaissait la performance de Wembanyama à Noël ; la nouveauté est la blessure.",
+      "publishedAt": "2026-12-27T10:25:00+01:00",
+      "sensitive": false,
+      "sources": [
+        {
+          "name": "franceinfo",
+          "url": "https://www.franceinfo.fr/sports/basket/nba/les-spurs-annoncent-que-victor-wembanyama-souffre-d-une-entorse-de-la-cheville_8345861.html"
+        },
+        {
+          "name": "France 24",
+          "url": "https://www.france24.com/fr/%C3%A9missions/sports/20261226-nba-revanche-victor-wembanyama-spurs-knicks-lebron-james-tennis-cedric-doumbe"
+        }
+      ],
+      "image": {
+        "url": "https://www.franceinfo.fr/pictures/JoY98HUZMofVhRaVbLnHTk5Z3oY/0x63:1200x738/1500x843/2026/12/27/6b30d920f2237767872211.jpg",
+        "credit": "franceinfo"
+      }
+    },
+    {
+      "id": "premier-league-boxing-day-city-liverpool",
+      "rank": 6,
+      "category": "sport",
+      "title": "Premier League : Manchester City s'impose à Newcastle, Liverpool tenu en échec à Hull",
+      "summary": "Le jour de Boxing Day, Manchester City a battu Newcastle 2-1 et revient à trois points d'Arsenal, leader. Liverpool a concédé le nul 1-1 à Hull, ce qui met fin à huit victoires de suite à cette date.",
+      "details": "Newcastle - Manchester City : 1-2. Erling Haaland a ouvert le score pour City (16e ou 17e minute selon les sources), Jacob Murphy a égalisé pour Newcastle à la 41e sur une erreur du gardien Gianluigi Donnarumma, puis Jérémy Doku a donné la victoire à City juste avant la pause. City est deuxième avec 34 points, à trois longueurs d'Arsenal ; Newcastle est neuvième avec 25 points.\n\nHull - Liverpool : 1-1. Alexis Mac Allister a ouvert le score en fin de première période, John Egan a égalisé à la 60e minute pour le promu. Liverpool, quatrième avec 30 points, voit s'arrêter une série de huit victoires lors des Boxing Day.\n\nAutres résultats : Brighton - Fulham 4-0, Aston Villa - Leeds 2-0, Tottenham - Bournemouth 1-0, Everton - Sunderland 0-2, Ipswich - Brentford 0-0. Brighton compte 33 points, à quatre d'Arsenal.\n\nArsenal, leader, n'a pas encore joué ce week-end : l'équipe se déplace à Crystal Palace dimanche. Manchester City joue aussi dimanche à 16 h, selon La Tercera.",
+      "publishedAt": "2026-12-27T00:00:00+01:00",
+      "sensitive": false,
+      "sources": [
+        {
+          "name": "Nation Press",
+          "url": "https://www.nationpress.com/sports/haaland-doku-fire-city-within-3-of-arsenal"
+        },
+        {
+          "name": "La Tercera",
+          "url": "https://www.latercera.com/el-deportivo/noticia/boxing-day-manchester-city-logra-una-trabajada-victoria-en-newcastle-y-liverpool-se-enreda-con-un-empate-ante-hull-city/"
+        }
+      ],
+      "image": {
+        "url": "https://nation-press.s3.ap-south-1.amazonaws.com/premier_league_man_city_close_gap_on_leaders_arsenal_liverpool_held_by_hull_city_banner_247bbd9e_bd9d_4523_a417_50abdca07378_bc5594fd22.webp",
+        "credit": "Nation Press"
+      }
+    },
+    {
+      "id": "boxe-doumbe-ko-jake-paul",
+      "rank": 7,
+      "category": "sport",
+      "title": "Boxe : le Français Cédric Doumbé met KO Jake Paul à Dubaï",
+      "summary": "Le Français Cédric Doumbé, double champion du monde de kickboxing GLORY, a battu Jake Paul par KO à une seconde de la fin du sixième round, le 24 décembre à Dubaï. Paul avait promis de prendre sa retraite en cas de défaite.",
+      "details": "Au Coca-Cola Arena de Dubaï, Cédric Doumbé a terminé le combat d'un crochet du gauche à une seconde de la fin du sixième round ; l'arbitre a arrêté le combat à 2 min 59. Il ne s'agissait que de son deuxième combat de boxe professionnelle.\n\nC'est la deuxième défaite de suite de Jake Paul par KO au sixième round, et son premier combat depuis la mâchoire fracturée par Anthony Joshua à Miami, en décembre. Selon Hypebeast, Paul avait promis de prendre sa retraite s'il perdait. Après le combat, KSI est monté sur le ring pour le défier et la sécurité a dû séparer les deux hommes pendant que Doumbé célébrait.\n\nL'émission Sports de France 24 (L'Équipe TV), publiée le 26 décembre, confirme la victoire du Français. Le combat date de la soirée du 24 décembre.",
+      "publishedAt": "2026-12-26T11:00:00+01:00",
+      "sensitive": false,
+      "sources": [
+        {
+          "name": "Hypebeast",
+          "url": "https://hypebeast.com/fr/2026/12/cedric-doumbe-knocks-out-jake-paul-sixth-round-dubai-ksi"
+        },
+        {
+          "name": "France 24",
+          "url": "https://www.france24.com/fr/%C3%A9missions/sports/20261226-nba-revanche-victor-wembanyama-spurs-knicks-lebron-james-tennis-cedric-doumbe"
+        }
+      ],
+      "image": {
+        "url": "https://s.france24.com/media/display/4d4ca8bc-00df-11f2-ab6b-93f4f5b28d02/w:1280/p:16x9/1-WEMBY-TITRE.jpg",
+        "credit": "France 24"
+      }
+    },
+    {
+      "id": "bhv-fermeture-definitive",
+      "rank": 8,
+      "category": "economie",
+      "title": "Le BHV de Paris ferme définitivement après 170 ans d'existence",
+      "summary": "Le grand magasin parisien BHV, rue de Rivoli, ferme ses portes pour de bon ce week-end. Aucune offre de reprise ne remplissait les conditions pour le sauver : il est placé en liquidation judiciaire.",
+      "details": "Le Bazar de l'Hôtel de Ville, ouvert depuis 1856 rue de Rivoli, à Paris, sur six étages, vit ses derniers jours. Le magasin du centre commercial Parly 2, dans les Yvelines, ferme lui aussi. Selon franceinfo, le dernier jour pour les clients est le 27 décembre, même si une légende de photo évoque des derniers clients samedi 26.\n\nAucune offre de reprise ne remplissait les conditions pour maintenir l'activité, et le magasin est placé en liquidation judiciaire. Les articles restants sont soldés jusqu'à 70 %.\n\nLes salariés encore présents seront au chômage à partir de lundi. Un représentant du personnel dit craindre que les plus âgés peinent à retrouver un emploi. Certains salariés reprochent à l'ancienne direction d'avoir fait entrer l'enseigne Shein, après quoi une vingtaine d'autres marques sont parties. L'article ne donne pas d'effectif.",
+      "publishedAt": "2026-12-27T09:07:00+01:00",
+      "sensitive": false,
+      "sources": [
+        {
+          "name": "franceinfo",
+          "url": "https://www.franceinfo.fr/economie/commerce/reportage-c-est-la-chute-totale-on-est-tous-tristes-apres-170-ans-d-existence-le-bhv-vit-ses-dernieres-heures_8345768.html"
+        }
+      ],
+      "image": {
+        "url": "https://www.franceinfo.fr/pictures/oTvVyY8ghG71Q68jPDy3Nn7jm-A/0x260:5000x3072/1500x843/2026/12/27/6b30c16d0d2b7033693027.jpg",
+        "credit": "franceinfo"
+      }
+    }
+  ]
+}
