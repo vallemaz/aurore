@@ -8,6 +8,7 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { correspondance } from "./images.mjs";
 
 export const DUREE_MAX = 270; // 4 min 30
 const DELAI_MS = 8000;
@@ -53,14 +54,18 @@ async function lire(adresse, options = {}) {
   }
 }
 
-/** Verdict pour une vidéo : { garder: bool, raison } */
-export async function verifierVideo(adresse, { lireUrl = lire } = {}) {
+/** Verdict pour une vidéo : { garder: bool, raison }. `sujet` : titre de l'actu, comparé au titre de la vidéo quand il est connu. */
+export async function verifierVideo(adresse, { lireUrl = lire, sujet = "" } = {}) {
   const v = identifier(adresse);
   if (!v) return { garder: false, raison: "adresse de vidéo invalide" };
   try {
     if (v.plateforme === "youtube") {
       const o = await lireUrl(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/watch?v=${v.id}`)}`);
       if (o.status === 404 || o.status === 400) return { garder: false, raison: "vidéo YouTube introuvable" };
+      if (o.ok && sujet) {
+        const titreVideo = String((await o.json()).title || "");
+        if (titreVideo && correspondance(sujet, titreVideo) < 0) return { garder: false, raison: `ne correspond pas au sujet (« ${titreVideo.slice(0, 60)} »)` };
+      }
       const page = await lireUrl(`https://www.youtube.com/watch?v=${v.id}`);
       const duree = page.ok ? dureeYoutube((await page.text()).slice(0, 3_000_000)) : null;
       if (duree !== null && duree > DUREE_MAX) return { garder: false, raison: `trop longue (${Math.round(duree / 60)} min)` };
@@ -94,7 +99,7 @@ export async function verifierVideos(edition, options) {
   const bilan = await Promise.all(
     actus.map(async (actu) => {
       if (!actu.video) return null;
-      const verdict = await verifierVideo(actu.video.url, options);
+      const verdict = await verifierVideo(actu.video.url, { ...options, sujet: `${actu.title} ${actu.video.title}` });
       if (!verdict.garder) delete actu.video;
       return { id: actu.id, ...verdict };
     })

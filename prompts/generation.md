@@ -43,10 +43,10 @@ Règles de sélection :
 # Vidéos : à chercher activement
 
 Le lecteur veut beaucoup plus de vidéos, surtout pour le sport.
-- **Pour chaque actu sport** : cherche une vidéo **résumé ou récap officielle de 4 minutes maximum** (meilleurs moments d'un match, KO d'un combat, temps forts d'une course). Fais une recherche dédiée, par exemple « résumé Spurs Knicks vidéo », « highlights » + noms des équipes, ou sur YouTube. Privilégie les chaînes officielles : ligue (NBA, Ligue 1, Premier League, UFC…), club, diffuseur (Canal+, beIN Sports, L'Équipe, DAZN, RMC Sport), organisateur.
+- **Pour chaque actu sport** : cherche une vidéo **résumé ou récap officielle de 4 minutes maximum** (meilleurs moments d'un match, KO d'un combat, temps forts d'une course). Fais une recherche dédiée. **Méthode qui marche : WebSearch limité aux sites vidéo**, avec le paramètre `allowed_domains` à `["youtube.com"]` (ou `["dailymotion.com"]`), et une requête comme « Hull City Liverpool highlights » ou « résumé Hull Liverpool ». Les résultats donnent directement les adresses `https://www.youtube.com/watch?v=…` : choisis celle dont le titre correspond au match ou à l'événement, publiée par une chaîne officielle si possible, et pas une simulation, un « watchalong » ou une réaction. (N'ouvre pas la page de recherche de YouTube avec WebFetch : elle est illisible.) Une adresse YouTube ou Dailymotion est bien meilleure qu'une page web contenant une vidéo : elle se lit directement dans l'app. Privilégie les chaînes officielles : ligue (NBA, Ligue 1, Premier League, UFC…), club, diffuseur (Canal+, beIN Sports, L'Équipe, DAZN, RMC Sport), organisateur.
 - **Pour les autres actus** : ajoute une vidéo courte quand il en existe une pertinente (reportage, déclaration, images de l'événement) sur un média reconnu.
 - N'ajoute une vidéo QUE si tu as vu son adresse exacte dans une page ou un résultat de recherche consulté, et qu'elle correspond précisément au sujet : vidéo YouTube, Dailymotion, post X, Reel Instagram, TikTok, ou vidéo d'un site d'info.
-- **N'invente jamais, ne reconstruis jamais, ne devine jamais une adresse de vidéo.** Dans le doute, pas de vidéo. Chaque vidéo est vérifiée automatiquement : une adresse introuvable ou une vidéo de plus de 4 min 30 est retirée.
+- **N'invente jamais, ne reconstruis jamais, ne devine jamais une adresse de vidéo.** Dans le doute, pas de vidéo. Chaque vidéo est vérifiée automatiquement : une adresse introuvable, une vidéo de plus de 4 min 30 ou dont le titre ne correspond pas au sujet est retirée.
 - Ne télécharge rien. Le champ `title` décrit la vidéo en quelques mots (ex. « Résumé : Spurs - Knicks (3 min) »).
 
 N'ajoute PAS d'image : elles sont récupérées automatiquement plus tard à partir des sources.
@@ -98,5 +98,13 @@ En français, ton neutre et factuel, phrases claires. Pas de HTML ni de Markdown
 
 - `reserve` est une liste d'actus au même format que `items` (dans l'exemple elle est vide pour rester court ; toi, remplis-la). `rank` va de 1 à N dans le fil, puis continue dans la réserve (si le fil a 8 actus, la réserve commence à 9). Le champ `video` est facultatif : omets-le s'il n'y a pas de vidéo vérifiée. Les actus de la réserve ont exactement les mêmes champs et les mêmes règles que celles du fil.
 - Aucun autre champ n'est accepté. Le fichier est vérifié automatiquement : s'il est invalide, il est rejeté.
+
+# Liste de contrôle, avant d'écrire le fichier
+
+- [ ] Le fil compte au plus 10 actus, dont au moins 2 à 3 actus sport hors PSG, et pas plus de 3 à 4 actus internationales (sauf événement exceptionnel).
+- [ ] **La réserve contient 3 actus** (sujets différents du fil), avec tous leurs champs. Ne la laisse vide que s'il n'existe vraiment aucun autre sujet notable.
+- [ ] Chaque actu sport a fait l'objet d'une recherche de vidéo résumé (YouTube en priorité).
+- [ ] **Chaque actu (fil et réserve) a un `context` d'au moins 800 caractères.**
+- [ ] Toutes les adresses (sources, vidéos) ont été vues dans tes recherches ; aucune n'est inventée.
 
 Quand le fichier est écrit, réponds simplement « Édition écrite » suivi du nombre d'actus (fil + réserve).

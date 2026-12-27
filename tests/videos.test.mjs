@@ -18,7 +18,7 @@ test("lit la durée d'une page YouTube", () => {
   assert.equal(dureeYoutube("rien"), null);
 });
 
-const reponse = (status, corps = "") => ({ status, ok: status < 400, text: async () => corps, json: async () => JSON.parse(corps), body: null });
+const reponse = (status, corps = "") => ({ status, ok: status < 400, text: async () => corps, json: async () => JSON.parse(corps || "{}"), body: null });
 
 test("garde un résumé YouTube de 3 min, retire une vidéo de 10 min ou introuvable", async () => {
   const court = await verifierVideo("https://youtu.be/aaaaaaaaaaa", { lireUrl: async (u) => (u.includes("oembed") ? reponse(200, "{}") : reponse(200, '"lengthSeconds":"180"')) });
@@ -43,4 +43,12 @@ test("retire la vidéo refusée de l'édition, y compris dans la réserve", asyn
   await verifierVideos(edition, { lireUrl: async (u) => (u.includes("dailymotion") ? reponse(404) : u.includes("oembed") ? reponse(200, "{}") : reponse(200, '"lengthSeconds":"120"')) });
   assert.ok(edition.items[0].video);
   assert.equal(edition.reserve[0].video, undefined);
+});
+
+test("YouTube : retire une vidéo dont le titre ne correspond pas au sujet", async () => {
+  const lireUrl = (titre) => async (u) => (u.includes("oembed") ? reponse(200, JSON.stringify({ title: titre })) : reponse(200, '"lengthSeconds":"150"'));
+  const bon = await verifierVideo("https://youtu.be/aaaaaaaaaaa", { sujet: "Liverpool tenu en échec à Hull", lireUrl: lireUrl("Hull City 1-1 Liverpool | Highlights") });
+  assert.equal(bon.garder, true);
+  const hors = await verifierVideo("https://youtu.be/aaaaaaaaaaa", { sujet: "Liverpool tenu en échec à Hull", lireUrl: lireUrl("Recette du gâteau au chocolat") });
+  assert.equal(hors.garder, false);
 });
