@@ -77,21 +77,44 @@ jobs:
           show_full_output: false
 
       # Bilan : nombre d'étapes, fin normale ou limite atteinte, et le court message final de Claude (pas son travail)
-      - name: Bilan de Claude
+      - name: Bilan de Claude (édition)
         if: always()
+        run: node scripts/bilan-claude.mjs
+
+      # 2e passe : base de contexte cachée pour l'IA du chat. Facultative : si elle échoue, l'édition part sans contexte.
+      - name: Préparer les consignes du contexte
+        id: consignes_contexte
         run: |
-          F="$RUNNER_TEMP/claude-execution-output.json"
-          [ -f "$F" ] || { echo "Pas de journal Claude"; exit 0; }
-          node -e '
-            const j = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
-            const liste = Array.isArray(j) ? j : [j];
-            const r = liste.filter(m => m.type === "result").pop() || {};
-            const dernier = liste.filter(m => m.type === "assistant").pop();
-            const texte = r.result || r.error || (r.errors || []).join(" ; ")
-              || (dernier?.message?.content || []).map(c => c.text || "").join(" ");
-            console.log("Fin :", r.subtype || "?", "| étapes :", r.num_turns ?? "?", "| durée :", Math.round((r.duration_ms || 0) / 60000), "min");
-            console.log("Message de Claude :", String(texte || "(aucun)").slice(0, 600));
-          ' "$F"
+          node scripts/contexte.mjs consignes sortie/edition.json sortie/contexte.json > sortie/consignes-contexte.txt
+          {
+            echo "texte<<FIN_CONSIGNES_CONTEXTE"
+            cat sortie/consignes-contexte.txt
+            echo
+            echo "FIN_CONSIGNES_CONTEXTE"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Claude prépare le contexte de chaque actu
+        continue-on-error: true
+        timeout-minutes: 20
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: ${{ steps.consignes_contexte.outputs.texte }}
+          # Mêmes protections : écriture autorisée uniquement dans sortie/contexte.json
+          claude_args: |
+            --tools "WebSearch,WebFetch,Write,Edit"
+            --allowedTools "WebSearch,WebFetch,Edit(./sortie/contexte.json)"
+            --permission-mode dontAsk
+            --max-turns 80
+          show_full_output: false
+
+      - name: Bilan de Claude (contexte)
+        if: always()
+        run: node scripts/bilan-claude.mjs
+
+      - name: Ajouter le contexte aux actus
+        run: node scripts/contexte.mjs fusion sortie/edition.json sortie/contexte.json
 
       - name: Ajouter les images des sources
         run: node scripts/images.mjs sortie/edition.json

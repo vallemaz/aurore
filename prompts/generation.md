@@ -34,7 +34,7 @@ Règles de sélection :
 # Rigueur : règles non négociables
 
 - **Uniquement des faits trouvés dans des sources consultées aujourd'hui.** N'ajoute rien de ta mémoire : si un fait n'est pas dans tes sources du jour, ne l'écris pas.
-- Chaque actu cite ses sources, avec l'adresse exacte de l'article lu (https).
+- Chaque actu cite ses sources, avec l'adresse exacte de l'article lu (https). **La première source doit être un article consacré à ce sujet** (pas une page de résultats du jour, un direct qui couvre plusieurs sujets, une page d'accueil ou une émission multi-thèmes) : c'est d'elle que vient l'image d'illustration.
 - **Sujet sensible** (conflit, attentat, catastrophe avec victimes, bilan humain, affaire judiciaire ou accusation, santé publique, élection) : `"sensitive": true`, et au moins **deux sources de sites différents** qui confirment les faits. Si tu ne trouves pas deux sources indépendantes, n'inclus pas le sujet.
 - Les chiffres (bilans, montants, scores) doivent venir des sources. En cas de divergence, donne la fourchette et dis-le.
 - Préfère les médias reconnus : agences (AFP, Reuters, AP), grands quotidiens, médias publics, presse spécialisée (L'Équipe pour le sport, etc.).
@@ -61,7 +61,6 @@ En français, ton neutre et factuel, phrases claires. Pas de HTML ni de Markdown
 - `title` : titre informatif (10 à 140 caractères).
 - `summary` : 2 à 3 lignes qui donnent l'essentiel (60 à 500 caractères).
 - `details` : le développement, préparé à l'avance : contexte, faits clés, chiffres, ce qui va suivre (200 à 5000 caractères). Sépare les paragraphes par une ligne vide (`\n\n`).
-- `context` : **base de contexte pour l'assistant qui répondra aux questions du lecteur sur cette actu.** Elle n'est jamais affichée. 800 à 2500 caractères, en paragraphes, sur ces points : historique du sujet (origines, étapes clés, précédents) ; qui sont les personnes, équipes, organisations ou pays cités (rôle, parcours, chiffres utiles) ; enjeux ; ce qui va se passer ensuite (prochaines échéances, dates, scénarios évoqués par les sources). Appuie-toi sur tes recherches du jour (articles de fond, pages de présentation, fiches de référence) ; ne mets rien que tu n'aies pas lu ou que tu ne sois pas sûr. Pas d'opinion.
 - `category` : l'une de `sport`, `politique`, `economie`, `international`, `societe`, `sciences`, `tech`, `culture`, `autre`.
 - `id` : identifiant court en minuscules, chiffres et tirets (ex. `psg-qualification-quarts`), unique.
 
@@ -87,7 +86,6 @@ Le fichier `{{SORTIE}}` contient uniquement ce JSON (pas de texte autour) :
       "title": "Titre de l'actu",
       "summary": "Résumé en deux ou trois lignes.",
       "details": "Premier paragraphe.\n\nDeuxième paragraphe.",
-      "context": "Historique du sujet : origines, étapes clés et précédents, avec les dates utiles.\n\nLes personnes et organisations citées : qui elles sont, leur rôle, leur parcours.\n\nLa suite : prochaines échéances, dates annoncées et scénarios évoqués par les sources.",
       "publishedAt": "2026-01-01T07:30:00+01:00",
       "sensitive": true,
       "sources": [
@@ -109,7 +107,6 @@ Le fichier `{{SORTIE}}` contient uniquement ce JSON (pas de texte autour) :
 - [ ] Le fil compte au plus 10 actus, dont au moins 2 à 3 actus sport hors PSG, et pas plus de 3 à 4 actus internationales (sauf événement exceptionnel).
 - [ ] **La réserve contient 3 actus** (sujets différents du fil), avec tous leurs champs. Ne la laisse vide que s'il n'existe vraiment aucun autre sujet notable.
 - [ ] Chaque actu sport a fait l'objet d'une recherche de vidéo résumé (YouTube en priorité).
-- [ ] **Chaque actu (fil et réserve) a un `context` d'au moins 800 caractères.**
 - [ ] Toutes les adresses (sources, vidéos) ont été vues dans tes recherches ; aucune n'est inventée.
 
 Quand le fichier est écrit, réponds simplement « Édition écrite » suivi du nombre d'actus (fil + réserve).

@@ -88,3 +88,19 @@ test("correspondance : accents et mots vides ignorés", () => {
   assert.ok(correspondance("Cédric Doumbé bat Jake Paul", "Doumbè contre Paul : le KO") >= 2);
   assert.equal(correspondance("Cédric Doumbé bat Jake Paul", "Wembanyama blessé"), -1);
 });
+
+test("source en anglais : acceptée grâce aux noms propres du texte de l'actu", () => {
+  const texte = "La NASA prévoit une deuxième sortie dans l'espace pour réparer le système de refroidissement de l'ISS après l'échec du 24 décembre.";
+  assert.ok(correspondance("ISS : une deuxième sortie spatiale prévue dimanche", "NASA plans second spacewalk after Christmas Eve repairs fall short", texte + " Spacewalk, repairs.") >= 0);
+});
+
+test("pages fourre-tout écartées : résultats du jour, journal du matin", () => {
+  const texte = "Liverpool a été tenu en échec 1-1 sur la pelouse de Hull ce samedi 26 décembre 2026, un match marqué par la polémique.";
+  assert.equal(correspondance("Premier League : Liverpool tenu en échec à Hull", "Résultat / score Match du 26 décembre 2026 - Foot Mercato", texte), -1);
+  assert.equal(correspondance("Premier League : Liverpool tenu en échec à Hull", "Vidéo. L’info du jour | 27 décembre 2026 - Matin", texte), -1);
+});
+
+test("titres avec entités HTML décodées", async () => {
+  const { extraireTitre } = await import("../scripts/images.mjs");
+  assert.equal(extraireTitre('<meta property="og:title" content="Frappes isra&eacute;liennes&nbsp;: l&#x27;arm&#233;e">'), "Frappes israéliennes : l'armée");
+});

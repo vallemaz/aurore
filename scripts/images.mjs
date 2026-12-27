@@ -13,15 +13,19 @@ const DELAI_MS = 8000;
 const TAILLE_MAX = 1_500_000; // on ne lit que le début de la page (la balise est dans <head>)
 const AGENT = "Mozilla/5.0 (compatible; AuroreBot/1.0; aperçu de lien)";
 
-// Décode les quelques entités HTML qu'on trouve dans les attributs
+// Entités HTML nommées courantes dans les titres français
+const ENTITES = {
+  amp: "&", quot: '"', apos: "'", lt: "<", gt: ">", nbsp: " ", rsquo: "’", lsquo: "‘", laquo: "«", raquo: "»",
+  hellip: "…", ndash: "–", mdash: "—", eacute: "é", egrave: "è", ecirc: "ê", euml: "ë", agrave: "à", acirc: "â",
+  ccedil: "ç", icirc: "î", iuml: "ï", ocirc: "ô", ucirc: "û", ugrave: "ù", uuml: "ü", Eacute: "É", Agrave: "À",
+};
+
+// Décode les entités HTML (nommées courantes et numériques) qu'on trouve dans les attributs et les titres
 function decoderEntites(s) {
   return s
-    .replace(/&amp;/g, "&")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&#x2F;/gi, "/");
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&([a-z]+);/gi, (tout, nom) => ENTITES[nom] ?? tout);
 }
 
 // Lit les attributs d'une balise : <meta property="og:image" content="...">
@@ -71,7 +75,7 @@ export function extraireTitre(html) {
 
 // Mots qui ne disent rien du sujet
 const MOTS_VIDES = new Set(
-  "les des une est aux par sur qui que son ses ces mes nos vos pas peu ont ete fin mis met dit and for its was are but not you all new big top avec dans pour sans sous vers chez entre apres avant depuis pendant contre plus moins tres tout tous toute toutes cette celui celle ceux elles leur leurs nous vous sont etait sera fait faire etre avoir deux trois selon alors aussi encore comme mais donc quand dont direct video videos photo photos info infos actualite actualites france monde sport sports news live the and with from that this have will after over into".split(" ")
+  "les des une est aux par sur qui que son ses ces mes nos vos pas peu ont ete fin mis met dit and for its was are but not you all new big top avec dans pour sans sous vers chez entre apres avant depuis pendant contre plus moins tres tout tous toute toutes cette celui celle ceux elles leur leurs nous vous sont etait sera fait faire etre avoir deux trois selon alors aussi encore comme mais donc quand dont direct video videos photo photos info infos actualite actualites france monde sport sports news live the and with from that this have will after over into resultat resultats score scores match matchs direct jour matin soir lundi mardi mercredi jeudi vendredi samedi dimanche janvier fevrier mars avril juin juillet aout septembre octobre novembre decembre".split(" ")
 );
 
 /** Mots significatifs d'un texte : minuscules, sans accents, 3 lettres ou plus (pour garder les sigles : BHV, PSG, NBA) */
@@ -82,21 +86,25 @@ export function motsCles(texte) {
       .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase()
       .split(/[^a-z0-9]+/)
-      .filter((m) => m.length >= 3 && !MOTS_VIDES.has(m))
+      .filter((m) => m.length >= 3 && !/^\d+$/.test(m) && !MOTS_VIDES.has(m))
   );
 }
 
+const communs = (a, b) => [...a].filter((m) => b.has(m)).length;
+
 /**
- * La page parle-t-elle bien de cette actu ? Compare les mots du titre de l'actu à ceux du titre de la page.
- * Renvoie le nombre de mots communs, ou -1 si la correspondance est insuffisante (image d'un autre sujet).
+ * La page parle-t-elle bien de cette actu ? Compare le titre de la page :
+ * - aux mots du titre de l'actu (au moins 2, ou 1 si le titre est très court),
+ * - ou, à défaut, aux mots du texte complet de l'actu (au moins 3 : noms propres, lieux… utile pour les sources en anglais).
+ * Renvoie un score (plus il est haut, meilleure est la correspondance), ou -1 si c'est un autre sujet.
  */
-export function correspondance(titreActu, titrePage) {
-  const actu = motsCles(titreActu);
+export function correspondance(titreActu, titrePage, texteActu = "") {
   const page = motsCles(titrePage);
-  let communs = 0;
-  for (const m of actu) if (page.has(m)) communs++;
-  const requis = actu.size <= 3 ? 1 : 2;
-  return communs >= requis ? communs : -1;
+  const titre = motsCles(titreActu);
+  const parTitre = communs(titre, page);
+  const parTexte = texteActu ? communs(motsCles(`${titreActu} ${texteActu}`), page) : 0;
+  const ok = parTitre >= (titre.size <= 3 ? 1 : 2) || parTexte >= 3;
+  return ok ? parTitre * 2 + parTexte : -1;
 }
 
 async function lirePage(adresse) {
@@ -161,7 +169,7 @@ export async function ajouterImages(edition, { lire = lirePage, verifier = estUn
           const page = await lire(source.url);
           if (!page) return null;
           const image = extraireImage(page.html, page.adresseFinale);
-          const score = correspondance(actu.title, extraireTitre(page.html));
+          const score = correspondance(actu.title, extraireTitre(page.html), `${actu.summary ?? ""} ${actu.details ?? ""}`);
           return image && score >= 0 ? { image, score, ordre, credit: source.name } : null;
         })
       );
