@@ -1,231 +1,143 @@
 {
   "version": 1,
   "date": "2026-12-27",
-  "generatedAt": "2026-12-27T18:25:58+01:00",
+  "generatedAt": "2026-12-27T18:40:07+01:00",
   "items": [
     {
       "id": "hezbollah-chef-militaire-tue",
       "rank": 1,
       "category": "international",
-      "title": "Liban : Israël tue le chef militaire du Hezbollah, Beyrouth dénonce une « dangereuse escalade »",
-      "summary": "Une frappe israélienne au sud de Beyrouth a tué Mohammad Ali Sharaf, dit Bilal Abou Issa, chef d'état-major du Hezbollah. Le Hezbollah promet de « dangereuses conséquences », le président libanais Joseph Aoun parle d'une violation de l'accord-cadre.",
-      "details": "Samedi 26 décembre, une frappe israélienne au sud de Beyrouth (secteur de Doha al-Hoss) a visé Mohammad Ali Sharaf, connu sous le nom de Bilal Abou Issa, chef d'état-major du Hezbollah. L'armée israélienne affirme l'avoir ciblé pour « éliminer une menace immédiate » ; le Hezbollah a ensuite confirmé sa mort. Selon les autorités libanaises citées par franceinfo, la frappe a fait trois morts.\n\nSelon Euronews, c'est la frappe la plus importante contre le Hezbollah depuis que Gadi Eisenkot a succédé à Benjamin Netanyahu comme Premier ministre israélien au début du mois. Franceinfo la décrit comme la première aussi proche de la capitale depuis cette prise de fonctions. Abou Issa avait été nommé chef d'état-major en novembre 2025, en remplacement de Haytham Ali Tabatabai, tué le même mois.\n\nDimanche 27 décembre, des avions israéliens ont frappé un bâtiment à Nabi Chit, dans l'est du Liban, après un ordre d'évacuation. L'agence libanaise ANI signale d'autres frappes sur une zone montagneuse de l'est, au-delà du secteur visé par l'ordre.\n\nLors des funérailles, dans la banlieue sud de Beyrouth, Ali Daamouche, chef du conseil exécutif du Hezbollah, a averti que cette mort aurait de « dangereuses conséquences » pour le Liban et la région. Le président Joseph Aoun dénonce une « dangereuse escalade » et une violation de l'accord-cadre négocié sous l'égide des États-Unis. L'Iran a condamné un « acte terroriste ».\n\nLe Hezbollah manifeste contre le gouvernement libanais depuis début décembre et a bloqué à plusieurs reprises des routes de Beyrouth ; il a suspendu le blocage de la route de l'aéroport pour permettre les funérailles.",
-      "context": "Le Hezbollah est un mouvement chiite libanais armé, adversaire d'Israël. Après les attaques du 7 octobre 2023, Israël a mené de vastes bombardements au Liban puis une offensive terrestre dans le sud. Un cessez-le-feu négocié par les États-Unis date de 2024 ; Israël exige le désarmement du Hezbollah et ses forces occupent encore une partie du sud du Liban, selon franceinfo.\n\nEn novembre 2025, le précédent chef d'état-major du Hezbollah, Haytham Ali Tabatabai, a été tué ; Bilal Abou Issa (Mohammad Ali Sharaf) lui a succédé. Selon l'armée israélienne, il avait rejoint le mouvement au début des années 1990 et avait été notamment chef des opérations et commandant adjoint de la force Radwan.\n\nSur le plan israélien, Gadi Eisenkot a succédé à Benjamin Netanyahu comme Premier ministre au début de décembre 2026. Au Liban, le Hezbollah proteste depuis début décembre contre la décision du gouvernement de renvoyer devant la cour criminelle spéciale la saisie d'environ une demi-tonne d'explosifs que le Hezbollah dit lui appartenir et destinés à sa lutte contre Israël. Le président est Joseph Aoun.\n\nLa suite : les sources évoquent le risque d'escalade, les « dangereuses conséquences » annoncées par le Hezbollah et la poursuite des frappes israéliennes dans l'est du Liban. Aucune échéance précise n'est annoncée dans les articles consultés.",
-      "publishedAt": "2026-12-27T08:43:00+01:00",
+      "title": "Liban : Israël tue un chef militaire du Hezbollah, Beyrouth dénonce une « dangereuse escalade »",
+      "summary": "Une frappe israélienne près de Beyrouth a tué samedi Mohammad Ali Sharaf, dit Abou Issa, haut responsable militaire du Hezbollah. Dimanche, de nouvelles frappes ont visé l'est du Liban ; le président Aoun parle de « dangereuse escalade ».",
+      "details": "Samedi 26 décembre, l'armée israélienne a frappé Dohat al-Hoss, dans la banlieue sud de Beyrouth. Elle visait Bilal Abou Issa, qu'elle présente comme le chef d'état-major du Hezbollah. Selon l'AFP, il s'agit de Mohammad Ali Sharaf, dit Abou Issa, 55 ans. Le Hezbollah a confirmé sa mort tôt dimanche. La frappe a fait trois morts au total selon l'AFP ; l'AP ne donnait pas de bilan officiel dans sa première dépêche. C'est la frappe israélienne la plus proche de la capitale depuis plusieurs mois (depuis juin selon l'AFP). Israël affirme avoir informé ses homologues américains.\n\nDimanche, l'armée israélienne a indiqué avoir frappé des infrastructures militaires du Hezbollah dans l'est du Liban, notamment dans le secteur de Nabi Chit, où deux secouristes de la défense civile libanaise ont été blessés en tentant de secourir un civil.\n\nLe président libanais Joseph Aoun a dénoncé une « dangereuse escalade » et « une série de violations israéliennes » de l'accord-cadre parrainé par les États-Unis. Ali Daamouche, chef du conseil exécutif du Hezbollah, a prévenu que cette mort aurait « de dangereuses répercussions non seulement sur le Liban ». L'Iran a qualifié la frappe d'« acte terroriste ».\n\nCe qui a changé depuis la dernière édition : la mort d'Abou Issa est confirmée par le Hezbollah, ses funérailles ont eu lieu dimanche dans la banlieue sud de Beyrouth et de nouvelles frappes ont touché l'est du pays. Le Hezbollah, qui manifeste depuis début décembre, avait bloqué l'accès à l'aéroport de Beyrouth pendant 18 heures samedi ; il a levé le blocage pour permettre à ses partisans d'assister aux obsèques. Ces manifestations font suite à la décision du gouvernement de renvoyer devant la justice pénale spéciale une affaire de saisie d'une demi-tonne d'explosifs, que le Hezbollah dit destinés à sa lutte contre Israël.",
+      "context": "Le Hezbollah est un mouvement politique et armé libanais soutenu et financé par l'Iran. Selon les sources du jour, une nouvelle guerre entre Israël et le Hezbollah a débuté le 2 mars 2026 ; en juin, le Liban et Israël sont parvenus à un accord prévoyant un retrait israélien du sud du Liban et le désarmement du Hezbollah. Un cadre d'accord parrainé par les États-Unis existe, que le président libanais Joseph Aoun dit violé par Israël. Le Hezbollah est par ailleurs en conflit politique avec le gouvernement libanais sur la question du désarmement.\n\nSelon l'AFP, Abou Issa est le troisième chef militaire du Hezbollah visé par Israël depuis octobre 2023. L'AP indique que l'armée israélienne le présentait comme chef d'état-major du mouvement. Le Premier ministre israélien, selon l'AP, est désormais Gadi Eisenkot, qui a promis de démanteler les capacités militaires du Hezbollah et a indiqué que son pays ne se presserait pas pour retirer ses forces du Liban.\n\nSur le plan intérieur libanais, le Hezbollah organise des manifestations depuis début décembre, après la décision du gouvernement de transmettre à la justice pénale spéciale une affaire de saisie d'environ une demi-tonne d'explosifs ; le mouvement réclame la libération des personnes arrêtées. Samedi, ses partisans ont bloqué l'aéroport de Beyrouth pendant 18 heures, selon l'AFP, le plus long blocage à ce jour.\n\nEnjeux : le risque d'une riposte du Hezbollah, l'avenir du cessez-le-feu et de l'accord-cadre, la tension entre le mouvement et l'État libanais sur le désarmement, et la posture de l'Iran. Les sources du jour n'annoncent pas d'échéance précise ; la suite dépendra d'une éventuelle réaction du Hezbollah et de la poursuite des frappes israéliennes.",
+      "publishedAt": "2026-12-27T16:35:00+01:00",
       "sensitive": true,
       "sources": [
         {
-          "name": "Euronews",
-          "url": "https://fr.euronews.com/2026/12/27/liban-israel-elimine-le-chef-detat-major-du-hezbollah"
+          "name": "Boursorama (AFP)",
+          "url": "https://www.boursorama.com/actualite-economique/actualites/le-liban-denonce-une-escalade-apres-une-serie-de-frappes-israeliennes-f4f95572de5de579b98edd6f2f6c6781"
         },
         {
-          "name": "franceinfo",
-          "url": "https://www.franceinfo.fr/monde/proche-orient/liban/direct-frappes-israeliennes-au-liban-le-president-libanais-denonce-une-dangereuse-escalade_8345849.html"
+          "name": "KSAT (AP)",
+          "url": "https://www.ksat.com/news/world/2026/12/26/israel-says-it-targets-hezbollah-official-in-the-first-strike-near-the-lebanese-capital-in-months/"
         }
       ],
       "image": {
-        "url": "https://images.euronews.com/articles/stories/10/04/94/52/1200x675_cmsv2_5cb38eec-b299-5cfb-9df1-47da56e94fc9-10049452.jpg",
-        "credit": "Euronews"
-      }
-    },
-    {
-      "id": "ukraine-kiev-frappes-fin-treve",
-      "rank": 2,
-      "category": "international",
-      "title": "Ukraine : après les frappes sur Kiev, Zelensky redoute une attaque massive avant le Nouvel An ; Kiev revendique un tir de missile FP-7",
-      "summary": "Après les frappes russes sur Kiev dès la fin de la trêve de Noël (au moins un mort, 14 blessés selon les autorités locales), Zelensky dit disposer d'informations sur une attaque massive préparée avant le Nouvel An. Kiev affirme avoir frappé une usine russe avec son missile balistique FP-7.",
-      "details": "Nouveau depuis la précédente version : selon Euronews, le bilan des frappes russes sur Kiev est d'au moins un mort et 14 blessés (autorités locales, samedi). Dans son adresse de samedi soir, Volodymyr Zelensky a affirmé que le renseignement ukrainien avait « obtenu des informations claires » sur de nouvelles frappes, possiblement « une attaque massive quelques jours avant le Nouvel An ».\n\nSelon Zelensky, la Russie a utilisé de vendredi à samedi matin 11 missiles balistiques et des dizaines de drones, visant des installations énergétiques, des réseaux d'eau et des infrastructures logistiques. Une femme a été tuée à Sloviansk et une personne à Zaporijjia. Le ministre des Affaires étrangères Andrii Sybiha estime que Moscou a utilisé les trêves de fêtes, médiées par les États-Unis, pour préparer d'autres attaques. La deuxième des trois trêves de 48 heures est prévue du 31 décembre au 2 janvier.\n\nDimanche, Zelensky a annoncé sur Facebook une première frappe sur une usine en territoire russe avec le missile balistique ukrainien FP-7, selon franceinfo : une usine de la région frontalière de Briansk produisant des composants pour missiles russes. Le FP-7, de courte portée (200 à 300 km estimés), est fabriqué par Fire Point, déjà à l'origine du missile de croisière Flamingo.\n\nPar ailleurs, un drone tombé près de Lublin, en Pologne, le 26 décembre, serait un Geran-5 russe selon Euronews ; les premières évaluations militaires évoquent un rôle de la guerre électronique ukrainienne dans sa trajectoire.",
-      "context": "Le conflit russo-ukrainien se poursuit avec des frappes régulières de drones et de missiles russes sur les villes ukrainiennes et des frappes ukrainiennes sur le territoire russe. Des trêves de 48 heures médiées par les États-Unis ont été prévues pendant les fêtes : au total trois, dont la première couvrait Noël, la deuxième est prévue du 31 décembre au 2 janvier.\n\nLa Russie a frappé Kiev et Zaporijjia dès la fin de la trêve de Noël (édition du 26 décembre) ; Zelensky affirme que les frappes ont repris moins d'une heure après la fin du cessez-le-feu.\n\nLe FP-7 est un missile balistique de courte portée produit par Fire Point, présenté comme une alternative moins chère à l'ATACMS américain. Les capacités balistiques de l'Ukraine sont bien inférieures à celles de la Russie ; elle s'appuie surtout sur des drones et le missile de croisière Flamingo, plus facile à abattre en vol.\n\nLa suite : une possible attaque russe massive avant le Nouvel An, puis la deuxième trêve de 48 heures du 31 décembre au 2 janvier.",
-      "publishedAt": "2026-12-27T13:48:00+01:00",
-      "sensitive": true,
-      "sources": [
-        {
-          "name": "Euronews",
-          "url": "https://fr.euronews.com/2026/12/27/ukraine-la-menace-dune-nouvelle-vague-de-frappes-russes-a-lapproche-du-nouvel-an"
-        },
-        {
-          "name": "franceinfo",
-          "url": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/volodymyr-zelensky-affirme-que-l-ukraine-a-frappe-une-usine-en-russie-pour-la-premiere-fois-avec-son-missile-balistique-fp-7_8346053.html"
-        },
-        {
-          "name": "Euronews (Pologne)",
-          "url": "https://fr.euronews.com/2026/12/27/pologne-le-drone-tombe-pres-de-lublin-serait-un-geran-5-russe"
-        }
-      ],
-      "image": {
-        "url": "https://images.euronews.com/articles/stories/10/04/94/84/1200x675_cmsv2_33ae4314-0418-5ba3-a210-45e0fb915604-10049484.jpg",
-        "credit": "Euronews"
-      }
-    },
-    {
-      "id": "cameroun-bousculade-concert-tiakola",
-      "rank": 3,
-      "category": "societe",
-      "title": "Cameroun : une bousculade avant un concert de Tiakola à Yaoundé fait au moins 9 à 21 morts",
-      "summary": "Samedi soir, une bousculade à l'entrée du stade militaire de Yaoundé avant le concert du rappeur français Tiakola a fait des morts : au moins 21 et 31 blessés selon les services du Premier ministre, neuf corps selon un médecin légiste. Tiakola annule sa tournée africaine.",
-      "details": "Le drame s'est produit samedi 26 décembre vers 19 h au stade militaire de Yaoundé, alors que des milliers de personnes tentaient d'entrer pour le concert de Tiakola. Le ministre de l'Administration territoriale, Paul Atanga Nji, évoque une bousculade à l'entrée.\n\nLe bilan diverge selon les sources : franceinfo (AFP) rapporte au moins 21 morts et 31 blessés selon les services du Premier ministre ; Euronews relève qu'un médecin légiste a fait état de neuf corps reçus à l'hôpital central de Yaoundé, toutes de jeunes femmes, et que le ministre n'a pas confirmé de bilan total. Selon franceinfo, les blessés ne sont pas en danger de mort.\n\nSelon un employé de l'organisation, des spectateurs n'ont pas respecté la file demandée ; environ 15 000 personnes étaient attendues, probablement davantage. Des témoins décrivent des jeunes filles qui s'évanouissaient ou suffoquaient. Tiakola n'est pas monté sur scène.\n\nDimanche, via son label M3LO World, le rappeur se dit « profondément bouleversé » et annule le reste de sa tournée africaine. Un concert à Abidjan, le 20 décembre, avait déjà été interrompu en raison de débordements.",
-      "context": "Tiakola (William Mundala) est un rappeur français en tournée africaine pour son album « WpointM ». Un concert à Abidjan (Côte d'Ivoire) le 20 décembre avait été écourté à cause du comportement du public.\n\nLe drame a eu lieu au stade militaire de Yaoundé (Ngoa-Ekelle). Les sources divergent sur le bilan : neuf corps comptés par un médecin légiste à un stade précoce, au moins 21 morts selon les services du Premier ministre camerounais, 31 blessés.\n\nLa suite : le bilan officiel devrait être précisé ; les circonstances (organisation, gestion de la foule) devraient être éclaircies. La tournée africaine du chanteur est annulée.",
-      "publishedAt": "2026-12-27T08:23:00+01:00",
-      "sensitive": true,
-      "sources": [
-        {
-          "name": "franceinfo",
-          "url": "https://www.franceinfo.fr/culture/musique/rap/au-moins-neuf-morts-au-cameroun-dans-une-bousculade-avant-un-concert-du-rappeur-tiakola_8345810.html"
-        },
-        {
-          "name": "Euronews",
-          "url": "https://fr.euronews.com/2026/12/27/au-cameroun-au-moins-neuf-morts-dans-une-bousculade-devant-un-stade-avant-un-concert"
-        }
-      ],
-      "image": {
-        "url": "https://www.franceinfo.fr/pictures/e0gahUtZzbNKKQSjzhlcrcJsGyY/0x296:3000x1983/1500x843/2026/12/27/6b30bc4e08145359168334.jpg",
-        "credit": "franceinfo"
-      }
-    },
-    {
-      "id": "cuba-avions-ravitailleurs-diaz-canel",
-      "rank": 4,
-      "category": "international",
-      "title": "Cuba : les États-Unis déploient des avions ravitailleurs près de l'île, Díaz-Canel promet « ni reddition ni surprises »",
-      "summary": "Selon une analyse de l'AFP, au moins 22 avions ravitailleurs américains ont rejoint des bases de Floride. Donald Trump dit qu'il décidera « dans les prochaines semaines » d'une éventuelle opération ; le président cubain exclut toute reddition.",
-      "details": "Nouveau depuis le navire de guerre repéré jeudi : selon une analyse de données de vol de l'AFP, l'armée américaine a transféré au moins 22 avions ravitailleurs vers des bases en Floride, à environ 145 km des côtes cubaines. Trois appareils de recherche et de sauvetage ont volé samedi entre la Géorgie et les Keys de Floride. Le commandement américain pour l'Amérique latine et les Caraïbes n'a pas précisé les raisons de ces mouvements.\n\nUn navire de guerre américain avec au moins quatre hélicoptères sur le pont avait été repéré jeudi au large de Cuba. Plusieurs médias américains affirment que la Maison-Blanche et le Pentagone préparent des plans d'intervention. Donald Trump a déclaré jeudi qu'il déciderait « au cours des prochaines semaines » d'une éventuelle opération militaire.\n\nSamedi, le président cubain Miguel Díaz-Canel a affirmé : « ici il n'y aura ni reddition ni surprises ». Il dénonce une « guerre psychologique ». Cuba subit depuis janvier un embargo pétrolier américain quasi total ; l'ambassadeur américain à l'ONU Mike Waltz estime le régime plus isolé que jamais et rappelle que Raúl Castro est inculpé par la justice américaine.",
-      "context": "Les États-Unis maintiennent depuis janvier 2026 un embargo pétrolier quasi total sur Cuba et ont durci leurs sanctions contre des institutions et responsables cubains, aggravant la crise énergétique et économique de l'île, selon Euronews.\n\nMiguel Díaz-Canel est le président cubain ; Raúl Castro, ancien président, est désormais inculpé aux États-Unis selon les sources. Mike Waltz est l'ambassadeur américain à l'ONU.\n\nLes forces américaines ont mené des manœuvres près de Cuba, notamment aux abords de la base de Guantánamo, selon le Commandement Sud. Édition du 26 décembre : un navire de guerre américain repéré au large de l'île.\n\nLa suite : Trump a dit qu'il déciderait dans les prochaines semaines ; aucune date précise n'est donnée par les sources.",
-      "publishedAt": "2026-12-27T07:41:00+01:00",
-      "sensitive": true,
-      "sources": [
-        {
-          "name": "franceinfo",
-          "url": "https://www.franceinfo.fr/monde/cuba/les-etats-unis-deploient-des-avions-pres-de-cuba-le-president-cubain-avertit-que-le-pays-ne-se-rendra-pas-en-cas-d-agression-americaine_8345774.html"
-        },
-        {
-          "name": "Euronews",
-          "url": "https://fr.euronews.com/2026/12/27/face-aux-mouvements-militaires-americains-cuba-affiche-sa-fermete"
-        }
-      ],
-      "image": {
-        "url": "https://www.franceinfo.fr/pictures/kIJnUMrs2wYNtRQOUb-p0Z6saMc/0x0:6000x3375/1500x843/2026/12/27/6b30b3061a68b967317530.jpg",
-        "credit": "franceinfo"
+        "url": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/gmg/7CLBUTILMJER5OPTV2V6APKGCU.jpg?api_key=ksat_9a37fc89631abedf",
+        "credit": "KSAT (AP)"
       }
     },
     {
       "id": "serbie-presidentielle-27-decembre",
-      "rank": 5,
+      "rank": 2,
       "category": "international",
-      "title": "Serbie : élection présidentielle ce dimanche, le candidat du mouvement étudiant Radomir Saičić favori",
-      "summary": "Les Serbes votent pour la présidentielle. Le candidat du mouvement étudiant, Radomir Saičić, est donné favori face à Ivica Dačić et Bogoljub Karić ; le parti de Vučić ne présente pas de candidat. Aucun résultat n'était publié au moment de la rédaction.",
-      "details": "Les Serbes votent dimanche 27 décembre pour élire leur président, pour un mandat de cinq ans. Un second tour serait organisé si aucun candidat ne dépasse 50 % des voix.\n\nTrois candidats sont officiellement confirmés : Radomir Saičić, professeur de chimie à l'université de Belgrade, désigné par le mouvement étudiant ; Ivica Dačić, ministre de l'Intérieur sortant et chef du Parti socialiste ; et l'homme d'affaires Bogoljub Karić, décrit par Euronews comme proche du Kremlin. Le parti d'Aleksandar Vučić ne présente pas de candidat (le SNS a décidé de boycotter, selon la presse spécialisée).\n\nLa Liste étudiante avait obtenu la majorité parlementaire le 25 octobre, mettant fin à 14 ans de pouvoir d'Aleksandar Vučić. Les sondages donnent Saičić nettement favori ; une participation bien plus faible qu'en octobre est attendue.\n\nLe scrutin intervient après l'explosion du 12 décembre dans une usine d'explosifs près de Belgrade (au moins 20 morts selon Euronews, cause non élucidée).",
-      "context": "La Liste étudiante est issue du mouvement de contestation étudiant serbe ; elle a remporté la majorité parlementaire le 25 octobre 2026, mettant fin à 14 ans de pouvoir d'Aleksandar Vučić. Le président est élu pour cinq ans, avec second tour si personne ne dépasse 50 %.\n\nRadomir Saičić est professeur de chimie à l'université de Belgrade, novice en politique, désigné le 27 novembre. Il fait campagne sur l'unité du pays et la lutte contre la criminalité organisée et la corruption. Ivica Dačić dirige le Parti socialiste de Serbie ; Bogoljub Karić est homme d'affaires.\n\nLa suite : les résultats sont attendus après la clôture des bureaux ; l'issue (victoire dès le premier tour ou second tour) n'est pas connue.",
-      "publishedAt": "2026-12-27T14:48:00+01:00",
+      "title": "Serbie : présidentielle sous faible participation, Radomir Saičić grand favori",
+      "summary": "Les Serbes votent ce dimanche pour élire un président. La participation est faible : 19,25 % à 13 h GMT, moins de la moitié du taux d'octobre. Le candidat du mouvement étudiant, Radomir Saičić, est donné favori.",
+      "details": "Environ 6,4 millions d'électeurs pouvaient voter dans quelque 8 300 bureaux jusqu'à 20 h (heure locale). Selon la commission électorale citée par l'AFP, la participation atteignait 19,25 % à 13 h GMT, contre environ 70 % lors des législatives d'octobre. Le Temps relève une participation de 5 % à 10 h, contre 25 % à la même heure en octobre.\n\nRadomir Saičić, professeur de chimie de 65 ans soutenu par le mouvement étudiant, est le grand favori. Il doit dépasser 50 % des voix pour l'emporter dès le premier tour ; sinon, un second tour aurait lieu. Ivica Dačić et Bogoljub Karić sont aussi candidats, avec de très faibles chances. Le Parti progressiste serbe (SNS) n'a présenté aucun candidat et n'a donné aucune consigne de vote.\n\nLe scrutin suit la démission d'Aleksandar Vučić de la présidence. La campagne a été suspendue après des explosions le 12 décembre dans l'usine Prva Iskra de Barič, près de Belgrade, qui ont fait 20 morts. La cause n'est pas établie ; selon l'AFP citant le New York Times, des informations préliminaires évoquent une possible implication du renseignement militaire russe via une attaque de drone, ce que Moscou dément.\n\nLes résultats officiels ne sont pas connus à cette heure. Les chiffres de premier tour qui circulent sur Wikipédia n'ont pas été confirmés par un média indépendant et ne sont pas repris ici.",
+      "context": "Aleksandar Vučić a démissionné de la présidence après avoir échoué à devenir Premier ministre lors des législatives d'octobre, selon l'AFP. Le mouvement étudiant, né de près de deux ans de manifestations anticorruption déclenchées par l'effondrement d'une marquise de gare en 2024 (16 morts), détient une majorité parlementaire depuis novembre. Dejan Šoškić a été désigné pour former un nouveau gouvernement.\n\nRadomir Saičić est un universitaire novice en politique, professeur de chimie organique et membre de l'Académie serbe des sciences et des arts, présenté comme le candidat de la Liste étudiante. Face à lui, Ivica Dačić (Parti socialiste de Serbie) et Bogoljub Karić (PSS) ont peu de chances selon l'AFP. Une projection de l'institut Latenta publiée le 22 décembre, relayée par B92, le voyait l'emporter dès le premier tour ; il s'agit d'une projection, pas d'un résultat.\n\nL'enjeu immédiat est la participation, très inférieure à celle d'octobre (environ 70 %), et la capacité de Saičić à franchir 50 % pour éviter un second tour. Le président de la République nomme le Premier ministre et est chef des armées. Les explosions de Barič du 12 décembre pèsent sur le climat politique, avec une enquête en cours dont la cause n'est pas établie. Prochaine étape : la proclamation des résultats par la commission électorale après la fermeture des bureaux à 20 h, puis un éventuel second tour si aucun candidat n'obtient la majorité absolue.",
+      "publishedAt": "2026-12-27T16:30:00+01:00",
       "sensitive": true,
       "sources": [
         {
-          "name": "Euronews",
-          "url": "https://fr.euronews.com/2026/12/27/presidentielle-en-serbie-le-mouvement-etudiant-veut-transformer-lessai"
+          "name": "Boursorama (AFP)",
+          "url": "https://www.boursorama.com/actualite-economique/actualites/en-serbie-faible-participation-a-la-presidentielle-apres-les-explosions-25686d21f7280ea087a14815cde77f62"
         },
         {
-          "name": "European Western Balkans",
-          "url": "https://europeanwesternbalkans.com/2026/12/25/the-invisible-presidential-campaign-concludes-ahead-of-the-election-on-27-december/"
+          "name": "Le Temps",
+          "url": "https://www.letemps.ch/monde/europe/en-serbie-le-premier-enjeu-de-l-election-presidentielle-est-la-participation"
         }
-      ],
-      "image": {
-        "url": "https://images.euronews.com/articles/stories/10/04/95/65/1200x675_cmsv2_1ef79b2c-f562-556a-a933-30e4cc32597f-10049565.jpg",
-        "credit": "Euronews"
-      }
+      ]
     },
     {
-      "id": "hull-liverpool-match-nul-controverse",
-      "rank": 6,
-      "category": "sport",
-      "title": "Premier League : Liverpool tenu en échec à Hull (1-1) dans la polémique",
-      "summary": "Mac Allister avait ouvert le score juste avant la pause, John Egan a égalisé à la 60e minute pendant que Joe Gomez était sorti pour soins. Liverpool est 4e avec 30 points, Hull 8e avec 25.",
-      "details": "Le 26 décembre au MKM Stadium, Alexis Mac Allister a repris un corner de la tête à la 45e+1 minute. John Egan a égalisé à la 60e minute au second poteau, sur une passe de Sorba Thomas, alors que Joe Gomez était sorti environ une minute pour recevoir des soins : Hull a marqué pendant son absence.\n\nLiverpool, qui perd des points pour la quatrième fois en six matchs, est 4e avec 30 points, à deux points d'Aston Villa (5e) ; Arsenal compte jusqu'à 10 points d'avance selon NBC Sports. Hull, promu il y a six mois, reste invaincu à domicile en championnat (neuf matchs) et est 8e avec 25 points.",
-      "context": "Hull City est revenu en Premier League il y a six mois. Liverpool a laissé échapper des points quatre fois en six matchs. Joe Gomez est un défenseur de Liverpool ; Alexis Mac Allister est milieu de terrain. John Egan est défenseur de Hull.\n\nSelon NBC Sports, le titre semble désormais hors de portée de Liverpool, Arsenal étant leader avec une avance qui atteint jusqu'à 10 points. Les sources divergent sur le numéro de journée (16 ou 17).\n\nLa suite : Liverpool joue la suite du calendrier de fêtes de Premier League.",
-      "publishedAt": "2026-12-26T19:53:00+01:00",
+      "id": "bhv-fermeture-definitive",
+      "rank": 3,
+      "category": "economie",
+      "title": "BHV : le grand magasin parisien ferme définitivement ses portes ce dimanche soir",
+      "summary": "Le BHV Marais et le BHV Parly 2 baissent le rideau ce soir, deux semaines plus tôt que prévu, faute de repreneur. L'enseigne doit être placée en liquidation judiciaire ; près de 660 emplois sont concernés.",
+      "details": "Selon la direction, annoncée à l'AFP le 24 décembre, le BHV Marais (rue de Rivoli) et le BHV Parly 2 (Yvelines) ferment définitivement dimanche 27 décembre au soir, à 19 h d'après l'AFP. Le tribunal devait initialement rendre sa décision le 11 janvier. L'enseigne est en redressement judiciaire depuis début novembre et doit être placée en liquidation, faute d'offre de reprise remplissant les conditions requises ; les offres devaient être examinées le 18 décembre, sans résultat.\n\nLa direction attribue l'échec du plan de relance à un manque de trésorerie, qu'elle impute à un différend avec Brookfield, propriétaire des murs. Le fonds conteste devoir de l'argent et reproche à l'enseigne de ne pas avoir mis les locaux en conformité. Le président Karl-Stéphane Cottendin parle d'« un immense gâchis ». Une plainte pour abus de confiance a été déposée contre les exploitants par la Fédération française du prêt-à-porter féminin et 29 entreprises, qui réclament 2,9 millions d'euros d'impayés.\n\nSelon Le Tribunal du Net, près de 660 salariés sont concernés. Le chiffre d'affaires des deux magasins est passé de 242,7 millions d'euros en 2024 à 170,3 millions en 2025.",
+      "context": "Le BHV (Bazar de l'Hôtel de Ville) existe depuis environ 170 ans, selon les sources du jour. Il avait été racheté aux Galeries Lafayette en 2023 par la Société des Grands Magasins (SGM) de Frédéric Merlin. Ce dernier a revendu en juin 2026, à perte, la SEGM BHV, qui regroupe le magasin du Marais et celui de Parly 2, à plusieurs dirigeants de l'enseigne.\n\nLe magasin était en redressement judiciaire depuis début novembre 2026. Des offres de reprise devaient être examinées le 18 décembre ; aucune ne remplissait les conditions de survie du magasin, d'après l'AFP. La direction invoque un manque de trésorerie lié à un différend avec Brookfield, propriétaire des murs, qui conteste devoir de l'argent et reproche à l'enseigne de ne pas avoir mis les locaux en conformité.\n\nLes fournisseurs sont aussi touchés : la Fédération française du prêt-à-porter féminin et 29 entreprises ont déposé une plainte pour abus de confiance et réclament 2,9 millions d'euros d'impayés. Côté social, près de 660 emplois disparaissent selon Le Tribunal du Net, qui précise que les salariés ont appris la nouvelle pendant les fêtes de Noël.\n\nProchaine étape : le tribunal doit prononcer la liquidation judiciaire ; la date initialement prévue était le 11 janvier. Les sources consultées ne détaillent pas le sort des salariés ni celui des locaux après la fermeture.",
+      "publishedAt": "2026-12-27T05:00:00+01:00",
       "sensitive": false,
       "sources": [
         {
-          "name": "NBC Sports",
-          "url": "https://www.nbcsports.com/soccer/live/hull-city-vs-liverpool-live-updates-can-reds-avoid-a-mauling-re-enter-pl-title-race"
+          "name": "Sortiraparis",
+          "url": "https://www.sortiraparis.com/actualites/a-paris/guides/197756-que-faire-ce-dimanche-27-decembre-2026-a-paris-les-sorties-du-jour"
         },
         {
-          "name": "ESPN",
-          "url": "https://www.espn.co.uk/football/story/_/id/50884644/hull-liverpool-live-premier-league-updates"
+          "name": "DH Les Sports+ (AFP)",
+          "url": "https://www.dhnet.be/dernieres-depeches/2026/12/24/le-bhv-fermera-definitivement-ses-portes-le-27-decembre-au-soir-annonce-la-direction-CDCMH34HXNFJDMQ7MPKMIEU7GA/"
+        },
+        {
+          "name": "Le Tribunal du Net",
+          "url": "https://www.letribunaldunet.fr/argent/bhv-fermeture-definitive-dimanche-660-salaries.html"
         }
       ],
-      "video": {
-        "url": "https://www.liverpoolfc.com/news/watch-free-highlights-hull-city-liverpool-premier-league",
-        "title": "Résumé : Hull City - Liverpool (2 min)"
+      "image": {
+        "url": "https://www.dhnet.be/resizer/v2/7VMUDRERRBCZFHIRPIT3OFNCE4.png?auth=e26ec744f03e936804ed79e7aebfa711f3f6ad9ee4d8768a59ebacc7229c4737&width=1200&height=630&quality=85&smart=true",
+        "credit": "DH Les Sports+ (AFP)"
       }
     },
     {
       "id": "chelsea-coventry-triple-joao-pedro",
-      "rank": 7,
+      "rank": 4,
       "category": "sport",
       "title": "Premier League : Chelsea s'impose à Coventry (3-1) grâce à un triplé de João Pedro",
-      "summary": "João Pedro a marqué trois fois (7e, 56e, 62e) pour Chelsea, désormais 8e. Il est sorti blessé au genou en seconde période ; Xabi Alonso ignore la gravité de la blessure.",
-      "details": "Chelsea a battu Coventry 3-1 dimanche 27 décembre au CBS Arena. João Pedro, titulaire en championnat pour la première fois depuis octobre, a marqué aux 7e, 56e et 62e minutes. Cole Palmer a été décisif sur le deuxième but.\n\nEphram Mason-Clark a réduit l'écart pour Coventry à la 76e minute après une longue vérification vidéo. L'attaquant de Chelsea est sorti en seconde période avec un problème au genou ; Xabi Alonso a dit qu'il était trop tôt pour en connaître la gravité.\n\nChelsea monte à la 8e place après avoir perdu quatre de ses sept matchs précédents. Coventry, entraîné par Frank Lampard, reste 16e. L'affluence (31 729 spectateurs) est un record pour le CBS Arena.",
-      "context": "Xabi Alonso entraîne Chelsea ; Frank Lampard, ancien joueur et entraîneur de Chelsea, dirige Coventry. João Pedro est attaquant de Chelsea, Cole Palmer milieu offensif.\n\nSelon Sky Sports, l'irrégularité de Chelsea est un thème de la saison, et ses perspectives s'améliorent quand João Pedro est disponible. La suite dépend du diagnostic de la blessure au genou.",
-      "publishedAt": "2026-12-27T16:30:00+00:00",
+      "summary": "João Pedro a inscrit les trois buts de Chelsea à Coventry (3-1), pour son retour dans le onze. Selon Sky Sports, les Blues remontent à la 8e place. Plusieurs médias évoquent une alerte physique, sans diagnostic confirmé.",
+      "details": "À Coventry, Chelsea s'est imposé 3-1 dimanche 27 décembre en Premier League. João Pedro a marqué les trois buts des Blues, aux 7e, 56e et 62e minutes selon le compte rendu officiel de Chelsea. Coventry a réduit le score par Ephron Mason-Clark, d'après Sky Sports.\n\nLe triplé de l'attaquant brésilien intervient pour son retour dans le onze de départ. Xabi Alonso, l'entraîneur de Chelsea, l'a salué comme l'un des meilleurs attaquants du monde, selon Sky Sports. Cole Palmer a également brillé. Plusieurs médias indiquent que João Pedro est sorti peu après et évoquent une alerte physique ; aucun diagnostic n'est confirmé dans les sources consultées.\n\nSelon Sky Sports, cette victoire place Chelsea à la huitième place du classement.",
+      "context": "Chelsea est entraîné cette saison par l'Espagnol Xabi Alonso, d'après Sky Sports. Coventry City, promu en Premier League, est entraîné par Frank Lampard, qui affrontait son ancien club selon les avant-matchs du jour. João Pedro est un attaquant brésilien de Chelsea né en 2001.\n\nLe match comptait pour la 17e journée de Premier League 2026-27, jouée sur la période de Noël. Le compte rendu officiel de Chelsea précise que João Pedro retrouvait l'attaque des Blues après une absence ; certains médias parlent d'un retour de blessure, sans que les sources consultées détaillent la nature de celle-ci.\n\nPlusieurs médias font état d'une alerte physique pour João Pedro après son triplé, mais aucun diagnostic n'est confirmé à ce stade. Sa disponibilité pour le prochain match de Chelsea dépendra des examens éventuels ; les sources du jour ne donnent pas de date de retour ni de calendrier précis. Le classement évolue à chaque journée : Sky Sports place Chelsea huitième après cette victoire.\n\nEnjeux : Chelsea cherche à remonter vers le haut de tableau après un début de saison irrégulier, et la santé de son attaquant brésilien est un point de vigilance pour la suite du calendrier chargé de fin d'année.",
+      "publishedAt": "2026-12-27T17:00:00+01:00",
       "sensitive": false,
       "sources": [
         {
           "name": "Sky Sports",
           "url": "https://www.skysports.com/football/news/13626808/coventry-1-3-chelsea-joao-pedro-marked-his-return-with-a-hat-trick-as-cole-palmer-also-starred-for-the-blues"
+        },
+        {
+          "name": "ESPN",
+          "url": "https://www.espn.co.uk/football/story/_/id/50890419/coventry-city-chelsea-live-premier-league-updates"
+        },
+        {
+          "name": "Chelsea FC",
+          "url": "https://www.chelseafc.com/en/news/article/match-report-coventry-city-1-3-chelsea"
         }
       ],
-      "video": {
-        "url": "https://www.skysports.com/football/video/13627843/goal-j-pedro-7-coventry-0-1-chelsea",
-        "title": "But de João Pedro (7e) : Coventry - Chelsea"
-      },
       "image": {
         "url": "https://e0.365dm.com/26/12/1600x900/skysports-joao-pedro-premier-league_7442496.jpg?20261227152749&outputformat&#x3D;webp",
         "credit": "Sky Sports"
       }
     },
     {
-      "id": "iss-sortie-spatiale-refroidissement",
-      "rank": 8,
-      "category": "sciences",
-      "title": "ISS : deuxième sortie spatiale pour réparer le système de refroidissement",
-      "summary": "Anil Menon (NASA) et Joshua Kutryk (ASC) sont sortis dimanche pour poursuivre la réparation de la boucle de refroidissement en panne depuis le 21 décembre. L'issue n'était pas connue ; une troisième sortie pourrait avoir lieu le 29.",
-      "details": "Dimanche 27 décembre, Anil Menon et Joshua Kutryk sont sortis de l'ISS, peu avant 12 h 30 GMT, pour poursuivre la réparation. Ils doivent retirer la pompe défaillante, déconnecter deux des quatre conduites rapides et, si le temps le permet, installer la pompe de rechange.\n\nLa première sortie, le 24 décembre (6 h 20), s'était achevée sans réparation complète à cause d'un collier bloqué sur un connecteur. La boucle de refroidissement s'était arrêtée de manière inattendue le 21 décembre ; la station dispose d'une seconde boucle en service. Selon Euronews, une troisième sortie pourrait être nécessaire le 29 décembre pour ranger la pompe défaillante et nettoyer. Les sources consultées ne donnent pas l'issue de la sortie du 27.",
-      "context": "L'ISS dispose de deux boucles externes de refroidissement. La panne du 21 décembre a laissé une seule boucle en service. Il s'agit de la 288e sortie consacrée à l'assemblage et à l'entretien de l'ISS ; c'est la septième de Menon et la quatrième de Kutryk.\n\nÉdition du 26 décembre : la première sortie n'avait pas suffi. La suite : possible troisième sortie le 29 décembre.",
-      "publishedAt": "2026-12-27T16:04:00+01:00",
+      "id": "hull-liverpool-match-nul-controverse",
+      "rank": 5,
+      "category": "sport",
+      "title": "Premier League : Liverpool tenu en échec à Hull (1-1) dans la polémique arbitrale",
+      "summary": "Liverpool a concédé le nul à Hull (1-1) samedi. L'égalisation de John Egan est intervenue alors que les Reds jouaient à dix après une décision de l'arbitre sur Joe Gomez ; Andoni Iraola fulmine.",
+      "details": "Samedi 26 décembre, Hull City et Liverpool ont fait match nul 1-1 au MKM Stadium. Alexis Mac Allister avait ouvert le score peu avant la pause ; John Egan a égalisé à l'heure de jeu.\n\nLa polémique vient d'une séquence précédant l'égalisation : touché à la cheville par Matt Crooks, Joe Gomez a été prié de sortir temporairement du terrain par l'arbitre Darren England, sans soins sur la pelouse. Liverpool jouait donc à dix quand Hull a marqué. L'entraîneur Andoni Iraola estime que l'arbitre aurait dû siffler faute, puis a arrêté le jeu trop tard, et suggère qu'il a cédé aux protestations des joueurs de Hull. Gomez affirme ne pas avoir simulé. Jamie Carragher juge que Liverpool avait le droit d'être « furieux », tout en pointant le marquage de Jacquet sur le but.\n\nHull reste invaincu à domicile en championnat (neuf matchs). Liverpool, qui visait la victoire pour remonter au classement, rate le podium. Les sources consultées ne mentionnent aucune décision officielle de la PGMOL ou de la fédération.",
+      "context": "Hull City est un promu en Premier League cette saison ; selon ESPN, le club prolonge à neuf matchs sa série d'invincibilité à domicile en championnat. Liverpool est entraîné par Andoni Iraola, d'après les sources du jour. Le match comptait pour la 17e journée de Premier League 2026-27, jouée à Noël.\n\nAlexis Mac Allister est le milieu argentin de Liverpool ; John Egan est un défenseur de Hull. L'arbitre de la rencontre était Darren England. L'incident clé : Joe Gomez, touché à la cheville par Matt Crooks, a dû quitter le terrain sur ordre de l'arbitre sans que des soins soient prodigués, laissant Liverpool à dix au moment de l'égalisation hullois. Les médias britanniques (ESPN, Goal, Yahoo Sports) et français (FootMercato) relaient la colère d'Iraola.\n\nÀ ce stade, aucune décision officielle n'est annoncée par la PGMOL (organisme des arbitres) ni par la Premier League sur un éventuel reconnaissance d'erreur. Ce type de polémique donne parfois lieu à des explications publiques des instances dans les jours suivants, mais les sources du jour n'en font pas état.\n\nEnjeux : Liverpool perd des points dans la course au podium ; la suite du calendrier de fin d'année dira si ce nul pèse sur le classement.",
+      "publishedAt": "2026-12-26T23:00:00+01:00",
       "sensitive": false,
       "sources": [
         {
-          "name": "Euronews",
-          "url": "https://fr.euronews.com/2026/12/27/deux-astronautes-effectuent-une-2e-sortie-spatiale-pour-reparer-le-refroidissement-de-liss"
+          "name": "ESPN",
+          "url": "https://www.espn.co.uk/football/story/_/id/50884644/hull-liverpool-live-premier-league-updates"
         },
         {
-          "name": "franceinfo",
-          "url": "https://www.franceinfo.fr/sciences/espace/nouvelle-sortie-spatiale-de-deux-astronautes-de-l-iss-pour-effectuer-une-reparation-du-systeme-de-refroidissement_8346047.html"
-        }
-      ],
-      "image": {
-        "url": "https://images.euronews.com/articles/stories/10/04/97/21/1200x675_cmsv2_a8aaaf69-f010-5ba3-b172-6fdd71ee63a3-10049721.jpg",
-        "credit": "Euronews"
-      }
-    },
-    {
-      "id": "riner-premier-meeting-guadeloupe",
-      "rank": 9,
-      "category": "politique",
-      "title": "Présidentielle : Teddy Riner tient son premier meeting en Guadeloupe",
-      "summary": "Le judoka, candidat depuis novembre, a réuni plus de 400 personnes samedi en Guadeloupe et plaidé pour « une France qui n'oublie aucun de ses territoires ». Il reste sous 2 % dans les sondages.",
-      "details": "Samedi 26 décembre, Teddy Riner a tenu son premier meeting de campagne en Guadeloupe devant plus de 400 personnes. Il a évoqué l'accès à l'eau, la vie chère et le chlordécone, et dénoncé de fausses informations le visant. Le lieu diffère selon l'article : Bouliqui (Les Abymes) dans le texte, An Fon La (Le Gosier) selon une légende photo.\n\nCandidat à l'Élysée depuis début novembre 2026, il a connu plusieurs faux pas, dont une remise en cause de l'aide à l'Ukraine. Il reste sous 2 % d'intentions de vote et a restructuré son équipe. Le premier tour est à moins de quatre mois.",
-      "context": "Teddy Riner est un judoka français, champion olympique. L'élection présidentielle a été avancée ; Paris-Roubaix s'interroge sur son calendrier à cause de cet avancement, selon franceinfo (23 décembre). Le premier tour est à moins de quatre mois selon franceinfo.\n\nLe chlordécone est un pesticide ayant pollué les Antilles. La suite : poursuite de la campagne.",
-      "publishedAt": "2026-12-27T07:59:00+01:00",
-      "sensitive": false,
-      "sources": [
+          "name": "Footmercato",
+          "url": "https://www.footmercato.net/a6759405856546264190-liverpool-andoni-iraola-fulmine-apres-legalisation-polemique-de-hull-city"
+        },
         {
-          "name": "franceinfo",
-          "url": "https://www.franceinfo.fr/sports/judo/teddy-riner/je-veux-une-france-qui-n-oublie-aucun-de-ses-territoires-en-guadeloupe-teddy-riner-defend-sa-candidature-lors-de-son-premier-meeting_8345795.html"
+          "name": "Goal",
+          "url": "https://www.goal.com/en/news/five-seconds-that-caused-disaster-refereeing-call-sparks-iraola-fury-and-ignites-liverpool-s-night/bltf596f57bee549791"
         }
       ],
+      "video": {
+        "url": "https://www.youtube.com/watch?v=EfIcAFND0uM",
+        "title": "Résumé : Hull City - Liverpool (1-1)"
+      },
       "image": {
-        "url": "https://www.franceinfo.fr/pictures/ieXTpAjB8FVTyRLSbVFFBa2Fvx8/0x7:3862x2179/1500x843/2026/12/27/6b30b74515e2b760560551.jpg",
-        "credit": "franceinfo"
+        "url": "https://assets-fr.imgfoot.com/media/cache/1200x675/andoni-iraola-2526-6a1935e850a05.jpg",
+        "credit": "Footmercato"
       }
     }
   ],
