@@ -98,12 +98,12 @@ const communs = (a, b) => [...a].filter((m) => b.has(m)).length;
  * - ou, à défaut, aux mots du texte complet de l'actu (au moins 3 : noms propres, lieux… utile pour les sources en anglais).
  * Renvoie un score (plus il est haut, meilleure est la correspondance), ou -1 si c'est un autre sujet.
  */
-export function correspondance(titreActu, titrePage, texteActu = "") {
+export function correspondance(titreActu, titrePage, texteActu = "", seuilTexte = 3) {
   const page = motsCles(titrePage);
   const titre = motsCles(titreActu);
   const parTitre = communs(titre, page);
   const parTexte = texteActu ? communs(motsCles(`${titreActu} ${texteActu}`), page) : 0;
-  const ok = parTitre >= (titre.size <= 3 ? 1 : 2) || parTexte >= 3;
+  const ok = parTitre >= (titre.size <= 3 ? 1 : 2) || parTexte >= seuilTexte;
   return ok ? parTitre * 2 + parTexte : -1;
 }
 

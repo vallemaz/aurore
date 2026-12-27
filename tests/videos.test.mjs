@@ -54,7 +54,7 @@ test("YouTube : introuvable, interdite hors de YouTube, réservée aux membres, 
   for (const extra of [',"playableInEmbed":false', ',"playabilityStatus":{"status":"UNPLAYABLE","reason":"membres"}', ',"availableCountries":["US","GB"]']) {
     assert.equal((await verifierVideo("https://youtu.be/aaaaaaaaaaa", { lireUrl: lireYoutube("t", pageYoutube({ extra })) })).garder, false, extra);
   }
-  assert.equal((await verifierVideo("https://youtu.be/aaaaaaaaaaa", { lireUrl: lireYoutube("t", pageYoutube({ duree: 600 })) })).garder, false);
+  assert.equal((await verifierVideo("https://youtu.be/aaaaaaaaaaa", { lireUrl: lireYoutube("t", pageYoutube({ duree: 1500 })) })).garder, false);
   const ok = await verifierVideo("https://youtu.be/aaaaaaaaaaa", { lireUrl: lireYoutube("Titre", pageYoutube({ extra: ',"availableCountries":["BE","FR"]' })) });
   assert.equal(ok.garder, true);
   assert.equal(ok.info.vues, 250000);
@@ -74,7 +74,7 @@ test("Dailymotion : vues, date, autorisation et durée lues par l'API", async ()
   assert.equal(ok.garder, true);
   assert.equal(ok.info.vues, 50000);
   assert.equal((await verifierVideo("https://dai.ly/x8abc12", { lireUrl: api({ allow_embed: false }) })).garder, false);
-  assert.equal((await verifierVideo("https://dai.ly/x8abc12", { lireUrl: api({ duration: 900 }) })).garder, false);
+  assert.equal((await verifierVideo("https://dai.ly/x8abc12", { lireUrl: api({ duration: 1500 }) })).garder, false);
 });
 
 // ---------- Choix final ----------
@@ -100,4 +100,26 @@ test("aucune candidate pertinente : pas de vidéo", async () => {
   const edition = { items: [{ ...actuSport, videos: [{ url: "https://youtu.be/reaction001", title: "x" }] }] };
   await verifierVideos(edition, { lireUrl: lireYoutube("Newcastle Man City REACTION", pageYoutube()), maintenant: MAINTENANT });
   assert.equal(edition.items[0].video, undefined);
+});
+
+test("résumé de sport : jusqu'à 12 min accepté, mais un résumé court passe avant", async () => {
+  assert.equal(refusPertinence(info({ duree: 600 }), actuSport, MAINTENANT), null);
+  assert.match(refusPertinence(info({ duree: 900 }), actuSport, MAINTENANT), /trop longue/);
+  assert.match(refusPertinence(info({ duree: 600, titre: "Newcastle Manchester City : le reportage" }), { ...actuSport, category: "international" }, MAINTENANT), /trop longue/);
+  const pages = {
+    long0000001: ["Résumé Newcastle - Manchester City", pageYoutube({ vues: 900000, duree: 600 })],
+    court000001: ["Highlights Newcastle 1-2 Man City", pageYoutube({ vues: 40000, duree: 150 })],
+  };
+  const lireUrl = async (u) => {
+    const id = Object.keys(pages).find((k) => u.includes(k));
+    return u.includes("oembed") ? reponse(200, JSON.stringify({ title: pages[id][0] })) : reponse(200, pages[id][1]);
+  };
+  const edition = { items: [{ ...actuSport, videos: Object.keys(pages).map((id) => ({ url: `https://youtu.be/${id}`, title: "Résumé" })) }] };
+  await verifierVideos(edition, { lireUrl, maintenant: MAINTENANT });
+  assert.equal(edition.items[0].video.url, "https://youtu.be/court000001");
+});
+
+test("le titre de la vidéo peut reprendre les équipes citées dans le texte de l'actu", () => {
+  const actu = { category: "sport", title: "NBA, Noël : Wembanyama (41 points) fait gagner les Spurs", details: "Les Spurs ont battu les Knicks 93-91 au Madison Square Garden." };
+  assert.equal(refusPertinence(info({ titre: "Game Recap: Spurs 93, Knicks 91 (Dec. 25)" }), actu, MAINTENANT), null);
 });

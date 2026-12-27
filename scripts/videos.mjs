@@ -11,7 +11,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { correspondance } from "./images.mjs";
 
-export const DUREE_MAX = 270; // 4 min 30
+export const DUREE_MAX = 270; // 4 min 30 : durée visée (prioritaire)
+export const DUREE_MAX_RESUME = 720; // 12 min : accepté pour un résumé de sport s'il n'existe pas de résumé plus court
 const DELAI_MS = 8000;
 const AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15";
 
@@ -78,10 +79,12 @@ const MOTS_EXCLUS = /r[ée]action|watch ?along|\blive\b|en direct|podcast|previe
 export function refusPertinence(info, actu, maintenant = new Date()) {
   const titre = info.titre || "";
   if (!titre) return "titre de la vidéo inconnu";
-  if (correspondance(actu.title, titre) < 0) return `ne parle pas de ce sujet (« ${titre.slice(0, 60)} »)`;
+  // Le titre de la vidéo doit reprendre le sujet : mots du titre de l'actu, ou au moins 2 mots de son texte (équipes, joueurs…)
+  if (correspondance(actu.title, titre, `${actu.summary ?? ""} ${actu.details ?? ""}`, 2) < 0) return `ne parle pas de ce sujet (« ${titre.slice(0, 60)} »)`;
   if (MOTS_EXCLUS.test(titre)) return `pas un résumé (« ${titre.slice(0, 60)} »)`;
   const sport = actu.category === "sport";
   if (sport && !MOTS_RESUME.test(titre)) return `pas un résumé de match (« ${titre.slice(0, 60)} »)`;
+  if (typeof info.duree === "number" && info.duree > (sport ? DUREE_MAX_RESUME : DUREE_MAX)) return `trop longue (${Math.round(info.duree / 60)} min)`;
   if (!(info.publiee instanceof Date) || Number.isNaN(info.publiee.getTime())) return "date de publication inconnue";
   if (maintenant - info.publiee > AGE_MAX_JOURS * 86_400_000) return `trop ancienne (${info.publiee.toISOString().slice(0, 10)})`;
   const min = sport ? VUES_MIN_SPORT : VUES_MIN_AUTRES;
@@ -119,7 +122,7 @@ export async function verifierVideo(adresse, { lireUrl = lire } = {}) {
       const blocage = bloqueeHorsYoutube(html);
       if (blocage) return { garder: false, raison: blocage };
       const duree = dureeYoutube(html);
-      if (duree !== null && duree > DUREE_MAX) return { garder: false, raison: `trop longue (${Math.round(duree / 60)} min)` };
+      if (duree !== null && duree > DUREE_MAX_RESUME) return { garder: false, raison: `trop longue (${Math.round(duree / 60)} min)` };
       const p = infosPageYoutube(html);
       return { garder: true, raison: `${duree ?? "?"} s`, info: { titre: String(oe.title || ""), chaine: p.chaine || oe.author_name || "", vues: p.vues, publiee: p.publiee, duree } };
     }
@@ -131,7 +134,7 @@ export async function verifierVideo(adresse, { lireUrl = lire } = {}) {
       if (d.allow_embed === false || d.private === true) return { garder: false, raison: "lecture interdite hors de Dailymotion" };
       if (d.status && d.status !== "published") return { garder: false, raison: `illisible (${d.status})` };
       const duree = typeof d.duration === "number" ? d.duration : null;
-      if (duree !== null && duree > DUREE_MAX) return { garder: false, raison: `trop longue (${Math.round(duree / 60)} min)` };
+      if (duree !== null && duree > DUREE_MAX_RESUME) return { garder: false, raison: `trop longue (${Math.round(duree / 60)} min)` };
       return {
         garder: true,
         raison: `${duree ?? "?"} s`,
@@ -143,7 +146,7 @@ export async function verifierVideo(adresse, { lireUrl = lire } = {}) {
       if (!r.ok) return { garder: false, raison: "vidéo Vimeo introuvable ou non intégrable" };
       const d = await r.json();
       const duree = typeof d.duration === "number" ? d.duration : null;
-      if (duree !== null && duree > DUREE_MAX) return { garder: false, raison: `trop longue (${Math.round(duree / 60)} min)` };
+      if (duree !== null && duree > DUREE_MAX_RESUME) return { garder: false, raison: `trop longue (${Math.round(duree / 60)} min)` };
       return { garder: true, raison: `${duree ?? "?"} s`, info: { titre: String(d.title || ""), chaine: d.author_name || "", vues: null, publiee: d.upload_date ? new Date(d.upload_date) : null, duree } };
     }
     return { garder: false, raison: "ne se lit pas dans l'app (ni YouTube, ni Dailymotion, ni Vimeo)" };
@@ -178,7 +181,9 @@ export async function verifierVideos(edition, { maintenant = new Date(), ...opti
           return refus ? { garder: false, raison: refus, c } : { ...t, c };
         })
       );
-      const bonnes = testees.filter((t) => t.garder).sort((a, b) => (b.info.vues ?? 0) - (a.info.vues ?? 0));
+      // Priorité aux résumés courts (4 min 30 max), puis au plus vu
+      const court = (t) => (typeof t.info.duree === "number" && t.info.duree <= DUREE_MAX ? 0 : 1);
+      const bonnes = testees.filter((t) => t.garder).sort((a, b) => court(a) - court(b) || (b.info.vues ?? 0) - (a.info.vues ?? 0));
       if (bonnes.length === 0) return { id: actu.id, garder: false, raison: testees.map((t) => t.raison).join(" ; ") };
       const choix = bonnes[0];
       // Titre affiché : la description en français de Claude si elle existe, sinon le titre réel de la vidéo
