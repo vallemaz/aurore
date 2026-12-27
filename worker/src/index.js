@@ -38,7 +38,7 @@ async function lireActu(env, date, id) {
   const r = await lireAvecDelai(`${env.SITE}/editions/${date}.json`, { cf: { cacheTtl: 300 } });
   if (!r.ok) return null;
   const edition = await r.json();
-  return edition.items?.find((a) => a.id === id) ?? null;
+  return [...(edition.items ?? []), ...(edition.reserve ?? [])].find((a) => a.id === id) ?? null;
 }
 
 async function lireSource(url) {

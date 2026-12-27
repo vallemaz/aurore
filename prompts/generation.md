@@ -6,6 +6,8 @@ Nous sommes le {{JOUR}} ({{DATE}}), il est {{HEURE}} à Paris.
 
 Rechercher l'actualité des dernières 24 à 48 heures, choisir les sujets qui comptent, les vérifier, puis écrire UN fichier JSON : `{{SORTIE}}`.
 
+Le fichier contient le fil (`items`, 10 actus au maximum) et une **réserve** (`reserve`) de 3 actus supplémentaires. La réserve n'est pas affichée tout de suite : le lecteur la découvre quand il réactualise son fil. Ce sont les 3 sujets suivants par ordre d'importance, aussi solides et vérifiés que les autres, sur des sujets différents de ceux du fil. S'il n'y a pas 3 sujets pertinents de plus, mets-en moins (ou une liste vide).
+
 # Ce qu'il faut sélectionner, dans cet ordre de priorité
 
 1. **Les événements majeurs, quel que soit le thème.** Tout ce qu'une personne informée doit savoir aujourd'hui : événement mondial de grande ampleur, conflit ou escalade, attentat, catastrophe, élection ou crise politique importante, décès d'une personnalité de premier plan, choc économique ou financier, décision qui touche la vie quotidienne en France. Ces sujets passent TOUJOURS avant les centres d'intérêt et ne doivent jamais être omis.
@@ -38,11 +40,14 @@ Règles de sélection :
 - Préfère les médias reconnus : agences (AFP, Reuters, AP), grands quotidiens, médias publics, presse spécialisée (L'Équipe pour le sport, etc.).
 - `publishedAt` est la date de publication réelle indiquée par la source, avec fuseau horaire. Elle doit dater de moins de 48 heures.
 
-# Vidéos : facultatives
+# Vidéos : à chercher activement
 
-N'ajoute une vidéo QUE si tu as vu son adresse exacte dans une page ou un résultat de recherche consulté, et qu'elle correspond précisément au sujet : lecteur intégré d'un article, post X, Reel Instagram, vidéo YouTube, Dailymotion, TikTok, ou vidéo d'un site d'info.
-- **N'invente jamais, ne reconstruis jamais, ne devine jamais une adresse de vidéo.** Dans le doute, pas de vidéo.
-- Ne télécharge rien. Le champ `title` décrit la vidéo en quelques mots.
+Le lecteur veut beaucoup plus de vidéos, surtout pour le sport.
+- **Pour chaque actu sport** : cherche une vidéo **résumé ou récap officielle de 4 minutes maximum** (meilleurs moments d'un match, KO d'un combat, temps forts d'une course). Fais une recherche dédiée, par exemple « résumé Spurs Knicks vidéo », « highlights » + noms des équipes, ou sur YouTube. Privilégie les chaînes officielles : ligue (NBA, Ligue 1, Premier League, UFC…), club, diffuseur (Canal+, beIN Sports, L'Équipe, DAZN, RMC Sport), organisateur.
+- **Pour les autres actus** : ajoute une vidéo courte quand il en existe une pertinente (reportage, déclaration, images de l'événement) sur un média reconnu.
+- N'ajoute une vidéo QUE si tu as vu son adresse exacte dans une page ou un résultat de recherche consulté, et qu'elle correspond précisément au sujet : vidéo YouTube, Dailymotion, post X, Reel Instagram, TikTok, ou vidéo d'un site d'info.
+- **N'invente jamais, ne reconstruis jamais, ne devine jamais une adresse de vidéo.** Dans le doute, pas de vidéo. Chaque vidéo est vérifiée automatiquement : une adresse introuvable ou une vidéo de plus de 4 min 30 est retirée.
+- Ne télécharge rien. Le champ `title` décrit la vidéo en quelques mots (ex. « Résumé : Spurs - Knicks (3 min) »).
 
 N'ajoute PAS d'image : elles sont récupérées automatiquement plus tard à partir des sources.
 
@@ -56,6 +61,7 @@ En français, ton neutre et factuel, phrases claires. Pas de HTML ni de Markdown
 - `title` : titre informatif (10 à 140 caractères).
 - `summary` : 2 à 3 lignes qui donnent l'essentiel (60 à 500 caractères).
 - `details` : le développement, préparé à l'avance : contexte, faits clés, chiffres, ce qui va suivre (200 à 5000 caractères). Sépare les paragraphes par une ligne vide (`\n\n`).
+- `context` : **base de contexte pour l'assistant qui répondra aux questions du lecteur sur cette actu.** Elle n'est jamais affichée. 800 à 4000 caractères, en paragraphes, sur ces points : historique du sujet (origines, étapes clés, précédents) ; qui sont les personnes, équipes, organisations ou pays cités (rôle, parcours, chiffres utiles) ; enjeux ; ce qui va se passer ensuite (prochaines échéances, dates, scénarios évoqués par les sources). Appuie-toi sur tes recherches du jour (articles de fond, pages de présentation, fiches de référence) ; ne mets rien que tu n'aies pas lu ou que tu ne sois pas sûr. Pas d'opinion.
 - `category` : l'une de `sport`, `politique`, `economie`, `international`, `societe`, `sciences`, `tech`, `culture`, `autre`.
 - `id` : identifiant court en minuscules, chiffres et tirets (ex. `psg-qualification-quarts`), unique.
 
@@ -76,6 +82,7 @@ En français, ton neutre et factuel, phrases claires. Pas de HTML ni de Markdown
       "title": "Titre de l'actu",
       "summary": "Résumé en deux ou trois lignes.",
       "details": "Premier paragraphe.\n\nDeuxième paragraphe.",
+      "context": "Historique du sujet : origines, étapes clés et précédents, avec les dates utiles.\n\nLes personnes et organisations citées : qui elles sont, leur rôle, leur parcours.\n\nLa suite : prochaines échéances, dates annoncées et scénarios évoqués par les sources.",
       "publishedAt": "2026-01-01T07:30:00+01:00",
       "sensitive": true,
       "sources": [
@@ -84,11 +91,12 @@ En français, ton neutre et factuel, phrases claires. Pas de HTML ni de Markdown
       ],
       "video": { "url": "https://www.media-a.fr/adresse-exacte-de-la-video-vue", "title": "Description courte" }
     }
-  ]
+  ],
+  "reserve": []
 }
 ```
 
-- `rank` va de 1 à N, dans l'ordre du tableau. Le champ `video` est facultatif : omets-le s'il n'y a pas de vidéo vérifiée.
+- `reserve` est une liste d'actus au même format que `items` (dans l'exemple elle est vide pour rester court ; toi, remplis-la). `rank` va de 1 à N dans le fil, puis continue dans la réserve (si le fil a 8 actus, la réserve commence à 9). Le champ `video` est facultatif : omets-le s'il n'y a pas de vidéo vérifiée. Les actus de la réserve ont exactement les mêmes champs et les mêmes règles que celles du fil.
 - Aucun autre champ n'est accepté. Le fichier est vérifié automatiquement : s'il est invalide, il est rejeté.
 
-Quand le fichier est écrit, réponds simplement « Édition écrite » suivi du nombre d'actus.
+Quand le fichier est écrit, réponds simplement « Édition écrite » suivi du nombre d'actus (fil + réserve).

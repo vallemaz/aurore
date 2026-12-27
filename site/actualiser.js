@@ -9,6 +9,7 @@ export const SEUIL_PX = 90;
 const CLE = "aurore-actualisation";
 const INTERVALLE_MS = 10_000;
 const DUREE_MAX_MS = 20 * 60_000;
+const DUREE_RESERVE_MS = 1200; // affichage de la réserve : le temps de voir le soleil, bien sous les 5 s
 
 const $ = (id) => document.getElementById(id);
 
@@ -61,8 +62,10 @@ async function appelServeur(methode) {
  * @param {() => Promise<object|null>} o.lireIndex   renvoie editions/index.json (sans cache)
  * @param {() => Promise<object>} o.recharger         affiche la dernière édition et la renvoie
  * @param {() => string[]} o.idsAffiches              identifiants des actus affichées
+ * @param {() => object[]|null} o.reserveDisponible   actus en réserve pas encore vues (ou null)
+ * @param {() => object[]} o.revelerReserve           affiche la réserve et la renvoie
  */
-export function initActualiser({ lireIndex, recharger, idsAffiches }) {
+export function initActualiser({ lireIndex, recharger, idsAffiches, reserveDisponible = () => null, revelerReserve = () => [] }) {
   const zone = $("actualiser");
   const fleche = $("actu-fleche");
   const soleil = $("actu-soleil");
@@ -113,10 +116,7 @@ export function initActualiser({ lireIndex, recharger, idsAffiches }) {
         const edition = await recharger();
         const nouveaux = nouveauxSujets(etat.ids, edition);
         const n = nouveaux.length;
-        return terminer(
-          n === 0 ? "Aucun nouveau sujet pour le moment." : n === 1 ? "1 nouveau sujet" : `${n} nouveaux sujets`,
-          nouveaux[0]?.id ?? null
-        );
+        return terminer(messageNouveaux(n), nouveaux[0]?.id ?? null);
       }
       // Le robot a-t-il échoué ?
       const passage = await appelServeur("GET").catch(() => null);
@@ -127,7 +127,18 @@ export function initActualiser({ lireIndex, recharger, idsAffiches }) {
     terminer("La recherche prend trop de temps. Réessaie plus tard.");
   }
 
+  const messageNouveaux = (n) => (n === 0 ? "Aucun nouveau sujet pour le moment." : n === 1 ? "1 nouveau sujet" : `${n} nouveaux sujets`);
+
   async function lancer() {
+    // 1re réactualisation : la réserve est déjà prête, il suffit de l'afficher (quelques instants)
+    if (reserveDisponible()) {
+      enCours = true;
+      afficherRecherche();
+      await new Promise((r) => setTimeout(r, DUREE_RESERVE_MS));
+      const ajout = revelerReserve();
+      return terminer(messageNouveaux(ajout.length), ajout[0]?.id ?? null);
+    }
+    // Sinon : vraie recherche par le robot (quelques minutes)
     if (!CHAT_URL) return repos("La réactualisation n'est pas encore branchée.");
     if (!lireCode()) return repos("Ajoute ton code d'accès dans ⚙️ Paramètres pour actualiser.");
     enCours = true;

@@ -57,6 +57,48 @@ export function extraireImage(html, adressePage) {
   return null;
 }
 
+/** Titre de la page (og:title, twitter:title ou <title>) */
+export function extraireTitre(html) {
+  const tete = html.slice(0, TAILLE_MAX);
+  for (const m of tete.matchAll(/<meta\b[^>]*>/gi)) {
+    const a = attributs(m[0]);
+    const nom = (a.property || a.name || "").toLowerCase();
+    if ((nom === "og:title" || nom === "twitter:title") && a.content) return a.content.trim();
+  }
+  const t = tete.match(/<title[^>]*>([^<]{3,300})<\/title>/i);
+  return t ? decoderEntites(t[1]).trim() : "";
+}
+
+// Mots qui ne disent rien du sujet
+const MOTS_VIDES = new Set(
+  "les des une est aux par sur qui que son ses ces mes nos vos pas peu ont ete fin mis met dit and for its was are but not you all new big top avec dans pour sans sous vers chez entre apres avant depuis pendant contre plus moins tres tout tous toute toutes cette celui celle ceux elles leur leurs nous vous sont etait sera fait faire etre avoir deux trois selon alors aussi encore comme mais donc quand dont direct video videos photo photos info infos actualite actualites france monde sport sports news live the and with from that this have will after over into".split(" ")
+);
+
+/** Mots significatifs d'un texte : minuscules, sans accents, 3 lettres ou plus (pour garder les sigles : BHV, PSG, NBA) */
+export function motsCles(texte) {
+  return new Set(
+    texte
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((m) => m.length >= 3 && !MOTS_VIDES.has(m))
+  );
+}
+
+/**
+ * La page parle-t-elle bien de cette actu ? Compare les mots du titre de l'actu à ceux du titre de la page.
+ * Renvoie le nombre de mots communs, ou -1 si la correspondance est insuffisante (image d'un autre sujet).
+ */
+export function correspondance(titreActu, titrePage) {
+  const actu = motsCles(titreActu);
+  const page = motsCles(titrePage);
+  let communs = 0;
+  for (const m of actu) if (page.has(m)) communs++;
+  const requis = actu.size <= 3 ? 1 : 2;
+  return communs >= requis ? communs : -1;
+}
+
 async function lirePage(adresse) {
   const controle = new AbortController();
   const minuteur = setTimeout(() => controle.abort(), DELAI_MS);
@@ -101,22 +143,42 @@ async function estUneImage(adresse) {
   }
 }
 
-/** Ajoute item.image quand une source en fournit une. `lire` et `verifier` sont remplaçables pour les tests. */
+/**
+ * Ajoute item.image quand une source en fournit une QUI CORRESPOND au sujet :
+ * - toutes les sources sont lues, et on garde celle dont le titre ressemble le plus à celui de l'actu ;
+ * - une page qui parle d'autre chose (page multi-sujets, direct, accueil) est écartée ;
+ * - une même image ne sert jamais pour deux actus.
+ * `lire` et `verifier` sont remplaçables pour les tests.
+ */
 export async function ajouterImages(edition, { lire = lirePage, verifier = estUneImage } = {}) {
-  await Promise.all(
-    edition.items.map(async (actu) => {
+  const actus = [...edition.items, ...(edition.reserve ?? [])];
+  // 1) Candidats de chaque actu, en parallèle
+  const candidats = await Promise.all(
+    actus.map(async (actu) => {
       delete actu.image; // l'image ne vient jamais de Claude
-      for (const source of actu.sources) {
-        const page = await lire(source.url);
-        if (!page) continue;
-        const image = extraireImage(page.html, page.adresseFinale);
-        if (image && (await verifier(image))) {
-          actu.image = { url: image, credit: source.name };
-          return;
-        }
-      }
+      const trouves = await Promise.all(
+        actu.sources.map(async (source, ordre) => {
+          const page = await lire(source.url);
+          if (!page) return null;
+          const image = extraireImage(page.html, page.adresseFinale);
+          const score = correspondance(actu.title, extraireTitre(page.html));
+          return image && score >= 0 ? { image, score, ordre, credit: source.name } : null;
+        })
+      );
+      // Meilleure correspondance d'abord ; à égalité, l'ordre des sources choisi par Claude
+      return trouves.filter(Boolean).sort((a, b) => b.score - a.score || a.ordre - b.ordre);
     })
   );
+  // 2) Attribution dans l'ordre d'importance, sans réutiliser une image
+  const utilisees = new Set();
+  for (const [i, actu] of actus.entries()) {
+    for (const c of candidats[i]) {
+      if (utilisees.has(c.image) || !(await verifier(c.image))) continue;
+      actu.image = { url: c.image, credit: c.credit };
+      utilisees.add(c.image);
+      break;
+    }
+  }
   return edition;
 }
 
@@ -129,6 +191,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const edition = JSON.parse(readFileSync(chemin, "utf8"));
   await ajouterImages(edition);
   writeFileSync(chemin, JSON.stringify(edition, null, 2) + "\n");
-  const n = edition.items.filter((a) => a.image).length;
-  console.log(`🖼️  ${n} image(s) trouvée(s) sur ${edition.items.length} actu(s)`);
+  const actus = [...edition.items, ...(edition.reserve ?? [])];
+  const n = actus.filter((a) => a.image).length;
+  console.log(`🖼️  ${n} image(s) qui correspondent au sujet, sur ${actus.length} actu(s)`);
 }

@@ -1,5 +1,5 @@
 # Robot du matin : Claude prépare l'édition, elle est vérifiée puis publiée.
-# Semaine : génération vers 7 h 50, notification à 9 h. Week-end : 9 h 50 et 11 h (heure de Paris).
+# Semaine : génération vers 7 h 50, notification à 9 h. Week-end : 8 h 50 et 10 h (heure de Paris).
 name: Génération
 
 on:
@@ -7,12 +7,12 @@ on:
     # Lancement 10 minutes avant l'heure ronde : GitHub prévient que les heures pile sont encombrées
     - cron: "50 7 * * 1-5"
       timezone: "Europe/Paris"
-    - cron: "50 9 * * 0,6"
+    - cron: "50 8 * * 0,6"
       timezone: "Europe/Paris"
   workflow_dispatch:
     inputs:
       attendre:
-        description: "Attendre 9 h / 11 h avant de notifier (sinon notification immédiate)"
+        description: "Attendre 9 h / 10 h avant de notifier (sinon notification immédiate)"
         type: boolean
         default: false
       actualisation:
@@ -72,7 +72,7 @@ jobs:
             --tools "WebSearch,WebFetch,Write"
             --allowedTools "WebSearch,WebFetch,Edit(./sortie/edition.json)"
             --permission-mode dontAsk
-            --max-turns 80
+            --max-turns 120
           # NE JAMAIS activer : dépôt public, tout le détail serait lisible dans les journaux
           show_full_output: false
 
@@ -95,6 +95,9 @@ jobs:
       - name: Ajouter les images des sources
         run: node scripts/images.mjs sortie/edition.json
 
+      - name: Vérifier les vidéos (existence, 4 min 30 maximum)
+        run: node scripts/videos.mjs sortie/edition.json
+
       - name: Vérifier l'édition
         run: node scripts/validate.mjs sortie/edition.json
 
@@ -103,7 +106,8 @@ jobs:
           node -e '
             const fs = require("fs");
             const f = "site/editions/" + require("./sortie/edition.json").date + ".json";
-            const ids = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")).items.map(a => a.id) : [];
+            const e = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : { items: [] };
+            const ids = [...e.items, ...(e.reserve || [])].map(a => a.id);
             fs.writeFileSync("sortie/anciens.json", JSON.stringify(ids));
           '
 
@@ -132,7 +136,7 @@ jobs:
       id-token: write
     uses: ./.github/workflows/deploy.yml
 
-  # la notification à 9 h (semaine) / 11 h (week-end), avec l'actu la plus importante
+  # la notification à 9 h (semaine) / 10 h (week-end), avec l'actu la plus importante
   # Après une réactualisation : notification immédiate avec le nombre de nouveaux sujets
   notifier:
     needs: [generer, publier]

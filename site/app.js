@@ -196,6 +196,43 @@ function carteActu(actu, date) {
   return li;
 }
 
+// ---------- Réserve : 3 actus gardées de côté, révélées à la première réactualisation ----------
+const CLE_RESERVE = "aurore-reserve-vue"; // generatedAt des éditions dont la réserve a été révélée
+let editionAffichee = null;
+let estLaDerniere = false;
+
+function reservesVues() {
+  try {
+    return JSON.parse(localStorage.getItem(CLE_RESERVE) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function marquerReserveVue(edition) {
+  try {
+    localStorage.setItem(CLE_RESERVE, JSON.stringify([edition.generatedAt, ...reservesVues()].slice(0, 20)));
+  } catch {
+    /* stockage indisponible : la réserve restera affichée jusqu'à la fermeture */
+  }
+}
+
+/** Actus de la réserve encore à découvrir pour l'édition affichée (la plus récente), sinon null */
+function reserveDisponible() {
+  const r = editionAffichee?.reserve;
+  if (!estLaDerniere || !r?.length || reservesVues().includes(editionAffichee.generatedAt)) return null;
+  return r;
+}
+
+/** Affiche la réserve à la suite du fil et renvoie ses actus */
+function revelerReserve() {
+  const r = reserveDisponible();
+  if (!r) return [];
+  marquerReserveVue(editionAffichee);
+  for (const actu of r) $("fil").append(carteActu(actu, editionAffichee.date));
+  return r;
+}
+
 async function afficherEdition(jour, index) {
   const fil = $("fil");
   fil.replaceChildren();
@@ -213,7 +250,10 @@ async function afficherEdition(jour, index) {
       afficherBandeau(`Archive : édition du ${titreJour(edition.date).toLowerCase()}.`);
     }
 
-    for (const actu of edition.items) fil.append(carteActu(actu, edition.date));
+    editionAffichee = edition;
+    estLaDerniere = plusRecente;
+    const reserveVue = edition.reserve?.length && reservesVues().includes(edition.generatedAt);
+    for (const actu of [...edition.items, ...(reserveVue ? edition.reserve : [])]) fil.append(carteActu(actu, edition.date));
     document.title = `Aurore · ${titreJour(edition.date)}`;
     $("actualiser").hidden = false;
     return edition;
@@ -299,6 +339,8 @@ initNotifications();
 initActualiser({
   lireIndex: () => lireJson("editions/index.json"),
   recharger: rechargerDerniere,
+  reserveDisponible,
+  revelerReserve,
   idsAffiches: () => [...document.querySelectorAll("#fil > .post")].map((li) => li.id),
 });
 demarrer();

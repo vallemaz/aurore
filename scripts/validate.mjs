@@ -7,6 +7,8 @@ import { fileURLToPath } from "node:url";
 
 // Au plus 10 actus : les jours calmes, Claude s'arrête dès qu'il n'y a plus rien de pertinent.
 export const NB_MAX_ACTUS = 10;
+// Actus gardées en réserve : affichées instantanément à la première réactualisation
+export const NB_MAX_RESERVE = 3;
 const HEURE = 60 * 60 * 1000;
 const AGE_MAX_SOURCE = 48 * HEURE; // une actu doit dater de moins de 48 h
 const AVANCE_TOLEREE = 1 * HEURE; // petite marge pour les horloges décalées
@@ -17,13 +19,15 @@ const LIMITES = {
   details: [200, 5000],
   sourceName: [2, 80],
   videoTitle: [2, 140],
+  context: [200, 6000],
 };
 
-const CLES_EDITION = ["version", "date", "generatedAt", "items"];
+const CLES_EDITION = ["version", "date", "generatedAt", "items", "reserve"];
 // Thème affiché en petite étiquette (ce n'est pas une rubrique : le fil reste unique et trié par importance)
 export const CATEGORIES = ["sport", "politique", "economie", "international", "societe", "sciences", "tech", "culture", "autre"];
 
-const CLES_ACTU = ["id", "rank", "category", "title", "summary", "details", "publishedAt", "sensitive", "sources", "video", "image"];
+// "context" : base de contexte pour l'IA du chat (jamais affichée dans l'app)
+const CLES_ACTU = ["id", "rank", "category", "title", "summary", "details", "context", "publishedAt", "sensitive", "sources", "video", "image"];
 const CLES_IMAGE = ["url", "credit"];
 const CLES_SOURCE = ["name", "url"];
 const CLES_VIDEO = ["url", "title"];
@@ -104,9 +108,15 @@ export function validateEdition(edition) {
     erreurs.push(`édition : ${edition.items.length} actus (maximum ${NB_MAX_ACTUS})`);
   }
 
+  if (edition.reserve !== undefined) {
+    if (!Array.isArray(edition.reserve)) erreurs.push('édition : "reserve" doit être une liste');
+    else if (edition.reserve.length > NB_MAX_RESERVE) erreurs.push(`édition : ${edition.reserve.length} actus en réserve (maximum ${NB_MAX_RESERVE})`);
+  }
+  const reserve = Array.isArray(edition.reserve) ? edition.reserve : [];
+
   const ids = new Set();
-  edition.items.forEach((actu, i) => {
-    const ou = `actu n°${i + 1}`;
+  const toutes = [...edition.items.map((a, i) => [a, i, `actu n°${i + 1}`]), ...reserve.map((a, j) => [a, edition.items.length + j, `actu en réserve n°${j + 1}`])];
+  toutes.forEach(([actu, i, ou]) => {
     if (!estObjet(actu)) {
       erreurs.push(`${ou} : doit être un objet`);
       return;
@@ -121,7 +131,7 @@ export function validateEdition(edition) {
       ids.add(actu.id);
     }
 
-    if (actu.rank !== i + 1) erreurs.push(`${ou} : "rank" doit valoir ${i + 1} (actus triées par importance)`);
+    if (actu.rank !== i + 1) erreurs.push(`${ou} : "rank" doit valoir ${i + 1} (actus triées par importance, la réserve à la suite)`);
 
     if (!CATEGORIES.includes(actu.category)) {
       erreurs.push(`${ou} : "category" doit être l'une de : ${CATEGORIES.join(", ")}`);
@@ -130,6 +140,7 @@ export function validateEdition(edition) {
     verifierTexte(actu.title, LIMITES.title, `${ou}, titre`, erreurs);
     verifierTexte(actu.summary, LIMITES.summary, `${ou}, résumé`, erreurs);
     verifierTexte(actu.details, LIMITES.details, `${ou}, développement`, erreurs);
+    if (actu.context !== undefined) verifierTexte(actu.context, LIMITES.context, `${ou}, contexte`, erreurs);
 
     const publie = lireDate(actu.publishedAt);
     if (!publie) {

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { extraireImage, ajouterImages } from "../scripts/images.mjs";
+import { extraireImage, ajouterImages, correspondance } from "../scripts/images.mjs";
 
 test("lit la balise og:image", () => {
   const html = `<html><head><meta property="og:image" content="https://img.lemonde.fr/photo.jpg"></head></html>`;
@@ -33,18 +33,19 @@ test("ajoute l'image de la première source qui en a une, avec crédit", async (
   const edition = {
     items: [
       {
+        title: "Le Parlement adopte le budget 2027",
         sources: [
           { name: "Sans image", url: "https://a.fr/1" },
           { name: "Le Monde", url: "https://lemonde.fr/2" },
         ],
         image: { url: "https://invente.example/faux.jpg", credit: "Claude" }, // doit être remplacée
       },
-      { sources: [{ name: "Rien", url: "https://b.fr/3" }] },
+      { title: "Autre sujet sans image", sources: [{ name: "Rien", url: "https://b.fr/3" }] },
     ],
   };
   const pages = {
     "https://a.fr/1": "<p>pas de meta</p>",
-    "https://lemonde.fr/2": `<meta property="og:image" content="https://img.lemonde.fr/vraie.jpg">`,
+    "https://lemonde.fr/2": `<meta property="og:title" content="Le Parlement adopte définitivement le budget 2027"><meta property="og:image" content="https://img.lemonde.fr/vraie.jpg">`,
     "https://b.fr/3": "<p>rien</p>",
   };
   await ajouterImages(edition, {
@@ -53,4 +54,37 @@ test("ajoute l'image de la première source qui en a une, avec crédit", async (
   });
   assert.deepEqual(edition.items[0].image, { url: "https://img.lemonde.fr/vraie.jpg", credit: "Le Monde" });
   assert.equal(edition.items[1].image, undefined);
+});
+
+test("écarte l'image d'une page qui parle d'un autre sujet (page multi-sujets)", async () => {
+  const edition = {
+    items: [
+      { title: "Boxe : le Français Cédric Doumbé met KO Jake Paul à Dubaï", sources: [
+        { name: "France 24", url: "https://f24.fr/emission" },
+        { name: "Hypebeast", url: "https://hb.com/doumbe" },
+      ] },
+    ],
+  };
+  const pages = {
+    "https://f24.fr/emission": `<meta property="og:title" content="NBA : la revanche de Victor Wembanyama face aux Knicks"><meta property="og:image" content="https://f24.fr/wemby.jpg">`,
+    "https://hb.com/doumbe": `<title>Cédric Doumbè met KO Jake Paul au sixième round</title><meta property="og:image" content="https://hb.com/doumbe.jpg">`,
+  };
+  await ajouterImages(edition, { lire: async (u) => ({ html: pages[u], adresseFinale: u }), verifier: async () => true });
+  assert.deepEqual(edition.items[0].image, { url: "https://hb.com/doumbe.jpg", credit: "Hypebeast" });
+});
+
+test("une même image ne sert jamais pour deux actus, et la réserve a aussi ses images", async () => {
+  const page = `<meta property="og:title" content="Spurs : Wembanyama blessé à la cheville après la victoire contre les Knicks"><meta property="og:image" content="https://x.fr/meme.jpg">`;
+  const edition = {
+    items: [{ title: "Wembanyama blessé à la cheville", sources: [{ name: "A", url: "https://x.fr/1" }] }],
+    reserve: [{ title: "Les Spurs battent les Knicks, Wembanyama brille", sources: [{ name: "A", url: "https://x.fr/1" }] }],
+  };
+  await ajouterImages(edition, { lire: async () => ({ html: page, adresseFinale: "https://x.fr/1" }), verifier: async () => true });
+  assert.equal(edition.items[0].image.url, "https://x.fr/meme.jpg");
+  assert.equal(edition.reserve[0].image, undefined);
+});
+
+test("correspondance : accents et mots vides ignorés", () => {
+  assert.ok(correspondance("Cédric Doumbé bat Jake Paul", "Doumbè contre Paul : le KO") >= 2);
+  assert.equal(correspondance("Cédric Doumbé bat Jake Paul", "Wembanyama blessé"), -1);
 });

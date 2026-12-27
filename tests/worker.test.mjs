@@ -152,3 +152,10 @@ test("serveur : un site non autorisé ne reçoit pas l'autorisation CORS", async
   const r = await worker.fetch(req, env());
   assert.equal(r.headers.get("Access-Control-Allow-Origin"), null);
 });
+
+test("construireMessages : la base de contexte (non affichée) est donnée à l'IA", () => {
+  const avec = construireMessages({ ...actu, context: "Historique : la rivalité dure depuis 2019." }, [], [{ role: "user", content: "Q" }]);
+  assert.match(avec[0].content, /<contexte_de_fond>\nHistorique : la rivalité dure depuis 2019\.\n<\/contexte_de_fond>/);
+  const sans = construireMessages(actu, [], [{ role: "user", content: "Q" }]);
+  assert.doesNotMatch(sans[0].content, /contexte_de_fond/);
+});

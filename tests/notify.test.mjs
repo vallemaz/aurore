@@ -42,11 +42,11 @@ test("abonnement : accepte un abonnement Apple valide, refuse le reste", () => {
   assert.throws(() => lireAbonnement(JSON.stringify({ ...ok, keys: {} })), /clés/);
 });
 
-test("attente : 9 h en semaine, 11 h le week-end, heure d'hiver et d'été", () => {
+test("attente : 9 h en semaine, 10 h le week-end, heure d'hiver et d'été", () => {
   // Lundi 28 décembre 2026, 8 h 15 à Paris (UTC+1) → 45 min
   assert.equal(attenteMs(new Date("2026-12-28T07:15:00Z")), 45 * 60000);
-  // Dimanche 27 décembre 2026, 10 h 05 à Paris → 55 min
-  assert.equal(attenteMs(new Date("2026-12-27T09:05:00Z")), 55 * 60000);
+  // Dimanche 27 décembre 2026, 9 h 05 à Paris → 55 min
+  assert.equal(attenteMs(new Date("2026-12-27T08:05:00Z")), 55 * 60000);
   // Mardi 14 juillet 2026, 8 h 30 à Paris (UTC+2) → 30 min
   assert.equal(attenteMs(new Date("2026-07-14T06:30:00Z")), 30 * 60000);
   // Déjà passé → pas d'attente

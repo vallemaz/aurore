@@ -63,7 +63,7 @@ export function construireMessages(actu, textesSources, messages) {
   const consignes = [
     "Tu es l'assistant d'Aurore, un fil d'actualité personnel. Le lecteur veut approfondir une actu précise.",
     "Réponds en français, de façon claire et factuelle, en 3 à 8 phrases sauf si on te demande plus.",
-    "Appuie-toi d'abord sur l'actu et ses articles sources ci-dessous. Tu peux ajouter du contexte général connu (histoire, définitions), en le signalant.",
+    "Appuie-toi d'abord sur l'actu, sa base de contexte préparée par la rédaction (historique, personnes citées, suite attendue) et ses articles sources ci-dessous. Tu peux ajouter du contexte général connu (histoire, définitions), en le signalant.",
     "Si l'information n'est pas dans les sources et que tu n'en es pas sûr, dis-le franchement au lieu d'inventer. Les faits récents ne peuvent venir que des sources.",
     "Quand c'est utile, indique d'où vient une information (ex. « selon franceinfo »).",
     "Écris en texte simple : pas de Markdown, pas de titres, pas de listes à puces, paragraphes séparés par une ligne vide.",
@@ -77,6 +77,7 @@ export function construireMessages(actu, textesSources, messages) {
     `Résumé : ${actu.summary}`,
     `Développement : ${actu.details}`,
     "</actu>",
+    ...(actu.context ? ["", "<contexte_de_fond>", actu.context, "</contexte_de_fond>"] : []),
     "",
     "<articles_sources>",
     sources,

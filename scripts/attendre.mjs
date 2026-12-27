@@ -1,4 +1,4 @@
-// Attend l'heure de la notification : 9 h en semaine, 11 h le week-end (heure de Paris).
+// Attend l'heure de la notification : 9 h en semaine, 10 h le week-end (heure de Paris).
 // Si l'heure est déjà passée, on n'attend pas. Utilisation : node scripts/attendre.mjs
 
 import { fileURLToPath } from "node:url";
@@ -19,7 +19,7 @@ function parisMaintenant(date) {
 export function attenteMs(date = new Date()) {
   const { jour, minutes } = parisMaintenant(date);
   const weekend = jour === "Sat" || jour === "Sun";
-  const cible = (weekend ? 11 : 9) * 60;
+  const cible = (weekend ? 10 : 9) * 60;
   const restant = Math.max(0, (cible - minutes) * 60 * 1000);
   return Math.min(Math.round(restant), MAX_ATTENTE_MS);
 }

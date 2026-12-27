@@ -43,7 +43,7 @@ export function sectionHier(editionPrecedente) {
 export function sectionActualisation(editionDuJour) {
   if (!editionDuJour) return "";
   const heure = isoParis(new Date(editionDuJour.generatedAt)).slice(11, 16).replace(":", " h ");
-  const sujets = editionDuJour.items.map((a) => `  - ${a.id} : ${a.title}`).join("\n");
+  const sujets = [...editionDuJour.items, ...(editionDuJour.reserve ?? [])].map((a) => `  - ${a.id} : ${a.title}`).join("\n");
   return [
     "",
     "# Réactualisation demandée par le lecteur",
@@ -52,6 +52,7 @@ export function sectionActualisation(editionDuJour) {
     "- Reprends les sujets ci-dessous qui restent importants en gardant **exactement le même `id`**, et mets à jour leur contenu si de nouveaux faits sont apparus.",
     "- Ajoute les nouveaux sujets importants apparus depuis, avec un nouvel `id`.",
     "- Reclasse l'ensemble. Le maximum de 10 actus et les règles d'équilibre s'appliquent toujours.",
+    "- Prépare aussi une nouvelle réserve de 3 actus, sur des sujets qui ne sont ni dans le fil ni dans la liste ci-dessous.",
     "",
     "Sujets déjà publiés aujourd'hui (identifiant : titre) :",
     sujets,
