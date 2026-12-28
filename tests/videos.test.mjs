@@ -123,3 +123,20 @@ test("le titre de la vidéo peut reprendre les équipes citées dans le texte de
   const actu = { category: "sport", title: "NBA, Noël : Wembanyama (41 points) fait gagner les Spurs", details: "Les Spurs ont battu les Knicks 93-91 au Madison Square Garden." };
   assert.equal(refusPertinence(info({ titre: "Game Recap: Spurs 93, Knicks 91 (Dec. 25)" }), actu, MAINTENANT), null);
 });
+
+test("YouTube refuse le robot (connexion requise) : la vérification passe par le relais Cloudflare", async () => {
+  const { verifierVideo, RELAIS_YOUTUBE } = await import("../scripts/videos.mjs");
+  const vus = [];
+  const lireUrl = async (u) => {
+    vus.push(u);
+    if (u.includes("oembed")) return { ok: true, status: 200, json: async () => ({ title: "Résumé : Spurs - Hawks", author_name: "Chaîne" }) };
+    if (u.startsWith(RELAIS_YOUTUBE))
+      return { ok: true, text: async () => '"playableInEmbed":true,"playabilityStatus":{"status":"OK","availableCountries":["FR","US"],"lengthSeconds":"190","viewCount":"52000","publishDate":"2026-12-28T05:00:00-08:00","ownerChannelName":"Chaîne"' };
+    return { ok: true, text: async () => '{"playabilityStatus":{"status":"LOGIN_REQUIRED","reason":"Sign in to confirm"}}' };
+  };
+  const t = await verifierVideo("https://www.youtube.com/watch?v=abcdefghijk", { lireUrl });
+  assert.equal(t.garder, true, t.raison);
+  assert.equal(t.info.vues, 52000);
+  assert.equal(t.info.duree, 190);
+  assert.ok(vus.some((u) => u === `${RELAIS_YOUTUBE}?id=abcdefghijk`));
+});

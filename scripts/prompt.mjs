@@ -32,11 +32,24 @@ export function listeThemes(prefs) {
   return lignes.join("\n");
 }
 
-// Titres de la dernière édition avant aujourd'hui, pour éviter de répéter un sujet sans nouveauté
+// Sujets de la dernière édition avant aujourd'hui (fil et réserve) : interdits, le lecteur veut des nouvelles fraîches chaque jour
 export function sectionHier(editionPrecedente) {
   if (!editionPrecedente) return "";
-  const titres = editionPrecedente.items.map((a) => `  - ${a.title}`).join("\n");
-  return `- Sujets déjà traités dans l'édition précédente (${editionPrecedente.date}). Ne les reprends que s'il y a du nouveau, et dis alors ce qui a changé :\n${titres}`;
+  const depuis = isoParis(new Date(editionPrecedente.generatedAt));
+  const quand = `${depuis.slice(0, 10)} à ${depuis.slice(11, 16).replace(":", " h ")}`;
+  const titres = [...editionPrecedente.items, ...(editionPrecedente.reserve ?? [])].map((a) => `  - ${a.title}`).join("\n");
+  return [
+    "",
+    "# Uniquement des nouvelles fraîches : rien de la veille",
+    "",
+    `Le lecteur veut un fil entièrement neuf chaque jour. La dernière édition a été préparée le ${quand}.`,
+    `- **Chaque actu porte sur un fait survenu ou annoncé après le ${quand}.** Un événement plus ancien n'a pas sa place, même s'il n'avait pas été traité (sauf si un fait nouveau et important vient de se produire à son sujet).`,
+    "- **Ne reprends aucun des sujets ci-dessous**, même avec une mise à jour ou un nouvel angle. Seule exception : un rebondissement décisif d'importance majeure (résultat officiel d'une élection, décès, accord signé, début d'une opération militaire…). L'actu porte alors uniquement sur ce fait nouveau, et ce rebondissement ne compte pas comme une simple suite.",
+    "- Une série qui continue n'est pas une répétition : un nouveau match d'une équipe déjà citée hier est un nouveau sujet.",
+    "",
+    `Sujets de l'édition du ${editionPrecedente.date} (à ne pas reprendre) :`,
+    titres,
+  ].join("\n");
 }
 
 // Réactualisation en cours de journée : sujets déjà publiés aujourd'hui, à reprendre avec le même identifiant
@@ -52,6 +65,7 @@ export function sectionActualisation(editionDuJour) {
     "- Reprends les sujets ci-dessous qui restent importants en gardant **exactement le même `id`**, et mets à jour leur contenu si de nouveaux faits sont apparus.",
     "- Ajoute les nouveaux sujets importants apparus depuis, avec un nouvel `id`.",
     "- Reclasse l'ensemble. Le maximum de 10 actus et les règles d'équilibre s'appliquent toujours.",
+    "- **Le lecteur veut au moins 3 nouveaux sujets** (avec un nouvel `id`) à chaque réactualisation : cherche-les activement (sport, France, économie, sciences, culture…), toujours sans reprendre les sujets de la veille.",
     "- Prépare aussi une nouvelle réserve de 3 actus, sur des sujets qui ne sont ni dans le fil ni dans la liste ci-dessous.",
     "",
     "Sujets déjà publiés aujourd'hui (identifiant : titre) :",

@@ -159,3 +159,11 @@ test("construireMessages : la base de contexte (non affichée) est donnée à l'
   const sans = construireMessages(actu, [], [{ role: "user", content: "Q" }]);
   assert.doesNotMatch(sans[0].content, /contexte_de_fond/);
 });
+
+test("relais YouTube : ne renvoie que les informations publiques utiles", async () => {
+  const { extraitYoutube } = await import("../worker/src/youtube.js");
+  const html = '<html>secret de page {"playabilityStatus":{"status":"OK"},"playableInEmbed":true,"availableCountries":["FR"],"lengthSeconds":"120","viewCount":"999","ownerChannelName":"X"} tout le reste</html>';
+  const e = extraitYoutube(html);
+  assert.equal(e, '"playableInEmbed":true,"playabilityStatus":{"status":"OK","availableCountries":["FR"],"lengthSeconds":"120","viewCount":"999","ownerChannelName":"X"');
+  assert.doesNotMatch(e, /secret|html/);
+});

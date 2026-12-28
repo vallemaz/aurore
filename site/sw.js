@@ -5,7 +5,7 @@
 // Stratégie « réseau d'abord » : on essaie toujours d'avoir la version la plus fraîche,
 // et on se rabat sur la copie en mémoire seulement si le réseau ne répond pas.
 
-const VERSION = "aurore-v9"; // à changer pour forcer le renouvellement complet de la mémoire
+const VERSION = "aurore-v10"; // à changer pour forcer le renouvellement complet de la mémoire
 const DELAI_RESEAU_MS = 4000;
 
 // Fichiers de l'app gardés en mémoire dès l'installation

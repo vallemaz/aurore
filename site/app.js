@@ -217,10 +217,13 @@ function marquerReserveVue(edition) {
   }
 }
 
+const RESERVE_MIN = 3;
+
 /** Actus de la réserve encore à découvrir pour l'édition affichée (la plus récente), sinon null */
 function reserveDisponible() {
   const r = editionAffichee?.reserve;
-  if (!estLaDerniere || !r?.length || reservesVues().includes(editionAffichee.generatedAt)) return null;
+  // Moins de 3 actus en réserve : pas d'intérêt, on lance directement une vraie recherche
+  if (!estLaDerniere || !(r?.length >= RESERVE_MIN) || reservesVues().includes(editionAffichee.generatedAt)) return null;
   return r;
 }
 

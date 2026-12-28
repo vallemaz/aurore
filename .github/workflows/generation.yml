@@ -102,6 +102,48 @@ jobs:
         if: always()
         run: node scripts/bilan-claude.mjs
 
+      # Passe de secours : le lecteur veut au moins 3 actus en réserve (« plus d'actus »)
+      - name: Vérifier la réserve
+        id: reserve
+        run: |
+          MANQUE=$(node scripts/reserve.mjs manque sortie/edition.json)
+          echo "Actus manquantes dans la réserve : $MANQUE"
+          echo "manque=$MANQUE" >> "$GITHUB_OUTPUT"
+          if [ "$MANQUE" != "0" ]; then
+            node scripts/reserve.mjs consignes sortie/edition.json sortie/reserve.json > sortie/consignes-reserve.txt
+            {
+              echo "texte<<FIN_CONSIGNES_RESERVE"
+              cat sortie/consignes-reserve.txt
+              echo
+              echo "FIN_CONSIGNES_RESERVE"
+            } >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Claude complète la réserve
+        if: steps.reserve.outputs.manque != '0'
+        continue-on-error: true
+        timeout-minutes: 15
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: ${{ steps.reserve.outputs.texte }}
+          # Mêmes protections : écriture autorisée uniquement dans sortie/reserve.json
+          claude_args: |
+            --tools "WebSearch,WebFetch,Write,Edit"
+            --allowedTools "WebSearch,WebFetch,Edit(./sortie/reserve.json)"
+            --permission-mode dontAsk
+            --max-turns 60
+          show_full_output: false
+
+      - name: Bilan de Claude (réserve)
+        if: always() && steps.reserve.outputs.manque != '0'
+        run: node scripts/bilan-claude.mjs
+
+      - name: Ajouter les actus à la réserve
+        if: steps.reserve.outputs.manque != '0'
+        run: node scripts/reserve.mjs fusion sortie/edition.json sortie/reserve.json
+
       # 2e passe : base de contexte cachée pour l'IA du chat. Facultative : si elle échoue, l'édition part sans contexte.
       - name: Préparer les consignes du contexte
         id: consignes_contexte

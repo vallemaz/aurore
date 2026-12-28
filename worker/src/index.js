@@ -5,6 +5,7 @@
 
 import { actualiser } from "./actualiser.js";
 import { reveil } from "./reveil.js";
+import { relaisYoutube } from "./youtube.js";
 import { MODELE, MAX_SOURCES_LUES, validerRequete, texteDepuisHtml, construireMessages, texteEvenement, memeCode } from "./logique.js";
 
 const DELAI_MS = 6000;
@@ -92,6 +93,8 @@ export default {
     const url = new URL(requete.url);
 
     if (requete.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+    // Relais de vérification vidéo pour le robot (informations publiques uniquement, sans code d'accès)
+    if (url.pathname === "/youtube" && requete.method === "GET") return relaisYoutube(url);
     const routeChat = url.pathname === "/chat" && requete.method === "POST";
     const routeActualiser = url.pathname === "/actualiser" && (requete.method === "POST" || requete.method === "GET");
     if (!routeChat && !routeActualiser) return json({ erreur: "introuvable" }, 404, cors);

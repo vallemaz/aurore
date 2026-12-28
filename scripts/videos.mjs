@@ -106,6 +106,19 @@ export function infosPageYoutube(html) {
  * Renvoie { garder, raison, info } — info = { titre, chaine, vues, publiee, duree }.
  * En cas de doute (réseau), la vidéo est écartée : mieux vaut pas de vidéo qu'une vidéo non vérifiée.
  */
+// Relais (mini-serveur Cloudflare) quand YouTube refuse de répondre aux serveurs de GitHub
+export const RELAIS_YOUTUBE = process.env.RELAIS_YOUTUBE || "https://aurore-chat.lemaz-val.workers.dev/youtube";
+const refusRobot = (html) => !html || /"playabilityStatus":\{"status":"LOGIN_REQUIRED"/.test(html) || !/"playabilityStatus"/.test(html);
+
+async function pageYoutube(id, lireUrl) {
+  const page = await lireUrl(`https://www.youtube.com/watch?v=${id}`).catch(() => null);
+  const html = page?.ok ? (await page.text()).slice(0, 3_000_000) : "";
+  if (!refusRobot(html) || !RELAIS_YOUTUBE) return html;
+  const relais = await lireUrl(`${RELAIS_YOUTUBE}?id=${id}`).catch(() => null);
+  const extrait = relais?.ok ? await relais.text() : "";
+  return refusRobot(extrait) ? html : extrait;
+}
+
 export async function verifierVideo(adresse, { lireUrl = lire } = {}) {
   const v = identifier(adresse);
   if (!v) return { garder: false, raison: "adresse de vidéo invalide" };
@@ -116,8 +129,7 @@ export async function verifierVideo(adresse, { lireUrl = lire } = {}) {
       if (o.status === 401 || o.status === 403) return { garder: false, raison: "lecture interdite hors de YouTube" };
       if (!o.ok) return { garder: false, raison: "vidéo YouTube non vérifiable" };
       const oe = await o.json();
-      const page = await lireUrl(`https://www.youtube.com/watch?v=${v.id}`);
-      const html = page.ok ? (await page.text()).slice(0, 3_000_000) : "";
+      const html = await pageYoutube(v.id, lireUrl);
       if (!html) return { garder: false, raison: "page YouTube illisible" };
       const blocage = bloqueeHorsYoutube(html);
       if (blocage) return { garder: false, raison: blocage };
