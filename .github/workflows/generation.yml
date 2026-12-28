@@ -4,7 +4,8 @@ name: Génération
 
 on:
   schedule:
-    # Lancement 10 minutes avant l'heure ronde : GitHub prévient que les heures pile sont encombrées
+    # Lancement principal : le mini-serveur Cloudflare (worker/src/reveil.js), à l'heure pile.
+    # Ce planning GitHub n'est qu'un secours (il est souvent en retard) : il ne fait rien si l'édition du jour existe déjà.
     - cron: "50 7 * * 1-5"
       timezone: "Europe/Paris"
     - cron: "50 8 * * 0,6"
@@ -29,7 +30,27 @@ permissions:
   contents: read
 
 jobs:
+  # Secours : un lancement planifié GitHub (parfois des heures en retard) ne refait pas l'édition du jour
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      lancer: ${{ steps.v.outputs.lancer }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: v
+        run: |
+          JOUR=$(TZ=Europe/Paris date +%F)
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ -f "site/editions/$JOUR.json" ]; then
+            echo "L'édition du $JOUR existe déjà (lancée par Cloudflare) : rien à faire."
+            echo "lancer=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "lancer=true" >> "$GITHUB_OUTPUT"
+          fi
+
   generer:
+    needs: verifier
+    if: needs.verifier.outputs.lancer == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:

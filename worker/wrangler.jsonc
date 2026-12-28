@@ -6,6 +6,8 @@
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "ai": { "binding": "AI" },
+  // Réveil du matin (UTC) : seule l'exécution de 7 h 50 en semaine / 8 h 50 le week-end (Paris) lance la génération
+  "triggers": { "crons": ["50 5-7 * * *"] },
   "vars": {
     "SITE": "https://vallemaz.github.io/aurore",
     "ORIGINES": "https://vallemaz.github.io,http://localhost:8080",

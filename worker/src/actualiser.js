@@ -2,7 +2,7 @@
 // La clé GitHub (secret GITHUB_TOKEN, droits « Actions » sur le seul dépôt d'Aurore) reste ici,
 // jamais dans l'app. Garde-fous : une seule recherche à la fois, et un maximum par jour.
 
-export const MAX_PAR_JOUR = 6;
+export const MAX_PAR_JOUR = 7; // 6 réactualisations + le lancement du matin (aussi compté par GitHub comme manuel)
 const FLUX = "generation.yml";
 
 const jourParis = (date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(date);

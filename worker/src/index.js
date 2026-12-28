@@ -4,6 +4,7 @@
 // - Lit les articles sources, interroge l'IA gratuite de Cloudflare et renvoie la réponse mot à mot.
 
 import { actualiser } from "./actualiser.js";
+import { reveil } from "./reveil.js";
 import { MODELE, MAX_SOURCES_LUES, validerRequete, texteDepuisHtml, construireMessages, texteEvenement, memeCode } from "./logique.js";
 
 const DELAI_MS = 6000;
@@ -81,6 +82,11 @@ function fluxPourApp(fluxIA) {
 }
 
 export default {
+  // Réveil du matin (tâche planifiée Cloudflare, voir wrangler.jsonc)
+  async scheduled(evenement, env, ctx) {
+    ctx.waitUntil(reveil(env, new Date(evenement.scheduledTime)).then((r) => console.log(`Réveil : ${r}`)));
+  },
+
   async fetch(requete, env) {
     const cors = entetesCors(requete.headers.get("Origin") || "", env);
     const url = new URL(requete.url);
