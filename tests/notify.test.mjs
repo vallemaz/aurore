@@ -56,3 +56,25 @@ test("attente : 9 h en semaine, 10 h le week-end, heure d'hiver et d'été", () 
 test("la clé publique VAPID est au bon format (65 octets)", () => {
   assert.equal(Buffer.from(VAPID_PUBLIC_KEY, "base64url").length, 65);
 });
+
+test("2e téléphone : édition et test seulement, et ses pannes ne bloquent pas le premier", async () => {
+  const { notifier } = await import("../scripts/notify.mjs");
+  const abo = (nom) => JSON.stringify({ endpoint: `https://push.exemple/${nom}`, keys: { p256dh: "a", auth: "b" } });
+  const secrets = { principal: abo("moi"), invite: abo("invite") };
+  const envois = async (type, s = secrets, panne = null) => {
+    const vus = [];
+    await notifier(type, { title: "t", body: "b" }, s, async (a) => {
+      const nom = a.endpoint.split("/").pop();
+      if (nom === panne) throw Object.assign(new Error("x"), { statusCode: 410 });
+      vus.push(nom);
+    });
+    return vus;
+  };
+  assert.deepEqual(await envois("edition"), ["moi", "invite"]);
+  assert.deepEqual(await envois("test"), ["moi", "invite"]);
+  for (const type of ["actualisation", "echec", "echec-actualisation"]) assert.deepEqual(await envois(type), ["moi"], type);
+  assert.deepEqual(await envois("edition", { principal: abo("moi"), invite: "" }), ["moi"]);
+  assert.deepEqual(await envois("edition", { principal: abo("moi"), invite: "texte mal copié" }), ["moi"]);
+  assert.deepEqual(await envois("edition", secrets, "invite"), ["moi"]);
+  await assert.rejects(envois("edition", secrets, "moi"), /expiré/);
+});

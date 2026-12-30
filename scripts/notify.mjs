@@ -4,7 +4,8 @@
 //   node scripts/notify.mjs echec-actualisation → la réactualisation a échoué
 //   node scripts/notify.mjs echec     → alerte : l'édition du matin n'a pas pu être préparée
 //   node scripts/notify.mjs test      → notification de test
-// Secrets lus dans les variables d'environnement : VAPID_PRIVATE_KEY et PUSH_SUBSCRIPTION.
+// Secrets lus dans les variables d'environnement : VAPID_PRIVATE_KEY, PUSH_SUBSCRIPTION (ton téléphone)
+// et PUSH_SUBSCRIPTION_2 (facultatif : un 2e téléphone, prévenu seulement pour l'édition du matin).
 // Rien de secret n'est jamais affiché dans les journaux.
 
 import webpush from "web-push";
@@ -49,21 +50,21 @@ export function contenu(type, titres = []) {
 }
 
 /** Vérifie l'abonnement collé dans les secrets, sans jamais l'afficher */
-export function lireAbonnement(texte) {
+export function lireAbonnement(texte, nom = "PUSH_SUBSCRIPTION") {
   let a;
   try {
     a = JSON.parse(texte);
   } catch {
-    throw new Error("PUSH_SUBSCRIPTION n'est pas un JSON valide (recopie-le depuis ⚙️ Paramètres)");
+    throw new Error(`${nom} n'est pas un JSON valide (recopie-le depuis ⚙️ Paramètres)`);
   }
   let url;
   try {
     url = new URL(a.endpoint);
   } catch {
-    throw new Error("PUSH_SUBSCRIPTION : adresse « endpoint » manquante ou invalide");
+    throw new Error(`${nom} : adresse « endpoint » manquante ou invalide`);
   }
-  if (url.protocol !== "https:") throw new Error("PUSH_SUBSCRIPTION : l'adresse doit être en https");
-  if (!a.keys?.p256dh || !a.keys?.auth) throw new Error("PUSH_SUBSCRIPTION : clés « p256dh » ou « auth » manquantes");
+  if (url.protocol !== "https:") throw new Error(`${nom} : l'adresse doit être en https`);
+  if (!a.keys?.p256dh || !a.keys?.auth) throw new Error(`${nom} : clés « p256dh » ou « auth » manquantes`);
   return { endpoint: a.endpoint, keys: { p256dh: a.keys.p256dh, auth: a.keys.auth } };
 }
 
@@ -85,23 +86,43 @@ async function principal() {
     }
   }
 
-  const abonnement = lireAbonnement(PUSH_SUBSCRIPTION);
   webpush.setVapidDetails(CONTACT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
-  const message = contenu(type, titres);
-
-  try {
-    await webpush.sendNotification(abonnement, JSON.stringify(message), {
-      TTL: 6 * 3600, // si l'iPhone est éteint, la notification attend jusqu'à 6 h
+  const envoyer = (abonnement, message) =>
+    webpush.sendNotification(abonnement, message, {
+      TTL: 6 * 3600, // si le téléphone est éteint, la notification attend jusqu'à 6 h
       urgency: "high",
       topic: "aurore",
     });
-    console.log(`✅ Notification (${type}) envoyée (service : ${new URL(abonnement.endpoint).hostname})`);
-  } catch (e) {
-    if (e.statusCode === 404 || e.statusCode === 410) {
-      throw new Error("Abonnement expiré : réactive les notifications dans ⚙️ Paramètres et recopie le nouveau texte dans le secret PUSH_SUBSCRIPTION.");
+  await notifier(type, contenu(type, titres), { principal: PUSH_SUBSCRIPTION, invite: process.env.PUSH_SUBSCRIPTION_2 }, envoyer);
+}
+
+// Le 2e téléphone ne reçoit que l'édition du matin (et le test) : ni les réactualisations, ni les alertes de panne
+const TYPES_INVITE = ["edition", "test"];
+
+/**
+ * Envoie le message aux téléphones concernés. Un problème sur le 2e téléphone est signalé dans le journal,
+ * mais ne bloque jamais le tien ; un problème sur le tien fait échouer l'étape, comme avant.
+ */
+export async function notifier(type, message, { principal, invite }, envoyer) {
+  const texte = JSON.stringify(message);
+  const un = async (secret, nom) => {
+    const abonnement = lireAbonnement(secret, nom);
+    try {
+      await envoyer(abonnement, texte);
+    } catch (e) {
+      if (e.statusCode === 404 || e.statusCode === 410) {
+        throw new Error(`Abonnement expiré : réactive les notifications dans ⚙️ Paramètres et recopie le nouveau texte dans le secret ${nom}.`);
+      }
+      throw new Error(`Envoi refusé par le service de notification (code ${e.statusCode ?? "inconnu"})`);
     }
-    throw new Error(`Envoi refusé par le service de notification (code ${e.statusCode ?? "inconnu"})`);
+    console.log(`✅ Notification (${type}) envoyée (${nom}, service : ${new URL(abonnement.endpoint).hostname})`);
+  };
+  const envois = [un(principal, "PUSH_SUBSCRIPTION")];
+  if (invite && TYPES_INVITE.includes(type)) {
+    envois.push(un(invite, "PUSH_SUBSCRIPTION_2").catch((e) => console.warn(`::warning::2e téléphone non prévenu. ${e.message}`)));
   }
+  const [resultat] = await Promise.allSettled(envois);
+  if (resultat.status === "rejected") throw resultat.reason;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
