@@ -272,3 +272,16 @@ test("le résumé du match passe avant les actions d'un seul joueur", async () =
   await verifierVideos(edition, { lireUrl: youtube(videos, '{"playabilityStatus":{"status":"LOGIN_REQUIRED"}}'), maintenant: JOUR });
   assert.equal(edition.items[0].video.url, "https://www.youtube.com/watch?v=match000001");
 });
+
+test("vidéo officielle réservée à YouTube : bouton externe, sauf si elle est bloquée en France", async () => {
+  const bloc = (pays) => {
+    const base = youtube([["officiel001", "Everton 0-0 Man City | Highlights", "Man City", 5000]], `"playabilityStatus":{"status":"OK"},"playableInEmbed":false,"availableCountries":[${pays}]`);
+    return async (u) => (u.includes("oembed") ? reponse(401) : base(u));
+  };
+  const edition = { items: [actuMatch()] };
+  await verifierVideos(edition, { lireUrl: bloc('"FR"'), maintenant: JOUR });
+  assert.deepEqual(edition.items[0].video, { url: "https://www.youtube.com/watch?v=officiel001", title: "Résumé : Everton - Manchester City", externe: true });
+  const bloquee = { items: [actuMatch()] };
+  await verifierVideos(bloquee, { lireUrl: bloc('"US"'), maintenant: JOUR });
+  assert.equal(bloquee.items[0].video, undefined);
+});

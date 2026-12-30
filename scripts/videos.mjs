@@ -199,6 +199,8 @@ async function pageYoutube(id, lireUrl) {
   return refusRobot(extrait) ? html : extrait;
 }
 
+const INTERDITE_AILLEURS = "lecture interdite hors de YouTube";
+
 /**
  * connue : ce que la recherche YouTube a déjà appris de la vidéo (durée, vues, date) et si la chaîne est sûre.
  * Si YouTube refuse sa page au robot, une chaîne sûre est acceptée sur ces informations ; les autres sont écartées,
@@ -298,8 +300,35 @@ function comparer(noms) {
 function titreAffiche(choix, actu) {
   const claude = typeof choix.c.title === "string" ? choix.c.title.trim() : "";
   const noms = nomsRecherches(actu);
-  const auto = actu.category === "sport" && noms.length >= 2 && rangVideo(choix.info.titre) === 0 && citeAffiche(choix.info.titre, noms) ? `Résumé : ${noms[0][0]} - ${noms[1][0]}` : choix.info.titre;
+  let auto = choix.info.titre;
+  if (actu.category === "sport" && noms.length >= 2 && rangVideo(auto) === 0) {
+    const affiche = `${noms[0][0]} - ${noms[1][0]}`;
+    auto = citeAffiche(auto, noms) ? `Résumé : ${affiche}` : `Temps forts : ${affiche} (chaîne ${choix.info.chaine})`;
+  }
   return ((claude.length >= 2 ? claude : auto) || "Vidéo").slice(0, 140);
+}
+
+/**
+ * Secours, sport seulement : aucune vidéo lisible dans l'app, mais une vidéo officielle que son propriétaire réserve à YouTube.
+ * Elle est publiée avec "externe": true, et l'app affiche un bouton qui ouvre YouTube.
+ */
+async function choisirExterne(testees, actu, { maintenant, lireUrl }) {
+  if (actu.category !== "sport") return null;
+  const ordre = comparer(nomsRecherches(actu));
+  const possibles = testees
+    .filter((t) => t.raison === INTERDITE_AILLEURS && t.c.connue?.sure && refusPertinence(t.c.connue, actu, maintenant) === null)
+    .sort((a, b) => ordre(a.c.connue, b.c.connue));
+  for (const { c } of possibles) {
+    const pays = (await pageYoutube(identifier(c.url).id, lireUrl)).match(/"availableCountries":\[([^\]]*)\]/)?.[1];
+    if (pays !== undefined && !pays.includes('"FR"')) continue; // bloquée en France : le bouton ne servirait à rien
+    return {
+      id: actu.id,
+      garder: true,
+      video: { url: c.url, title: titreAffiche({ c, info: c.connue }, actu), externe: true },
+      raison: `bouton vers YouTube : « ${c.connue.titre.slice(0, 60)} » — ${c.connue.chaine}, ${c.connue.vues} vues`,
+    };
+  }
+  return null;
 }
 
 async function choisirVideo(actu, { maintenant, lireUrl, cle }) {
@@ -339,7 +368,10 @@ async function choisirVideo(actu, { maintenant, lireUrl, cle }) {
   );
   const ordre = comparer(noms);
   const bonnes = testees.filter((t) => t.garder).sort((a, b) => ordre(a.info, b.info));
-  if (bonnes.length === 0) return { id: actu.id, garder: false, raison: testees.map((t) => t.raison).join(" ; ") };
+  if (bonnes.length === 0) {
+    const externe = await choisirExterne(testees, actu, { maintenant, lireUrl });
+    return externe ?? { id: actu.id, garder: false, raison: testees.map((t) => t.raison).join(" ; ") };
+  }
   const choix = bonnes[0];
   return {
     id: actu.id,

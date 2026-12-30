@@ -122,6 +122,11 @@ test("vidéo : accepte n'importe quel site https, refuse le reste", () => {
   const e = copie();
   e.items[4].video = { url: "https://www.dailymotion.com/video/x123", title: "Résumé du match" };
   assert.deepEqual(validateEdition(e), []);
+  e.items[4].video.externe = true;
+  assert.deepEqual(validateEdition(e), []);
+  e.items[4].video.externe = "oui";
+  assert.equal(validateEdition(e).length, 1);
+  delete e.items[4].video.externe;
   e.items[4].video.url = "ftp://exemple.fr/video";
   refuse(e, "vidéo : \"url\" doit être une adresse https valide");
 });

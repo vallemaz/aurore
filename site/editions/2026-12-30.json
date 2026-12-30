@@ -159,6 +159,11 @@
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/b/ba/Logo_Manchester_City_2016.svg/langfr-960px-Logo_Manchester_City_2016.svg.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "credit": "Wikipédia"
+      },
+      "video": {
+        "url": "https://www.youtube.com/watch?v=xwWZl5yP8yw",
+        "title": "Temps forts : Everton - Manchester City (chaîne Man City)",
+        "externe": true
       }
     },
     {

@@ -83,7 +83,8 @@ function blocImage(image, titre) {
 
 function blocVideo(video) {
   const bloc = el("div", "media");
-  const lecteur = lecteurVideo(video.url);
+  // externe : le propriétaire de la vidéo interdit sa lecture hors de YouTube → bouton qui ouvre YouTube
+  const lecteur = video.externe ? null : lecteurVideo(video.url);
 
   const contenuVignette = (vignette, texteAction) => {
     vignette.append(el("span", "lecture", "▶"), el("span", "", video.title), el("span", "video-lien", texteAction));
@@ -115,7 +116,8 @@ function blocVideo(video) {
   } else {
     // Site non intégrable : la vignette ouvre la vidéo sur son site
     const vignette = lienExterne(video.url, "video-vignette");
-    contenuVignette(vignette, "Ouvrir sur le site d'origine ↗");
+    const resume = /^(résumé|temps forts)/i.test(video.title);
+    contenuVignette(vignette, video.externe ? `Voir ${resume ? "le résumé" : "la vidéo"} sur YouTube ↗` : "Ouvrir sur le site d'origine ↗");
     bloc.append(vignette);
   }
   return bloc;

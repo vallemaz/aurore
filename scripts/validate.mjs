@@ -30,7 +30,7 @@ export const CATEGORIES = ["sport", "politique", "economie", "international", "s
 const CLES_ACTU = ["id", "rank", "category", "title", "summary", "details", "context", "publishedAt", "sensitive", "sources", "video", "image"];
 const CLES_IMAGE = ["url", "credit"];
 const CLES_SOURCE = ["name", "url"];
-const CLES_VIDEO = ["url", "title"];
+const CLES_VIDEO = ["url", "title", "externe"]; // externe : à ouvrir sur YouTube (lecture interdite dans l'app)
 
 const estObjet = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 
@@ -180,6 +180,7 @@ export function validateEdition(edition) {
       } else {
         verifierCles(actu.video, CLES_VIDEO, ouVid, erreurs);
         if (!lireUrlHttps(actu.video.url)) erreurs.push(`${ouVid} : "url" doit être une adresse https valide`);
+        if (actu.video.externe !== undefined && actu.video.externe !== true) erreurs.push(`${ouVid} : "externe" ne peut valoir que true`);
         verifierTexte(actu.video.title, LIMITES.videoTitle, `${ouVid}, titre`, erreurs);
       }
     }
