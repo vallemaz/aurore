@@ -214,3 +214,46 @@ test("YouTube et le relais refusent la page : seules les chaînes sûres sont ac
     assert.equal(Boolean(edition.items[0].video), attendu, chaine);
   }
 });
+
+// ---------- Accès officiel (clé YOUTUBE_API_KEY) ----------
+const fiche = (o = {}) => ({
+  id: "video000001",
+  snippet: { title: "Everton 0-0 Man City | Highlights", channelTitle: "Inconnue", publishedAt: "2026-12-29T23:00:00Z", liveBroadcastContent: "none" },
+  contentDetails: { duration: "PT3M22S" },
+  statistics: { viewCount: "50000" },
+  status: { embeddable: true, privacyStatus: "public" },
+  ...o,
+});
+
+test("accès officiel : durée, et raisons de blocage", async () => {
+  const { blocageApi, dureeIso } = await import("../scripts/youtube-api.mjs");
+  assert.equal(dureeIso("PT1H2M3S"), 3723);
+  assert.equal(dureeIso("n'importe quoi"), null);
+  assert.equal(blocageApi(fiche()), null);
+  assert.match(blocageApi(fiche({ status: { embeddable: false } })), /interdite/);
+  assert.match(blocageApi(fiche({ contentDetails: { regionRestriction: { blocked: ["FR"] } } })), /France/);
+  assert.match(blocageApi(fiche({ contentDetails: { regionRestriction: { allowed: ["US"] } } })), /France/);
+  assert.equal(blocageApi(fiche({ contentDetails: { regionRestriction: { allowed: ["FR"] } } })), null);
+});
+
+test("accès officiel : trouve la vidéo même si YouTube bloque les pages ; la clé n'est jamais dans l'adresse", async () => {
+  const appels = [];
+  const lireUrl = (erreurApi) => async (u, o) => {
+    appels.push(u);
+    if (u.includes("googleapis.com")) {
+      assert.equal(o.headers["X-Goog-Api-Key"], "cle-test");
+      if (erreurApi) return reponse(403);
+      return reponse(200, JSON.stringify(u.includes("/search?") ? { items: [{ id: { videoId: "video000001" } }] } : { items: [fiche()] }));
+    }
+    if (u.includes("oembed")) return reponse(200, JSON.stringify({ title: "Everton 0-0 Man City | Highlights", author_name: "Inconnue" }));
+    return reponse(429);
+  };
+  const edition = { items: [actuMatch()] };
+  await verifierVideos(edition, { lireUrl: lireUrl(false), maintenant: JOUR, cle: "cle-test" });
+  assert.equal(edition.items[0].video.url, "https://www.youtube.com/watch?v=video000001");
+  assert.ok(appels.every((u) => !u.includes("cle-test")));
+
+  const enPanne = { items: [actuMatch()] };
+  await verifierVideos(enPanne, { lireUrl: lireUrl(true), maintenant: JOUR, cle: "cle-test" });
+  assert.equal(enPanne.items[0].video, undefined);
+});

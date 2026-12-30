@@ -184,6 +184,8 @@ jobs:
 
       - name: Chercher et vérifier les vidéos (résumés de match sur YouTube)
         run: node scripts/videos.mjs sortie/edition.json
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}   # facultatif : sans elle, lecture des pages YouTube
 
       - name: Vérifier l'édition
         run: node scripts/validate.mjs sortie/edition.json

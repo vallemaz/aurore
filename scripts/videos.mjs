@@ -11,6 +11,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { correspondance } from "./images.mjs";
 import { chercherYoutube } from "./youtube-recherche.mjs";
+import { chercherApi, fichesApi } from "./youtube-api.mjs";
 
 export const DUREE_MAX = 270; // 4 min 30 : durée visée (prioritaire)
 export const DUREE_MAX_RESUME = 720; // 12 min : accepté pour un résumé de sport s'il n'existe pas de résumé plus court
@@ -179,7 +180,7 @@ async function pageYoutube(id, lireUrl) {
  * Si YouTube refuse sa page au robot, une chaîne sûre est acceptée sur ces informations ; les autres sont écartées,
  * car on ne pourrait pas savoir si elles sont bloquées en France.
  */
-export async function verifierVideo(adresse, { lireUrl = lire, connue = null } = {}) {
+export async function verifierVideo(adresse, { lireUrl = lire, connue = null, cle = process.env.YOUTUBE_API_KEY } = {}) {
   const v = identifier(adresse);
   if (!v) return { garder: false, raison: "adresse de vidéo invalide" };
   try {
@@ -189,6 +190,17 @@ export async function verifierVideo(adresse, { lireUrl = lire, connue = null } =
       if (o.status === 401 || o.status === 403) return { garder: false, raison: "lecture interdite hors de YouTube" };
       if (!o.ok) return { garder: false, raison: "vidéo YouTube non vérifiable" };
       const oe = await o.json();
+      if (cle) {
+        // Accès officiel : réponse complète et fiable. En cas d'erreur (quota, clé), on continue avec la page YouTube.
+        const fiches = await fichesApi([v.id], { cle, lireUrl }).catch((e) => void console.warn(`⚠️  ${e.message}`));
+        if (fiches) {
+          const f = fiches[0];
+          if (!f) return { garder: false, raison: "vidéo YouTube introuvable" };
+          if (f.blocage) return { garder: false, raison: f.blocage };
+          if (f.info.duree > DUREE_MAX_RESUME) return { garder: false, raison: `trop longue (${Math.round(f.info.duree / 60)} min)` };
+          return { garder: true, raison: `${f.info.duree ?? "?"} s`, info: f.info };
+        }
+      }
       const html = await pageYoutube(v.id, lireUrl);
       if (refusRobot(html) && connue?.sure) {
         return { garder: true, raison: `${connue.duree ?? "?"} s, page non lue`, info: { titre: String(oe.title || ""), chaine: oe.author_name || connue.chaine, vues: connue.vues, publiee: connue.publiee, duree: connue.duree } };
@@ -263,12 +275,16 @@ function titreAffiche(choix, actu) {
   return ((claude.length >= 2 ? claude : auto) || "Vidéo").slice(0, 140);
 }
 
-async function choisirVideo(actu, { maintenant, lireUrl }) {
+async function choisirVideo(actu, { maintenant, lireUrl, cle }) {
   const noms = nomsRecherches(actu);
   const proposees = [actu.video, ...(Array.isArray(actu.videos) ? actu.videos : [])].filter((v) => v && typeof v.url === "string").slice(0, MAX_CANDIDATES);
 
   // Recherche directe sur YouTube, puis premier tri sur les informations déjà connues
-  const resultats = (await Promise.all(requetes(actu).map((q) => chercherYoutube(q, { lireUrl, maintenant })))).flat();
+  const questions = requetes(actu);
+  let resultats = (await Promise.all(questions.map((q) => chercherYoutube(q, { lireUrl, maintenant })))).flat();
+  if (resultats.length === 0 && questions.length > 0 && cle) {
+    resultats = await chercherApi(questions[0], { cle, lireUrl, maintenant }).catch((e) => (console.warn(`⚠️  ${e.message}`), []));
+  }
   const trouvees = resultats
     .filter((t) => refusPertinence(t, actu, maintenant) === null)
     // Hors sport, seulement les médias reconnus : on ne met pas une chaîne inconnue sur un sujet d'actualité
@@ -276,17 +292,17 @@ async function choisirVideo(actu, { maintenant, lireUrl }) {
     .sort(comparer(noms));
 
   const vues = new Set();
-  const cle = (url) => identifier(url)?.id ?? url;
-  const uniques = (liste) => liste.filter((c) => !vues.has(cle(c.url)) && vues.add(cle(c.url)));
+  const identite = (url) => identifier(url)?.id ?? url;
+  const uniques = (liste) => liste.filter((c) => !vues.has(identite(c.url)) && vues.add(identite(c.url)));
   const candidates = [
     ...uniques(proposees),
     ...uniques(trouvees).slice(0, MAX_TROUVEES).map((t) => ({ url: t.url, connue: { ...t, sure: chaineOfficielle(t.chaine, noms) } })),
   ];
-  if (candidates.length === 0) return resultats.length || requetes(actu).length ? { id: actu.id, garder: false, raison: `rien de pertinent parmi ${resultats.length} résultats YouTube` } : null;
+  if (candidates.length === 0) return resultats.length || questions.length ? { id: actu.id, garder: false, raison: `rien de pertinent parmi ${resultats.length} résultats YouTube` } : null;
 
   const testees = await Promise.all(
     candidates.map(async (c) => {
-      const t = await verifierVideo(c.url, { lireUrl, connue: c.connue });
+      const t = await verifierVideo(c.url, { lireUrl, connue: c.connue, cle });
       if (!t.garder) return { ...t, c };
       const refus = refusPertinence(t.info, actu, maintenant);
       return refus ? { garder: false, raison: refus, c } : { ...t, c };
@@ -309,11 +325,11 @@ async function choisirVideo(actu, { maintenant, lireUrl }) {
  * lisibles ET pertinentes, et choisit la meilleure (voir comparer). Aucune ne convient → pas de vidéo.
  * Les indications "videos" et "recherche_video" ne sont jamais publiées.
  */
-export async function verifierVideos(edition, { maintenant = new Date(), lireUrl = lire } = {}) {
+export async function verifierVideos(edition, { maintenant = new Date(), lireUrl = lire, cle = process.env.YOUTUBE_API_KEY } = {}) {
   const actus = [...edition.items, ...(edition.reserve ?? [])];
   const bilan = await Promise.all(
     actus.map(async (actu) => {
-      const choix = await choisirVideo(actu, { maintenant, lireUrl });
+      const choix = await choisirVideo(actu, { maintenant, lireUrl, cle });
       delete actu.video;
       delete actu.videos;
       delete actu.recherche_video;
