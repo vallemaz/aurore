@@ -70,8 +70,7 @@ async function lire(adresse, options = {}) {
 }
 
 // ---------- Pertinence (règle du lecteur) ----------
-// Sport : un RÉSUMÉ du bon match, récent, avec beaucoup de vues ; sinon pas de vidéo.
-export const VUES_MIN_SPORT = 10_000;
+// Sport : un résumé (sinon une belle action) du bon match, récent, sur une chaîne officielle ; sinon pas de vidéo.
 export const VUES_MIN_AUTRES = 2_000;
 export const VUES_MIN_OFFICIELLE = 300; // chaîne d'un club ou d'un diffuseur reconnu : la source suffit, même mise en ligne il y a une heure
 export const AGE_MAX_JOURS = 3;
@@ -80,9 +79,22 @@ const MOTS_RESUME = /r[ée]sum[ée]|highlights?|temps forts|meilleurs moments|r[
 const MOTS_ACTION = /\bbuts?\b|\bgoals?\b|\bgola[çz]o\b|\barr[êe]ts?\b|\bsaves?\b|\bdunks?\b|\bblocks?\b|\bcontres?\b|\bassists?\b|\bpasses? d[ée]|\bpoints?\b|\bpts\b|\bactions?\b|\bplays\b|\bessais?\b|\btr(?:y|ies)\b|\bk\.?o\b|\bvictoires?\b|\bwins?\b|\bwinning\b|\bbuzzer|\bdoubl[ée]|\btripl[ée]|hat[- ]?trick/i;
 const MOTS_EXCLUS = /r[ée]action|supporters?|\bfans?\b|tirages? au sort|d[ée]brief|full game|full match|match complet|\bpes ?\d|watch ?along|\blive\b|en direct|podcast|preview|avant-match|pronostic|prediction|simulation|fifa ?\d|e-?football|\bpes ?20|ea ?fc|conf[ée]rence de presse|press conference|interview|fan ?cam|rumou?rs?|mercato|debate|débat/i;
 
-// Médias reconnus, lisibles en France
+// Sport : UNIQUEMENT des chaînes officielles (règle du lecteur) : le club, la ligue ou la fédération, une grande chaîne de télé.
+// Noms exacts des chaînes. Les chaînes de fans, rediffusions et compilations n'ont rien à faire ici.
+// 1) Lisibles en France
 const CHAINES_SURES = new Set(
-  ["CANAL+ Sport", "CANAL+ Foot", "beIN SPORTS France", "NBA Extra - beIN SPORTS France", "L'Équipe", "RMC Sport", "DAZN France", "DAZN FR", "France TV Sport", "francetv sport", "Eurosport France", "Ligue 1 McDonald's", "TNT Rugby", "Premier League", "UEFA", "FIS Alpine", "UFC", "FORMULA 1", "Roland-Garros", "franceinfo", "FRANCE 24", "Le Monde", "AFP", "BFMTV", "TF1 INFO", "LCI", "euronews (en français)", "Le Parisien", "Brut", "HugoDécrypte - Actus du jour", "ARTE", "Public Sénat", "LCP - Assemblée nationale"].map(normaliser)
+  [
+    // Diffuseurs et médias sportifs français
+    "CANAL+ Sport", "CANAL+ Foot", "CANAL+", "beIN SPORTS France", "NBA Extra - beIN SPORTS France", "L'Équipe", "RMC Sport", "RMCSport", "DAZN France", "DAZN FR", "Eurosport France", "France TV Sport", "francetv sport", "TF1 Sport", "M6 Sport",
+    // Ligues, fédérations, compétitions
+    "Premier League", "Ligue 1 McDonald's", "Ligue 2 BKT", "LALIGA EA SPORTS", "Serie A", "Bundesliga", "UEFA", "FIFA", "FFF", "Équipe de France de Football", "TOP 14 - Officiel", "PRO D2 - Officiel", "FFR", "France Rugby", "Six Nations Rugby", "World Rugby", "EPCR", "LNH", "EuroLeague Basketball", "NBA", "UFC", "FORMULA 1", "MotoGP", "Roland-Garros", "ATP Tour", "WTA", "Tour de France", "FIS Alpine", "Ski & Snowboard World Cup", "Biathlon World", "Olympics",
+    // Médias d'information
+    "franceinfo", "FRANCE 24", "Le Monde", "AFP", "BFMTV", "TF1 INFO", "LCI", "euronews (en français)", "Le Parisien", "Brut", "HugoDécrypte - Actus du jour", "ARTE", "Public Sénat", "LCP - Assemblée nationale",
+  ].map(normaliser)
+);
+// 2) Grandes chaînes de télé étrangères : officielles, mais souvent bloquées en France → jamais sans avoir vérifié la page
+const CHAINES_ETRANGERES = new Set(
+  ["Sky Sports Premier League", "Sky Sports Football", "Sky Sports", "TNT Sports", "TNT Sports Football", "BBC Sport", "ITV Sport", "NBC Sports", "ESPN", "ESPN FC", "ESPN UK", "CBS Sports Golazo", "beIN SPORTS", "beIN SPORTS USA", "DAZN", "DAZN Football", "Eurosport", "Eurosport Deutschland", "NBA Brasil"].map(normaliser)
 );
 
 /** Texte sans accents, ponctuation ni majuscules, entouré d'espaces pour comparer des mots entiers */
@@ -103,13 +115,24 @@ export function nomsRecherches(actu) {
 
 const cite = (texte, variantes) => variantes.some((v) => texte.includes(normaliser(v)));
 
-/** Chaîne du club lui-même (« Arsenal », « Everton Football Club »), mais pas « Arsenal Fan TV » */
-export function chaineOfficielle(chaine, noms) {
-  const c = normaliser(chaine);
-  if (CHAINES_SURES.has(c)) return true;
-  const sansFc = c.replace(/ (fc|afc|cf|football club|officiel|official)(?= )/g, "");
-  return noms.flat().some((v) => normaliser(v) === sansFc || normaliser(v) === c);
+/**
+ * Chaîne du club lui-même (« Arsenal », « Everton Football Club », « PSG - Paris Saint-Germain »), mais pas « Arsenal Fan TV ».
+ * verifiee === false : YouTube ne lui donne pas de badge « vérifié », c'est donc sans doute une imitation.
+ */
+function chaineDuClub(chaine, noms, verifiee) {
+  if (verifiee === false) return false;
+  let reste = normaliser(chaine);
+  const variantes = noms.slice(0, 2).flat().map(normaliser).sort((a, b) => b.length - a.length);
+  if (!variantes.some((v) => reste.includes(v))) return false;
+  for (const v of variantes) reste = reste.replace(v, " ");
+  return reste.replace(/\b(fc|afc|cf|football|club|officiel|official)\b/g, "").trim() === "";
 }
+
+/** Chaîne officielle et lisible en France a priori : club, ligue, diffuseur ou média français */
+export const chaineSure = (chaine, noms, verifiee) => CHAINES_SURES.has(normaliser(chaine)) || chaineDuClub(chaine, noms, verifiee);
+
+/** Chaîne officielle, y compris les grandes télés étrangères */
+export const chaineOfficielle = (chaine, noms, verifiee) => chaineSure(chaine, noms, verifiee) || CHAINES_ETRANGERES.has(normaliser(chaine));
 
 /** 0 = résumé, 1 = but, belle action ou sujet d'un diffuseur reconnu, 2 = ni l'un ni l'autre */
 export const rangVideo = (titre, chaine = "") => (MOTS_RESUME.test(titre) ? 0 : MOTS_ACTION.test(titre) || CHAINES_SURES.has(normaliser(chaine)) ? 1 : 2);
@@ -136,14 +159,15 @@ export function refusPertinence(info, actu, maintenant = new Date()) {
     // Sans noms précis : mots du titre de l'actu, ou au moins 2 mots de son texte (équipes, joueurs…)
     return `ne parle pas de ce sujet (${extrait})`;
   }
-  const officielle = chaineOfficielle(info.chaine, noms);
+  const officielle = chaineOfficielle(info.chaine, noms, info.verifiee);
+  if (sport && !officielle) return `chaîne non officielle (${info.chaine || "inconnue"})`;
   // « Full Game Highlights » est un vrai résumé : ce sont les matchs entiers qu'on refuse
   if (MOTS_EXCLUS.test(titre.replace(/full (?:game|match) highlights|temps forts du match complet/gi, ""))) return `pas un résumé (${extrait})`;
   if (sport && rang === 2) return `ni résumé ni action de match (${extrait})`;
   if (typeof info.duree === "number" && info.duree > (sport ? DUREE_MAX_RESUME : DUREE_MAX)) return `trop longue (${Math.round(info.duree / 60)} min)`;
   if (!(info.publiee instanceof Date) || Number.isNaN(info.publiee.getTime())) return "date de publication inconnue";
   if (maintenant - info.publiee > AGE_MAX_JOURS * 86_400_000) return `trop ancienne (${info.publiee.toISOString().slice(0, 10)})`;
-  const min = officielle ? VUES_MIN_OFFICIELLE : sport ? VUES_MIN_SPORT : VUES_MIN_AUTRES;
+  const min = officielle ? VUES_MIN_OFFICIELLE : VUES_MIN_AUTRES;
   if (typeof info.vues !== "number") return "nombre de vues inconnu";
   if (info.vues < min) return `pas assez vue (${info.vues} vues, minimum ${min})`;
   return null;
@@ -154,7 +178,7 @@ export function infosPageYoutube(html) {
   const vues = html.match(/"viewCount":"(\d+)"/)?.[1];
   const date = html.match(/"publishDate":"([^"]+)"/)?.[1] || html.match(/"uploadDate":"([^"]+)"/)?.[1];
   const chaine = html.match(/"ownerChannelName":"([^"]+)"/)?.[1];
-  return { vues: vues ? Number(vues) : null, publiee: date ? new Date(date) : null, chaine: chaine ?? null };
+  return { vues: vues ? Number(vues) : null, publiee: date ? new Date(date) : null, chaine: chaine?.replace(/\\u0026/g, "&") ?? null };
 }
 
 /**
@@ -257,9 +281,12 @@ export function requetes(actu) {
   return [affiche, `${affiche} highlights`, `${affiche} résumé`, ...noms.slice(2, 4).map((joueur) => `${joueur} ${affiche}`)];
 }
 
-/** Ordre de préférence : français ou anglais, résumé avant action, chaîne officielle, vidéo courte, puis la plus vue */
+/** Le titre cite-t-il les deux équipes ? (sinon : actions d'un seul joueur, par exemple) */
+const citeAffiche = (titre, noms) => noms.length < 2 || noms.slice(0, 2).every((n) => cite(normaliser(titre), n));
+
+/** Ordre de préférence : français ou anglais, résumé avant action, les deux équipes dans le titre (pas les actions d'un seul joueur), chaîne sûre, vidéo courte, puis la plus vue */
 function comparer(noms) {
-  const cle = (i) => [AUTRE_LANGUE.test(`${i.titre} ${i.chaine ?? ""}`) ? 1 : 0, rangVideo(i.titre, i.chaine), chaineOfficielle(i.chaine, noms) ? 0 : 1, typeof i.duree === "number" && i.duree <= DUREE_MAX ? 0 : 1, -(i.vues ?? 0)];
+  const cle = (i) => [AUTRE_LANGUE.test(`${i.titre} ${i.chaine ?? ""}`) ? 1 : 0, rangVideo(i.titre, i.chaine), citeAffiche(i.titre, noms) ? 0 : 1, chaineSure(i.chaine, noms, i.verifiee) ? 0 : 1, typeof i.duree === "number" && i.duree <= DUREE_MAX ? 0 : 1, -(i.vues ?? 0)];
   return (a, b) => {
     const [x, y] = [cle(a), cle(b)];
     const n = x.findIndex((v, i) => v !== y[i]);
@@ -271,7 +298,7 @@ function comparer(noms) {
 function titreAffiche(choix, actu) {
   const claude = typeof choix.c.title === "string" ? choix.c.title.trim() : "";
   const noms = nomsRecherches(actu);
-  const auto = actu.category === "sport" && noms.length >= 2 && rangVideo(choix.info.titre) === 0 ? `Résumé : ${noms[0][0]} - ${noms[1][0]}` : choix.info.titre;
+  const auto = actu.category === "sport" && noms.length >= 2 && rangVideo(choix.info.titre) === 0 && citeAffiche(choix.info.titre, noms) ? `Résumé : ${noms[0][0]} - ${noms[1][0]}` : choix.info.titre;
   return ((claude.length >= 2 ? claude : auto) || "Vidéo").slice(0, 140);
 }
 
@@ -288,15 +315,16 @@ async function choisirVideo(actu, { maintenant, lireUrl, cle }) {
   const trouvees = resultats
     .filter((t) => refusPertinence(t, actu, maintenant) === null)
     // Hors sport, seulement les médias reconnus : on ne met pas une chaîne inconnue sur un sujet d'actualité
-    .filter((t) => actu.category === "sport" || chaineOfficielle(t.chaine, noms))
+    .filter((t) => actu.category === "sport" || chaineOfficielle(t.chaine, noms, t.verifiee))
     .sort(comparer(noms));
 
   const vues = new Set();
   const identite = (url) => identifier(url)?.id ?? url;
   const uniques = (liste) => liste.filter((c) => !vues.has(identite(c.url)) && vues.add(identite(c.url)));
+  const connue = (t) => (t ? { ...t, sure: chaineSure(t.chaine, noms, t.verifiee) } : null);
   const candidates = [
-    ...uniques(proposees),
-    ...uniques(trouvees).slice(0, MAX_TROUVEES).map((t) => ({ url: t.url, connue: { ...t, sure: chaineOfficielle(t.chaine, noms) } })),
+    ...uniques(proposees).map((c) => ({ ...c, connue: connue(resultats.find((t) => identite(t.url) === identite(c.url))) })),
+    ...uniques(trouvees).slice(0, MAX_TROUVEES).map((t) => ({ url: t.url, connue: connue(t) })),
   ];
   if (candidates.length === 0) return resultats.length || questions.length ? { id: actu.id, garder: false, raison: `rien de pertinent parmi ${resultats.length} résultats YouTube` } : null;
 
@@ -304,6 +332,7 @@ async function choisirVideo(actu, { maintenant, lireUrl, cle }) {
     candidates.map(async (c) => {
       const t = await verifierVideo(c.url, { lireUrl, connue: c.connue, cle });
       if (!t.garder) return { ...t, c };
+      if (c.connue) t.info.verifiee = c.connue.verifiee;
       const refus = refusPertinence(t.info, actu, maintenant);
       return refus ? { garder: false, raison: refus, c } : { ...t, c };
     })

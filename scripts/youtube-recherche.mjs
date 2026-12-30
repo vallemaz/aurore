@@ -39,6 +39,7 @@ export function lireResultats(html, maintenant = new Date()) {
         url: `https://www.youtube.com/watch?v=${v.videoId}`,
         titre: texteDe(v.title),
         chaine: texteDe(v.ownerText),
+        verifiee: (v.ownerBadges ?? []).some((b) => /VERIFIED/.test(b.metadataBadgeRenderer?.style ?? "")),
         duree: dureeTexte(texteDe(v.lengthText)),
         vues: vues ? Number(vues) : null,
         publiee: dateRelative(texteDe(v.publishedTimeText), maintenant),
