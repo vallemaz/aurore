@@ -182,7 +182,7 @@ jobs:
       - name: Ajouter les images des sources
         run: node scripts/images.mjs sortie/edition.json
 
-      - name: Vérifier les vidéos (existence, 4 min 30 maximum)
+      - name: Chercher et vérifier les vidéos (résumés de match sur YouTube)
         run: node scripts/videos.mjs sortie/edition.json
 
       - name: Vérifier l'édition

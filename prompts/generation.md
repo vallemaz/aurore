@@ -40,18 +40,17 @@ Règles de sélection :
 - Préfère les médias reconnus : agences (AFP, Reuters, AP), grands quotidiens, médias publics, presse spécialisée (L'Équipe pour le sport, etc.).
 - `publishedAt` est la date de publication réelle indiquée par la source, avec fuseau horaire. Elle doit dater de moins de 48 heures.
 
-# Vidéos : à chercher activement
+# Vidéos
 
-Le lecteur veut des vidéos : **objectif d'au moins 2 actus avec vidéo dans chaque édition** (le fil et la réserve comptent). Comme une partie des candidates est écartée par la vérification automatique, propose des candidates pour **chaque actu sport** et pour **au moins 3 autres actus**.
-- **Pour chaque actu sport** : cherche une vidéo **résumé ou récap de 4 minutes maximum** (meilleurs moments d'un match, KO d'un combat, temps forts d'une course). Fais une recherche dédiée. **Méthode qui marche : WebSearch limité aux sites vidéo**, avec le paramètre `allowed_domains` à `["youtube.com"]` (ou `["dailymotion.com"]`), et une requête comme « Hull City Liverpool highlights » ou « résumé Hull Liverpool ». Les résultats donnent directement les adresses `https://www.youtube.com/watch?v=…`. Fais plusieurs recherches (en français et en anglais : « résumé », « highlights », noms des équipes ou des combattants).
-- **Méthode pour le sport** : tape le nom du match suivi de « résumé » (puis « highlights »), par exemple « Newcastle Manchester City résumé », et relève les **résumés officiels les plus vus** des résultats. **Foot et NBA : le lecteur veut un résumé dès que possible.** Pour la NBA, cherche aussi « Résumé » + équipes (chaînes françaises de basket), « Game Recap » + équipes et « highlights » + équipes : les récaps de 2 à 4 minutes sont idéaux, un résumé jusqu'à 12 minutes est accepté s'il n'y a rien de plus court.
-- **Propose 3 à 5 vidéos candidates par actu sport**, de chaînes différentes, dans le champ `videos`. Elles sont filtrées automatiquement : seuls sont gardés les **résumés** (titre qui reprend le match avec « résumé », « highlights », « recap », « temps forts » ou « meilleurs moments »), publiés **depuis moins de 3 jours**, avec **au moins 10 000 vues**, lisibles en France, de 12 minutes au plus ; **les plus courts (4 min 30 max) passent en priorité, puis le plus vu**. Sinon, l'actu n'aura pas de vidéo. Les réactions, directs, podcasts, avant-matchs, interviews et simulations sont refusés : ne les propose pas.
-- **Attention au blocage en France** : les chaînes des diffuseurs américains ou étrangers (NBC Sports, ESPN, NBA, Fox, TNT, Stan, Sky…) sont presque toujours **bloquées en France**. Privilégie : les **chaînes officielles des clubs** (Man City, Liverpool FC, Chelsea FC, Real Madrid, San Antonio Spurs…), des ligues qui diffusent mondialement (Ligue 1, UFC, LNR…), et les **diffuseurs français** (CANAL+ Sport, beIN SPORTS France, L'Équipe, RMC Sport, DAZN France, France TV Sport), puis d'autres chaînes en dernier recours. (N'ouvre pas la page de recherche de YouTube avec WebFetch : elle est illisible.) Une adresse YouTube ou Dailymotion est bien meilleure qu'une page web contenant une vidéo : elle se lit directement dans l'app. 
-- **Pour les autres actus** : cherche une vidéo courte (4 min 30 max) consacrée précisément à ce sujet : reportage, déclaration, images de l'événement, explication. Chaînes de médias reconnus, presque toujours lisibles en France : franceinfo, France 24, Le Monde, AFP, BFMTV, TF1 Info, LCI, Euronews, Le Parisien, Brut, HugoDécrypte. Même méthode (WebSearch limité à youtube.com ou dailymotion.com, mots-clés du sujet). Propose 2 à 4 candidates par actu, publiées depuis moins de 3 jours ; le titre de la vidéo doit reprendre les noms clés du sujet (personne, lieu, pays, organisation).
-- **La vidéo doit se lire dans l'app, sans quitter Aurore** : uniquement des adresses **YouTube, Dailymotion ou Vimeo**. Pas de page web, ni de post X, Instagram ou TikTok. Évite les vidéos réservées aux membres d'une chaîne.
-- N'ajoute une vidéo QUE si tu as vu son adresse exacte dans un résultat de recherche ou une page consultée, et qu'elle correspond précisément au sujet.
-- **N'invente jamais, ne reconstruis jamais, ne devine jamais une adresse de vidéo.** Dans le doute, pas de vidéo. Chaque vidéo est vérifiée automatiquement : une adresse introuvable, non lisible dans l'app, bloquée en France, de plus de 4 min 30 ou dont le titre ne correspond pas au sujet est retirée.
-- Ne télécharge rien. Le champ `title` de chaque candidate décrit la vidéo en quelques mots (ex. « Résumé : Spurs - Knicks (3 min) »).
+Le lecteur veut **une vidéo pour chaque actu sport** : le résumé du match, ou à défaut un beau but ou une belle action. **Tu n'as pas à chercher ces vidéos toi-même** : un programme fouille YouTube juste après toi, y compris les vidéos mises en ligne cette nuit. Il a seulement besoin que tu lui dises quoi chercher.
+
+- **Pour chaque actu sport (fil et réserve), le champ `recherche_video` est obligatoire** : `{ "noms": [...] }`, de 2 à 5 noms.
+  - **Match** : les **deux premiers noms sont les deux équipes** (ou les deux adversaires), puis 1 à 3 joueurs décisifs (buteurs, meilleur joueur). Exemple : `["Everton", "Manchester City|Man City", "Rulli"]`.
+  - **Course ou épreuve individuelle** : le vainqueur, puis le lieu ou le nom de l'épreuve. Exemple : `["Shiffrin", "Gosau"]`.
+  - **Autre actu sport** (transfert, blessure, sanction…) : le joueur ou le club concerné, puis l'autre nom clé. Exemple : `["Anthony Davis", "Warriors|Golden State"]`.
+  - Donne les **variantes** d'un même nom séparées par `|`, la plus courante d'abord, comme les écrivent les chaînes YouTube en français et en anglais : `"Manchester United|Man Utd|Man United"`, `"PSG|Paris Saint-Germain|Paris"`, `"Spurs|San Antonio Spurs|San Antonio"`. Pour un joueur, le nom de famille suffit.
+- **Pour les autres actus** : ajoute aussi `recherche_video` quand des images existent sûrement (événement filmé, déclaration, catastrophe, lancement…), avec les 2 ou 3 noms propres qui figureraient dans le titre d'un reportage. Exemple : `["Kryvyi Rih", "mineurs"]`. Sinon, omets-le.
+- **Facultatif** : si tu tombes sur une bonne vidéo pendant tes recherches, ajoute-la dans `videos` (YouTube, Dailymotion ou Vimeo uniquement). **N'invente jamais, ne reconstruis jamais une adresse de vidéo** : seulement une adresse vue telle quelle dans un résultat. Ne fais pas de recherche dédiée pour cela.
 
 # Illustration : chaque actu doit avoir une image
 
@@ -100,10 +99,7 @@ Le fichier `{{SORTIE}}` contient uniquement ce JSON (pas de texte autour) :
         { "name": "Nom du média", "url": "https://www.media-a.fr/adresse-exacte-de-l-article-lu" },
         { "name": "Autre média", "url": "https://www.media-b.com/adresse-exacte-de-l-article-lu" }
       ],
-      "videos": [
-        { "url": "https://www.youtube.com/watch?v=identifiant-vu-1", "title": "Résumé (chaîne officielle du club)" },
-        { "url": "https://www.dailymotion.com/video/identifiant-vu-2", "title": "Résumé (diffuseur français)" }
-      ],
+      "recherche_video": { "noms": ["Everton", "Manchester City|Man City", "Rulli"] },
       "illustration": { "pages": ["https://www.media-c.fr/autre-article-sur-ce-sujet"], "wikipedia": "Titre exact de l'article Wikipédia" }
     }
   ],
@@ -111,15 +107,14 @@ Le fichier `{{SORTIE}}` contient uniquement ce JSON (pas de texte autour) :
 }
 ```
 
-- `reserve` est une liste d'actus au même format que `items` (dans l'exemple elle est vide pour rester court ; toi, remplis-la). `rank` va de 1 à N dans le fil, puis continue dans la réserve (si le fil a 8 actus, la réserve commence à 9). Le champ `videos` (liste de candidates) est facultatif : omets-le s'il n'y a aucune vidéo trouvée. Les actus de la réserve ont exactement les mêmes champs et les mêmes règles que celles du fil.
-- Les champs `illustration` et `videos` servent uniquement à trouver l'image et la vidéo ; ils ne sont pas publiés tels quels. Aucun autre champ n'est accepté. Le fichier est vérifié automatiquement : s'il est invalide, il est rejeté.
+- `reserve` est une liste d'actus au même format que `items` (dans l'exemple elle est vide pour rester court ; toi, remplis-la). `rank` va de 1 à N dans le fil, puis continue dans la réserve (si le fil a 8 actus, la réserve commence à 9). `recherche_video` est obligatoire pour le sport, facultatif ailleurs ; `videos` (liste de `{ "url", "title" }`) est toujours facultatif. Les actus de la réserve ont exactement les mêmes champs et les mêmes règles que celles du fil.
+- Les champs `illustration`, `recherche_video` et `videos` servent uniquement à trouver l'image et la vidéo ; ils ne sont pas publiés tels quels. Aucun autre champ n'est accepté. Le fichier est vérifié automatiquement : s'il est invalide, il est rejeté.
 
 # Liste de contrôle, avant d'écrire le fichier
 
 - [ ] Le fil compte au plus 10 actus, dont au moins 2 à 3 actus sport hors PSG, et pas plus de 3 à 4 actus internationales (sauf événement exceptionnel).
 - [ ] **La réserve contient 3 actus** (sujets différents du fil), avec tous leurs champs. Ne la laisse vide que s'il n'existe vraiment aucun autre sujet notable.
-- [ ] Chaque actu sport a fait l'objet d'une recherche de vidéo résumé (YouTube en priorité), avec 3 à 5 candidates dans `videos` (adresses YouTube, Dailymotion ou Vimeo, chaînes non bloquées en France en priorité).
-- [ ] Au moins 3 actus hors sport ont aussi des candidates vidéo (médias reconnus, moins de 3 jours) : objectif d'au moins 2 vidéos dans l'édition.
+- [ ] Chaque actu sport (fil et réserve) a un champ `recherche_video` ; pour un match, les deux équipes sont en premier, avec leurs variantes.
 - [ ] Aucun sujet de l'édition précédente n'est repris, et chaque actu porte sur un fait des dernières 24 heures.
 - [ ] Chaque actu (fil et réserve) a un champ `illustration` avec au moins le titre d'un article Wikipédia.
 - [ ] Toutes les adresses (sources, vidéos) ont été vues dans tes recherches ; aucune n'est inventée.

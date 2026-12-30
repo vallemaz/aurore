@@ -10,6 +10,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { correspondance } from "./images.mjs";
+import { chercherYoutube } from "./youtube-recherche.mjs";
 
 export const DUREE_MAX = 270; // 4 min 30 : durée visée (prioritaire)
 export const DUREE_MAX_RESUME = 720; // 12 min : accepté pour un résumé de sport s'il n'existe pas de résumé plus court
@@ -71,23 +72,77 @@ async function lire(adresse, options = {}) {
 // Sport : un RÉSUMÉ du bon match, récent, avec beaucoup de vues ; sinon pas de vidéo.
 export const VUES_MIN_SPORT = 10_000;
 export const VUES_MIN_AUTRES = 2_000;
+export const VUES_MIN_OFFICIELLE = 300; // chaîne d'un club ou d'un diffuseur reconnu : la source suffit, même mise en ligne il y a une heure
 export const AGE_MAX_JOURS = 3;
 const MOTS_RESUME = /r[ée]sum[ée]|highlights?|temps forts|meilleurs moments|r[ée]cap|extended|resumen|melhores momentos|all goals|tous les buts|buts du match/i;
-const MOTS_EXCLUS = /r[ée]action|watch ?along|\blive\b|en direct|podcast|preview|avant-match|pronostic|prediction|simulation|fifa ?\d|e-?football|\bpes ?20|ea ?fc|conf[ée]rence de presse|press conference|interview|fan ?cam|rumou?rs?|mercato|debate|débat/i;
+// À défaut de résumé : un but, un arrêt, une belle action
+const MOTS_ACTION = /\bbuts?\b|\bgoals?\b|\bgola[çz]o\b|\barr[êe]ts?\b|\bsaves?\b|\bdunks?\b|\bblocks?\b|\bcontres?\b|\bassists?\b|\bpasses? d[ée]|\bpoints?\b|\bpts\b|\bactions?\b|\bplays\b|\bessais?\b|\btr(?:y|ies)\b|\bk\.?o\b|\bvictoires?\b|\bwins?\b|\bwinning\b|\bbuzzer|\bdoubl[ée]|\btripl[ée]|hat[- ]?trick/i;
+const MOTS_EXCLUS = /r[ée]action|supporters?|\bfans?\b|tirages? au sort|d[ée]brief|full game|full match|match complet|\bpes ?\d|watch ?along|\blive\b|en direct|podcast|preview|avant-match|pronostic|prediction|simulation|fifa ?\d|e-?football|\bpes ?20|ea ?fc|conf[ée]rence de presse|press conference|interview|fan ?cam|rumou?rs?|mercato|debate|débat/i;
+
+// Médias reconnus, lisibles en France
+const CHAINES_SURES = new Set(
+  ["CANAL+ Sport", "CANAL+ Foot", "beIN SPORTS France", "NBA Extra - beIN SPORTS France", "L'Équipe", "RMC Sport", "DAZN France", "DAZN FR", "France TV Sport", "francetv sport", "Eurosport France", "Ligue 1 McDonald's", "TNT Rugby", "Premier League", "UEFA", "FIS Alpine", "UFC", "FORMULA 1", "Roland-Garros", "franceinfo", "FRANCE 24", "Le Monde", "AFP", "BFMTV", "TF1 INFO", "LCI", "euronews (en français)", "Le Parisien", "Brut", "HugoDécrypte - Actus du jour", "ARTE", "Public Sénat", "LCP - Assemblée nationale"].map(normaliser)
+);
+
+/** Texte sans accents, ponctuation ni majuscules, entouré d'espaces pour comparer des mots entiers */
+function normaliser(texte) {
+  return ` ${String(texte ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()} `;
+}
+
+/** Noms à chercher, donnés par Claude : [["manchester city", "man city"], ["everton"], …] ([] si absents ou mal formés) */
+export function nomsRecherches(actu) {
+  const noms = actu.recherche_video?.noms;
+  if (!Array.isArray(noms)) return [];
+  return noms
+    .filter((n) => typeof n === "string")
+    .slice(0, 5)
+    .map((n) => n.slice(0, 120).split("|").map((x) => x.trim()).filter((x) => normaliser(x).trim()))
+    .filter((n) => n.length > 0);
+}
+
+const cite = (texte, variantes) => variantes.some((v) => texte.includes(normaliser(v)));
+
+/** Chaîne du club lui-même (« Arsenal », « Everton Football Club »), mais pas « Arsenal Fan TV » */
+export function chaineOfficielle(chaine, noms) {
+  const c = normaliser(chaine);
+  if (CHAINES_SURES.has(c)) return true;
+  const sansFc = c.replace(/ (fc|afc|cf|football club|officiel|official)(?= )/g, "");
+  return noms.flat().some((v) => normaliser(v) === sansFc || normaliser(v) === c);
+}
+
+/** 0 = résumé, 1 = but, belle action ou sujet d'un diffuseur reconnu, 2 = ni l'un ni l'autre */
+export const rangVideo = (titre, chaine = "") => (MOTS_RESUME.test(titre) ? 0 : MOTS_ACTION.test(titre) || CHAINES_SURES.has(normaliser(chaine)) ? 1 : 2);
+
+// Commentaires dans une langue que le lecteur ne suit pas : en dernier recours seulement (français et anglais d'abord)
+const AUTRE_LANGUE = /deutsch|\bbrasil\b|melhores momentos|espa[ñn]ol|resumen|[\u0400-\u04ff\u0600-\u06ff\u3040-\u9fff]/i;
 
 /** La vidéo est-elle pertinente pour cette actu ? (fonction pure) → null si oui, sinon la raison du refus */
 export function refusPertinence(info, actu, maintenant = new Date()) {
   const titre = info.titre || "";
   if (!titre) return "titre de la vidéo inconnu";
-  // Le titre de la vidéo doit reprendre le sujet : mots du titre de l'actu, ou au moins 2 mots de son texte (équipes, joueurs…)
-  if (correspondance(actu.title, titre, `${actu.summary ?? ""} ${actu.details ?? ""}`, 2) < 0) return `ne parle pas de ce sujet (« ${titre.slice(0, 60)} »)`;
-  if (MOTS_EXCLUS.test(titre)) return `pas un résumé (« ${titre.slice(0, 60)} »)`;
   const sport = actu.category === "sport";
-  if (sport && !MOTS_RESUME.test(titre)) return `pas un résumé de match (« ${titre.slice(0, 60)} »)`;
+  const noms = nomsRecherches(actu);
+  const rang = rangVideo(titre, info.chaine);
+  const extrait = `« ${titre.slice(0, 60)} »`;
+  if (noms.length >= 2) {
+    // Les deux noms principaux (les deux équipes) doivent être cités par le titre ou la chaîne ;
+    // pour un but ou une action, une équipe + un joueur suffisent.
+    const texte = normaliser(`${titre} ${info.chaine ?? ""}`).replace(/ +/g, " ");
+    const affiche = cite(texte, noms[0]) && cite(texte, noms[1]);
+    const action = sport && rang === 1 && noms.filter((n) => cite(texte, n)).length >= 2;
+    if (!affiche && !action) return `ne parle pas de ce sujet (${extrait})`;
+  } else if (correspondance(actu.title, titre, `${actu.summary ?? ""} ${actu.details ?? ""}`, 2) < 0) {
+    // Sans noms précis : mots du titre de l'actu, ou au moins 2 mots de son texte (équipes, joueurs…)
+    return `ne parle pas de ce sujet (${extrait})`;
+  }
+  const officielle = chaineOfficielle(info.chaine, noms);
+  // « Full Game Highlights » est un vrai résumé : ce sont les matchs entiers qu'on refuse
+  if (MOTS_EXCLUS.test(titre.replace(/full (?:game|match) highlights|temps forts du match complet/gi, ""))) return `pas un résumé (${extrait})`;
+  if (sport && rang === 2) return `ni résumé ni action de match (${extrait})`;
   if (typeof info.duree === "number" && info.duree > (sport ? DUREE_MAX_RESUME : DUREE_MAX)) return `trop longue (${Math.round(info.duree / 60)} min)`;
   if (!(info.publiee instanceof Date) || Number.isNaN(info.publiee.getTime())) return "date de publication inconnue";
   if (maintenant - info.publiee > AGE_MAX_JOURS * 86_400_000) return `trop ancienne (${info.publiee.toISOString().slice(0, 10)})`;
-  const min = sport ? VUES_MIN_SPORT : VUES_MIN_AUTRES;
+  const min = officielle ? VUES_MIN_OFFICIELLE : sport ? VUES_MIN_SPORT : VUES_MIN_AUTRES;
   if (typeof info.vues !== "number") return "nombre de vues inconnu";
   if (info.vues < min) return `pas assez vue (${info.vues} vues, minimum ${min})`;
   return null;
@@ -119,7 +174,12 @@ async function pageYoutube(id, lireUrl) {
   return refusRobot(extrait) ? html : extrait;
 }
 
-export async function verifierVideo(adresse, { lireUrl = lire } = {}) {
+/**
+ * connue : ce que la recherche YouTube a déjà appris de la vidéo (durée, vues, date) et si la chaîne est sûre.
+ * Si YouTube refuse sa page au robot, une chaîne sûre est acceptée sur ces informations ; les autres sont écartées,
+ * car on ne pourrait pas savoir si elles sont bloquées en France.
+ */
+export async function verifierVideo(adresse, { lireUrl = lire, connue = null } = {}) {
   const v = identifier(adresse);
   if (!v) return { garder: false, raison: "adresse de vidéo invalide" };
   try {
@@ -130,6 +190,9 @@ export async function verifierVideo(adresse, { lireUrl = lire } = {}) {
       if (!o.ok) return { garder: false, raison: "vidéo YouTube non vérifiable" };
       const oe = await o.json();
       const html = await pageYoutube(v.id, lireUrl);
+      if (refusRobot(html) && connue?.sure) {
+        return { garder: true, raison: `${connue.duree ?? "?"} s, page non lue`, info: { titre: String(oe.title || ""), chaine: oe.author_name || connue.chaine, vues: connue.vues, publiee: connue.publiee, duree: connue.duree } };
+      }
       if (!html) return { garder: false, raison: "page YouTube illisible" };
       const blocage = bloqueeHorsYoutube(html);
       if (blocage) return { garder: false, raison: blocage };
@@ -167,41 +230,95 @@ export async function verifierVideo(adresse, { lireUrl = lire } = {}) {
   }
 }
 
-export const MAX_CANDIDATES = 5;
+export const MAX_CANDIDATES = 5; // proposées par Claude
+export const MAX_TROUVEES = 8; // trouvées par la recherche YouTube, par actu
+
+/** Recherches YouTube à lancer pour une actu (fonction pure) */
+export function requetes(actu) {
+  const noms = nomsRecherches(actu).map((n) => n[0]);
+  if (actu.category !== "sport") return noms.length >= 2 ? [noms.slice(0, 3).join(" ")] : [];
+  if (noms.length < 2) {
+    const sujet = actu.title.replace(/^[^:]{0,40}:\s*/, "").replace(/\([^)]*\)/g, "");
+    return [`${sujet} résumé`, `${sujet} highlights`];
+  }
+  const affiche = `${noms[0]} ${noms[1]}`;
+  return [affiche, `${affiche} highlights`, `${affiche} résumé`, ...noms.slice(2, 4).map((joueur) => `${joueur} ${affiche}`)];
+}
+
+/** Ordre de préférence : français ou anglais, résumé avant action, chaîne officielle, vidéo courte, puis la plus vue */
+function comparer(noms) {
+  const cle = (i) => [AUTRE_LANGUE.test(`${i.titre} ${i.chaine ?? ""}`) ? 1 : 0, rangVideo(i.titre, i.chaine), chaineOfficielle(i.chaine, noms) ? 0 : 1, typeof i.duree === "number" && i.duree <= DUREE_MAX ? 0 : 1, -(i.vues ?? 0)];
+  return (a, b) => {
+    const [x, y] = [cle(a), cle(b)];
+    const n = x.findIndex((v, i) => v !== y[i]);
+    return n < 0 ? 0 : x[n] - y[n];
+  };
+}
+
+/** Titre affiché sous la vidéo. Pour un résumé trouvé par nous : « Résumé : Everton - Manchester City » */
+function titreAffiche(choix, actu) {
+  const claude = typeof choix.c.title === "string" ? choix.c.title.trim() : "";
+  const noms = nomsRecherches(actu);
+  const auto = actu.category === "sport" && noms.length >= 2 && rangVideo(choix.info.titre) === 0 ? `Résumé : ${noms[0][0]} - ${noms[1][0]}` : choix.info.titre;
+  return ((claude.length >= 2 ? claude : auto) || "Vidéo").slice(0, 140);
+}
+
+async function choisirVideo(actu, { maintenant, lireUrl }) {
+  const noms = nomsRecherches(actu);
+  const proposees = [actu.video, ...(Array.isArray(actu.videos) ? actu.videos : [])].filter((v) => v && typeof v.url === "string").slice(0, MAX_CANDIDATES);
+
+  // Recherche directe sur YouTube, puis premier tri sur les informations déjà connues
+  const resultats = (await Promise.all(requetes(actu).map((q) => chercherYoutube(q, { lireUrl, maintenant })))).flat();
+  const trouvees = resultats
+    .filter((t) => refusPertinence(t, actu, maintenant) === null)
+    // Hors sport, seulement les médias reconnus : on ne met pas une chaîne inconnue sur un sujet d'actualité
+    .filter((t) => actu.category === "sport" || chaineOfficielle(t.chaine, noms))
+    .sort(comparer(noms));
+
+  const vues = new Set();
+  const cle = (url) => identifier(url)?.id ?? url;
+  const uniques = (liste) => liste.filter((c) => !vues.has(cle(c.url)) && vues.add(cle(c.url)));
+  const candidates = [
+    ...uniques(proposees),
+    ...uniques(trouvees).slice(0, MAX_TROUVEES).map((t) => ({ url: t.url, connue: { ...t, sure: chaineOfficielle(t.chaine, noms) } })),
+  ];
+  if (candidates.length === 0) return resultats.length || requetes(actu).length ? { id: actu.id, garder: false, raison: `rien de pertinent parmi ${resultats.length} résultats YouTube` } : null;
+
+  const testees = await Promise.all(
+    candidates.map(async (c) => {
+      const t = await verifierVideo(c.url, { lireUrl, connue: c.connue });
+      if (!t.garder) return { ...t, c };
+      const refus = refusPertinence(t.info, actu, maintenant);
+      return refus ? { garder: false, raison: refus, c } : { ...t, c };
+    })
+  );
+  const ordre = comparer(noms);
+  const bonnes = testees.filter((t) => t.garder).sort((a, b) => ordre(a.info, b.info));
+  if (bonnes.length === 0) return { id: actu.id, garder: false, raison: testees.map((t) => t.raison).join(" ; ") };
+  const choix = bonnes[0];
+  return {
+    id: actu.id,
+    garder: true,
+    video: { url: choix.c.url, title: titreAffiche(choix, actu) },
+    raison: `« ${choix.info.titre.slice(0, 60)} » — ${choix.info.chaine}, ${choix.info.vues ?? "?"} vues, ${choix.raison} (${bonnes.length}/${candidates.length} candidates valables)`,
+  };
+}
 
 /**
- * Pour chaque actu : teste toutes les vidéos candidates proposées par Claude (champ "video" et liste "videos"),
- * garde celles qui sont lisibles ET pertinentes, et choisit la PLUS VUE (en général le résumé officiel).
- * Aucune ne convient → pas de vidéo. La liste "videos" n'est jamais publiée.
+ * Pour chaque actu : réunit les vidéos proposées par Claude et celles trouvées sur YouTube, garde celles qui sont
+ * lisibles ET pertinentes, et choisit la meilleure (voir comparer). Aucune ne convient → pas de vidéo.
+ * Les indications "videos" et "recherche_video" ne sont jamais publiées.
  */
-export async function verifierVideos(edition, { maintenant = new Date(), ...options } = {}) {
+export async function verifierVideos(edition, { maintenant = new Date(), lireUrl = lire } = {}) {
   const actus = [...edition.items, ...(edition.reserve ?? [])];
   const bilan = await Promise.all(
     actus.map(async (actu) => {
-      const vues = new Set();
-      const candidates = [actu.video, ...(Array.isArray(actu.videos) ? actu.videos : [])]
-        .filter((v) => v && typeof v.url === "string" && !vues.has(v.url) && vues.add(v.url))
-        .slice(0, MAX_CANDIDATES);
+      const choix = await choisirVideo(actu, { maintenant, lireUrl });
       delete actu.video;
       delete actu.videos;
-      if (candidates.length === 0) return null;
-      const testees = await Promise.all(
-        candidates.map(async (c) => {
-          const t = await verifierVideo(c.url, options);
-          if (!t.garder) return { ...t, c };
-          const refus = refusPertinence(t.info, actu, maintenant);
-          return refus ? { garder: false, raison: refus, c } : { ...t, c };
-        })
-      );
-      // Priorité aux résumés courts (4 min 30 max), puis au plus vu
-      const court = (t) => (typeof t.info.duree === "number" && t.info.duree <= DUREE_MAX ? 0 : 1);
-      const bonnes = testees.filter((t) => t.garder).sort((a, b) => court(a) - court(b) || (b.info.vues ?? 0) - (a.info.vues ?? 0));
-      if (bonnes.length === 0) return { id: actu.id, garder: false, raison: testees.map((t) => t.raison).join(" ; ") };
-      const choix = bonnes[0];
-      // Titre affiché : la description en français de Claude si elle existe, sinon le titre réel de la vidéo
-      const titreClaude = typeof choix.c.title === "string" ? choix.c.title.trim() : "";
-      actu.video = { url: choix.c.url, title: (titreClaude.length >= 2 ? titreClaude : choix.info.titre || "Vidéo").slice(0, 140) };
-      return { id: actu.id, garder: true, raison: `« ${choix.info.titre.slice(0, 60)} » — ${choix.info.chaine}, ${choix.info.vues ?? "?"} vues, ${choix.raison} (${bonnes.length}/${candidates.length} candidates valables)` };
+      delete actu.recherche_video;
+      if (choix?.video) actu.video = choix.video;
+      return choix;
     })
   );
   return bilan.filter(Boolean);

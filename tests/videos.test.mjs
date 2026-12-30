@@ -37,7 +37,7 @@ test("sport : refusé si pas un résumé, autre match, trop ancien ou pas assez 
   assert.match(refusPertinence(info({ titre: "Newcastle vs Man City LIVE watchalong" }), actuSport, MAINTENANT), /pas un résumé/);
   assert.match(refusPertinence(info({ titre: "Hull City 1-1 Liverpool | CONTROVERSY" }), actuSport, MAINTENANT), /ne parle pas/);
   assert.match(refusPertinence(info({ titre: "Newcastle Manchester City : la conférence de presse" }), actuSport, MAINTENANT), /pas un résumé/);
-  assert.match(refusPertinence(info({ titre: "Newcastle Manchester City 2-1, les buteurs" }), actuSport, MAINTENANT), /pas un résumé de match/);
+  assert.match(refusPertinence(info({ titre: "Newcastle Manchester City 2-1, les buteurs" }), actuSport, MAINTENANT), /ni résumé ni action/);
   assert.match(refusPertinence(info({ publiee: new Date("2025-12-26T18:00:00Z") }), actuSport, MAINTENANT), /trop ancienne/);
   assert.match(refusPertinence(info({ vues: VUES_MIN_SPORT - 1 }), actuSport, MAINTENANT), /pas assez vue/);
   assert.match(refusPertinence(info({ vues: null }), actuSport, MAINTENANT), /vues inconnu/);
@@ -139,4 +139,78 @@ test("YouTube refuse le robot (connexion requise) : la vérification passe par l
   assert.equal(t.info.vues, 52000);
   assert.equal(t.info.duree, 190);
   assert.ok(vus.some((u) => u === `${RELAIS_YOUTUBE}?id=abcdefghijk`));
+});
+
+// ---------- Recherche directe sur YouTube ----------
+const JOUR = new Date("2026-12-30T07:00:00Z");
+const actuMatch = () => ({
+  id: "m",
+  category: "sport",
+  title: "Premier League : Manchester City tenu en échec à Everton (0-0)",
+  recherche_video: { noms: ["Everton", "Manchester City|Man City", "Rulli"] },
+});
+const v = (o) => ({ titre: "Everton 0-0 Man City | Highlights", chaine: "Man City", vues: 5000, publiee: new Date("2026-12-29T23:00:00Z"), duree: 137, ...o });
+
+test("page de résultats YouTube : identifiant, titre, chaîne, durée, vues, date", async () => {
+  const { lireResultats, dateRelative, dureeTexte } = await import("../scripts/youtube-recherche.mjs");
+  const donnees = { a: [{ videoRenderer: { videoId: "abcdefghijk", title: { runs: [{ text: "Résumé" }] }, ownerText: { runs: [{ text: "Man City" }] }, lengthText: { simpleText: "2:17" }, viewCountText: { simpleText: "258\u202f974 vues" }, publishedTimeText: { simpleText: "il y a 12 h" } } }] };
+  const [r] = lireResultats(`<script>var ytInitialData = ${JSON.stringify(donnees)};</script>`, JOUR);
+  assert.deepEqual(r, { url: "https://www.youtube.com/watch?v=abcdefghijk", titre: "Résumé", chaine: "Man City", duree: 137, vues: 258974, publiee: new Date("2026-12-29T19:00:00Z") });
+  assert.deepEqual(lireResultats("<html>page inattendue</html>"), []);
+  assert.equal(dateRelative("il y a 2 semaines", JOUR), null);
+  assert.equal(dateRelative("il y a 3 ans", JOUR), null);
+  assert.equal(dateRelative("il y a 2 j", JOUR).toISOString(), "2026-12-28T07:00:00.000Z");
+  assert.equal(dureeTexte("1:02:03"), 3723);
+});
+
+test("avec les noms : les deux équipes sont exigées, une belle action suffit à défaut de résumé", () => {
+  const refus = (o) => refusPertinence(v(o), actuMatch(), JOUR);
+  assert.equal(refus({}), null);
+  assert.match(refus({ titre: "HIGHLIGHTS | Newcastle 1-2 Man City" }), /ne parle pas/);
+  assert.equal(refus({ titre: "Le double arrêt de Rulli avec Manchester City", chaine: "CANAL+ Sport" }), null);
+  assert.match(refus({ titre: "Everton vs Man City HIGHLIGHTS eFootball PES 21", vues: 90000 }), /pas un résumé/);
+  assert.equal(refus({ titre: "Everton vs Man City Full Game Highlights", chaine: "Autre", vues: 90000 }), null);
+  assert.match(refus({ titre: "Everton vs Man City full match", chaine: "Autre", vues: 90000 }), /pas un résumé/);
+});
+
+test("chaîne officielle : peu de vues suffisent ; une chaîne de fans n'est pas officielle", async () => {
+  const { chaineOfficielle } = await import("../scripts/videos.mjs");
+  assert.equal(chaineOfficielle("Everton Football Club", [["Everton"]]), true);
+  assert.equal(chaineOfficielle("Everton Fan TV", [["Everton"]]), false);
+  assert.match(refusPertinence(v({ chaine: "Inconnue" }), actuMatch(), JOUR), /pas assez vue/);
+});
+
+const pageResultats = (videos) =>
+  `<script>var ytInitialData = ${JSON.stringify({ r: videos.map(([id, titre, chaine, vues]) => ({ videoRenderer: { videoId: id, title: { simpleText: titre }, ownerText: { simpleText: chaine }, lengthText: { simpleText: "2:17" }, viewCountText: { simpleText: `${vues} vues` }, publishedTimeText: { simpleText: "il y a 9 h" } } })) })};</script>`;
+const youtube = (videos, page) => async (u) => {
+  if (u.includes("/results?")) return reponse(200, pageResultats(videos));
+  const trouvee = videos.find(([id]) => u.includes(id));
+  if (u.includes("oembed")) return reponse(200, JSON.stringify({ title: trouvee[1], author_name: trouvee[2] }));
+  return reponse(200, page);
+};
+
+test("trouve seul le résumé officiel, sans candidate de Claude, et ne publie pas les indications", async () => {
+  const videos = [
+    ["action00001", "Everton Man City : le double arrêt de Rulli", "CANAL+ Sport", 140000],
+    ["autre000001", "Everton vs Man City highlights", "Inconnue", 900000],
+    ["officiel001", "Everton 0-0 Man City | Highlights", "Man City", 5000],
+  ];
+  const page = pageYoutube({ date: "2026-12-29T23:00:00Z", extra: ',"playabilityStatus":{"status":"OK"}' });
+  const edition = { items: [actuMatch()] };
+  await verifierVideos(edition, { lireUrl: youtube(videos, page), maintenant: JOUR });
+  assert.deepEqual(edition.items[0].video, { url: "https://www.youtube.com/watch?v=officiel001", title: "Résumé : Everton - Manchester City" });
+  assert.equal(edition.items[0].recherche_video, undefined);
+
+  const sansResume = { items: [actuMatch()] };
+  await verifierVideos(sansResume, { lireUrl: youtube(videos.slice(0, 1), page), maintenant: JOUR });
+  assert.equal(sansResume.items[0].video.url, "https://www.youtube.com/watch?v=action00001");
+});
+
+test("YouTube et le relais refusent la page : seules les chaînes sûres sont acceptées", async () => {
+  const bloque = '{"playabilityStatus":{"status":"LOGIN_REQUIRED"}}';
+  for (const [chaine, attendu] of [["Man City", true], ["Inconnue", false]]) {
+    const edition = { items: [actuMatch()] };
+    await verifierVideos(edition, { lireUrl: youtube([["video000001", "Everton 0-0 Man City | Highlights", chaine, 50000]], bloque), maintenant: JOUR });
+    assert.equal(Boolean(edition.items[0].video), attendu, chaine);
+  }
 });

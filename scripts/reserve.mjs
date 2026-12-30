@@ -10,7 +10,7 @@ import { validateEdition, NB_MAX_RESERVE } from "./validate.mjs";
 import { isoParis } from "./prompt.mjs";
 
 const actusDe = (edition) => [...edition.items, ...(edition.reserve ?? [])];
-const PISTES = ["videos", "illustration"]; // indications retirées plus tard par images.mjs et videos.mjs
+const PISTES = ["videos", "recherche_video", "illustration"]; // indications retirées plus tard par images.mjs et videos.mjs
 
 /** Nombre d'actus à ajouter pour avoir une réserve complète */
 export const manque = (edition) => Math.max(0, NB_MAX_RESERVE - (edition.reserve?.length ?? 0));
