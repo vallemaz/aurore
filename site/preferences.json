@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T17:57:10.075Z",
+  "updatedAt": "2026-12-30T14:51:08.465Z",
   "themes": [
     "psg",
     "foot-europeen",
@@ -11,6 +11,9 @@
     "sciences"
   ],
   "custom": [
-    "Tout sport"
+    "Tout sport",
+    "Gastronomie",
+    "Vélo",
+    "Course à pied"
   ]
 }
