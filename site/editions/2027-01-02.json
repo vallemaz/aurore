@@ -1,96 +1,49 @@
 {
   "version": 1,
   "date": "2027-01-02",
-  "generatedAt": "2027-01-02T08:50:51+01:00",
+  "generatedAt": "2027-01-02T11:44:05+01:00",
   "items": [
     {
       "id": "iran-nouvelle-serie-frappes-americano-israeliennes",
       "rank": 1,
       "category": "international",
       "title": "Les États-Unis et Israël frappent à nouveau l'Iran, Téhéran riposte contre Israël et plusieurs pays du Golfe",
-      "summary": "Les États-Unis et Israël ont lancé dans la nuit une nouvelle série de bombardements massifs contre l'Iran, visant des dirigeants et des sites stratégiques. Téhéran affirme avoir riposté avec des missiles et des drones contre Israël, le Koweït, le Qatar, l'Arabie saoudite et les Émirats.",
-      "details": "Dans la nuit de vendredi à samedi, les États-Unis et Israël ont lancé une nouvelle série de bombardements contre l'Iran. L'armée israélienne affirme avoir frappé « des centaines » de sites dans le cadre d'une opération conjointe baptisée « Alliance véritable ». Selon Israël, les cibles comprenaient des commandants militaires, des sites de lancement de missiles et des défenses aériennes ; un responsable israélien a assuré que l'objectif n'était pas un changement de régime.\n\nDonald Trump a revendiqué une attaque « rarement vue dans l'ère militaire moderne » et affirmé au New York Times avoir visé le Guide suprême Mojtaba Khamenei et le chef des Gardiens de la Révolution, sans pouvoir dire s'ils sont morts. Il invoque « le comportement toujours plus insolent de l'Iran » et l'accuse de préparer des complots et des assassinats aux États-Unis. Il affirme que les frappes vont durer longtemps. Selon la télévision d'État iranienne, le site nucléaire de Fordo a été touché, sans risque radiologique signalé, et l'ancien négociateur nucléaire Saïd Jalili a été tué. Washington dit avoir employé une bombe GBU-43 contre une île iranienne.\n\nBilans rapportés par les médias, non vérifiés de façon indépendante : quatre morts à Bandar Abbas et au moins huit morts et 68 blessés à Mashhad selon la télévision d'État iranienne ; une personne tuée à Dubaï par des débris d'un missile intercepté ; dix morts parmi les Hashd al-Chaabi en Irak selon ces derniers, plus trois morts à Karbala ; deux blessés à Jérusalem. Des diplomates occidentaux indiquent à l'AFP que l'ambassade américaine à Riyad a été touchée par des drones.\n\nL'Iran a fermé son espace aérien, mis ses hôpitaux en alerte et subi une coupure quasi nationale d'internet selon Netblocks. Il affirme avoir frappé Israël, le Koweït, le Qatar, l'Arabie saoudite et les Émirats arabes unis, et a demandé une réunion d'urgence du Conseil de sécurité de l'ONU. L'Arabie saoudite appelle à la désescalade. Israël a suspendu tous ses vols, l'Irak a fermé son espace aérien pour 24 heures et Swiss a suspendu ses vols vers Tel-Aviv et Beyrouth jusqu'au 4 janvier.\n\nContexte : la guerre a commencé le 28 février 2026. Ces frappes surviennent après plusieurs mois d'accalmie, à la veille de la prise de contrôle du Congrès américain par les démocrates, qui prévoient de déposer la semaine prochaine un texte pour mettre fin à la guerre. Au Liban, le président Joseph Aoun appelle à tenir le pays à l'écart du conflit, tandis qu'Israël menace de répondre « avec force » à toute attaque du Hezbollah.",
-      "publishedAt": "2027-01-02T07:22:00+01:00",
+      "summary": "L'opération israélo-américaine « Alliance véritable » a visé des centaines de sites iraniens depuis la nuit du 1er au 2 janvier. Au moins 25 morts en Iran, selon un bilan provisoire. Donald Trump dit avoir visé le guide suprême Mojtaba Khamenei, dont le sort reste inconnu.",
+      "details": "Les frappes conjointes israélo-américaines, baptisées « Alliance véritable », ont commencé vers 1 h 30 (heure locale) dans la nuit du 1er au 2 janvier, après quelques mois d'accalmie. L'armée israélienne affirme avoir frappé des « centaines » de sites ; selon le Croissant-Rouge, 27 des 31 provinces iraniennes ont été touchées. Le Centcom américain confirme des « opérations de combat de grande envergure » et dit avoir utilisé une bombe GBU-43 contre une île iranienne. Des explosions ont été signalées à Téhéran, Machhad et Ispahan ; selon l'Iran, le site nucléaire de Fordo figure parmi les cibles.\n\nBilans provisoires : au moins 25 morts et 80 blessés en Iran (13 morts dans la province de Fars, 8 à Machhad, 4 à Bandar Abbas), selon franceinfo avec l'AFP. La télévision d'État annonce la mort de Saïd Jalili, ancien négociateur nucléaire. En Irak, 13 personnes ont été tuées. À Dubaï, un ressortissant indien a été tué par des débris d'interception. En Israël, 108 personnes ont été légèrement blessées en se rendant aux abris, aucun blessé direct par un tir n'étant signalé.\n\nGuide suprême : Donald Trump affirme que les États-Unis ont visé Mojtaba Khamenei, sans pouvoir dire s'il est mort ; l'armée israélienne confirme l'avoir visé et suit les résultats. Selon i24NEWS, Trump estime à 50-70 % la probabilité que lui-même et le chef des Gardiens de la révolution, Ahmad Vahidi, aient été tués. Rien n'est confirmé officiellement.\n\nRiposte : l'Iran a tiré plus de trente missiles balistiques en au moins sept vagues contre Israël, ainsi que des missiles et drones vers le Koweït, le Qatar, l'Arabie saoudite, les Émirats, Bahreïn et Oman. L'Arabie saoudite dit avoir intercepté sept missiles, la Jordanie également sept. Téhéran a demandé une réunion d'urgence du Conseil de sécurité de l'ONU et menace de considérer comme « cible légitime » tout pétrolier ravitaillé dans le Golfe à partir de 14 h 30 (heure de Paris) samedi.\n\nConséquences immédiates : Air France suspend ses vols vers Dubaï, Tel-Aviv et Beyrouth jusqu'au 4 janvier inclus, et vers Riyad jusqu'au 28 février. L'Irak a fermé son espace aérien pour 24 heures, Israël a fermé le sien au trafic civil. Donald Trump prévient que la campagne va durer « longtemps » et que les négociations ne sont plus à l'ordre du jour.",
+      "publishedAt": "2027-01-02T11:23:00+01:00",
       "sensitive": true,
       "sources": [
         {
-          "name": "franceinfo (AFP)",
-          "url": "https://www.franceinfo.fr/monde/iran/guerre-entre-les-etats-unis-israel-et-l-iran/les-etats-unis-et-israel-ont-lance-des-bombardements-massifs-contre-l-iran-dans-la-nuit-teheran-riposte-contre-plusieurs-pays-du-golfe_8353241.html"
+          "name": "franceinfo",
+          "url": "https://www.franceinfo.fr/monde/iran/guerre-entre-les-etats-unis-israel-et-l-iran/des-centaines-de-sites-bombardes-le-guide-supreme-vise-ce-que-l-on-sait-des-frappes-massives-lancees-par-les-etats-unis-et-israel-contre-l-iran_8353334.html"
         },
         {
-          "name": "RTS",
-          "url": "https://www.rts.ch/info/dossiers/2026/guerre-au-moyen-orient/2027/article/iran-les-etats-unis-et-israel-reprennent-leurs-frappes-29464244.html"
+          "name": "i24NEWS",
+          "url": "https://www.i24news.tv/fr/actu/international/moyen-orient/artc-guerre-contre-l-iran-des-dizaines-de-missiles-tires-sur-israel-les-pays-du-golfe-egalement-vises"
         },
         {
-          "name": "France 24",
-          "url": "https://www.france24.com/fr/moyen-orient/20270102-%F0%9F%94%B4-en-direct-etats-unis-israel-frappent-nouveau-iran-donald-trump-eisenkot-hezbollah"
+          "name": "franceinfo (transport aérien)",
+          "url": "https://www.franceinfo.fr/monde/iran/guerre-entre-les-etats-unis-israel-et-l-iran/air-france-suspend-ses-vols-en-partance-et-a-destination-de-plusieurs-pays-du-moyen-orient_8353394.html"
         }
       ],
-      "context": "La guerre actuelle a débuté le 28 février 2026 par une opération coordonnée des États-Unis et d'Israël contre l'Iran, visant Téhéran et d'autres grandes villes. Selon plusieurs sources, elle a tué le Guide suprême Ali Khamenei. L'Assemblée des experts a ensuite désigné son fils, Mojtaba Khamenei, comme successeur, environ neuf jours après le début du conflit. Téhéran a répondu en bloquant le détroit d'Ormuz, par où transitait environ un cinquième du commerce mondial d'hydrocarbures avant la guerre, et des installations américaines du Golfe ont été touchées. Un protocole d'accord entre l'Iran et les États-Unis a été conclu en juin 2026, puis des échanges de frappes ont repris par intermittence ; l'Iran a averti qu'il ne se sentirait plus tenu par ce texte si Washington manquait à ses obligations. Ces nouvelles frappes surviennent après plusieurs mois d'accalmie relative. Précédent : en juin 2025, une guerre d'une douzaine de jours avait déjà opposé Israël et l'Iran, avec des frappes américaines sur des sites nucléaires dont Fordo.\n\nPersonnes et acteurs cités : Donald Trump, président des États-Unis ; Mojtaba Khamenei, Guide suprême, qui n'était pas apparu en public depuis le début de la guerre selon des sources de presse, Téhéran le disant sain et sauf ; les Gardiens de la Révolution, armée idéologique du régime ; Saïd Jalili, ancien négociateur nucléaire iranien, dont la mort est annoncée par la télévision d'État ; les Hashd al-Chaabi, coalition de groupes armés irakiens proches de l'Iran ; le Hezbollah libanais, que le président libanais Joseph Aoun veut tenir à l'écart. La bombe GBU-43, surnommée « mère de toutes les bombes », est l'une des plus puissantes munitions conventionnelles américaines. Les bilans humains cités ne sont pas vérifiés de façon indépendante.\n\nEnjeux : risque d'extension régionale, avec des frappes iraniennes revendiquées contre quatre pays du Golfe, partenaires ou hôtes de forces américaines ; sécurité du trafic aérien et énergétique ; incertitude sur le sort des dirigeants iraniens et sur l'état du programme nucléaire ; portée de la menace iranienne dont Trump fait état sur le sol américain, non détaillée dans les sources. Israël dit ne pas viser un changement de régime.\n\nLa suite : l'Iran a demandé une réunion d'urgence du Conseil de sécurité de l'ONU. Swiss a suspendu ses vols vers Tel-Aviv et Beyrouth jusqu'au 4 janvier et l'Irak a fermé son espace aérien 24 heures. Trump affirme que les frappes dureront longtemps. Aux États-Unis, les démocrates prennent le contrôle du Congrès et prévoient de déposer la semaine prochaine un texte visant à mettre fin à la guerre. Au Liban, Israël menace de répondre avec force à toute attaque du Hezbollah.",
+      "context": "Historique. Le contentieux entre l'Iran d'une part, Israël et les États-Unis de l'autre, porte depuis des années sur le programme nucléaire iranien et sur l'action régionale de Téhéran. En juin 2025, une guerre d'une douzaine de jours avait opposé Israël à l'Iran ; le 22 juin 2025, les États-Unis avaient frappé des sites nucléaires, dont Fordo. Selon les articles cités, la nouvelle opération israélo-américaine « Alliance véritable » a commencé vers 1 h 30 (heure locale) dans la nuit du 1er au 2 janvier 2027, après quelques mois d'accalmie.\n\nActeurs. Mojtaba Khamenei est désigné dans les sources comme guide suprême de l'Iran ; Donald Trump dit l'avoir visé, et l'armée israélienne confirme, mais son sort reste inconnu. Ahmad Vahidi est cité comme chef des Gardiens de la révolution. Saïd Jalili, ancien négociateur nucléaire, aurait été tué selon la télévision d'État. Le Centcom est le commandement militaire américain pour le Moyen-Orient. Le Croissant-Rouge indique que 27 des 31 provinces iraniennes ont été touchées. Les bilans provisoires font état d'au moins 25 morts en Iran, de 13 morts en Irak, d'un mort à Dubaï et de 108 blessés légers en Israël.\n\nEnjeux. L'Iran a tiré des missiles balistiques sur Israël et des missiles et drones vers le Koweït, le Qatar, l'Arabie saoudite, les Émirats, Bahreïn et Oman, ce qui élargit le conflit aux pays du Golfe. Téhéran menace de viser les pétroliers ravitaillés dans le Golfe à partir de 14 h 30 (heure de Paris) samedi, ce qui touche le trafic pétrolier. Le transport aérien est perturbé : Air France suspend ses vols vers Dubaï, Tel-Aviv et Beyrouth jusqu'au 4 janvier, et vers Riyad jusqu'au 28 février ; l'Irak et Israël ont fermé leur espace aérien.\n\nLa suite. Donald Trump annonce une campagne « longue » et écarte les négociations. L'Iran a demandé une réunion d'urgence du Conseil de sécurité de l'ONU. Le sort du guide suprême et de Vahidi n'est pas confirmé officiellement ; les bilans sont provisoires et susceptibles d'évoluer.",
       "image": {
-        "url": "https://www.franceinfo.fr/pictures/b3IX-tj-4De9oGD4L5LuaLV1Yn4/0x218:4200x2581/1500x843/2027/01/02/6b38974960634642627460.jpg",
-        "credit": "franceinfo (AFP)"
-      }
-    },
-    {
-      "id": "nba-spurs-wizards-huitieme-victoire",
-      "rank": 2,
-      "category": "sport",
-      "title": "NBA : les Spurs s'imposent 120-101 à Washington, 8e victoire de suite, Wembanyama finit à 24 points",
-      "summary": "San Antonio a battu les Wizards 120-101 et signe une huitième victoire consécutive (31-6, meilleur bilan NBA). Victor Wembanyama marque 24 points mais voit s'arrêter sa série de 19 matchs à 25 points ou plus.",
-      "details": "Vendredi, les San Antonio Spurs ont dominé les Washington Wizards 120-101. Victor Wembanyama a terminé avec 24 points, un total qui met fin à sa série de 19 matchs consécutifs à 25 points ou plus. Dylan Harper a compté 21 points, 12 passes et 9 rebonds, à un rebond du triple-double, et Ja'Kobi Gillespie a débuté son premier match comme titulaire en NBA en réussissant plusieurs tirs à trois points.\n\nSan Antonio menait 62-53 à la mi-temps, a compté jusqu'à 34 points d'avance et a infligé des séries de 16-0 de part et d'autre de la pause. Côté Washington, AJ Dybantsa a été le meilleur marqueur avec 23 points.\n\nLes Spurs améliorent leur bilan à 31 victoires pour 6 défaites, le meilleur de la ligue, et ont gagné 18 de leurs 20 matchs à l'extérieur cette saison.",
-      "publishedAt": "2027-01-02T03:04:00+01:00",
-      "sensitive": false,
-      "sources": [
-        {
-          "name": "France 24 (AFP)",
-          "url": "https://www.france24.com/en/live-news/20270102-spurs-win-eight-straight-as-wembanyama-scores-24"
-        },
-        {
-          "name": "Legion Report",
-          "url": "https://legionreport.com/spurs-vs-wizards-recap-january-1-2027/"
-        }
-      ],
-      "context": "Les San Antonio Spurs ont terminé la saison 2025-26 avec 62 victoires pour 20 défaites, deuxièmes de la conférence Ouest, et ont, selon les médias américains, atteint les Finales NBA, perdues face aux Knicks. Cette saison 2026-27 confirme leur progression : 31-6 au soir de cette victoire, meilleur bilan de la ligue, après un bilan de 25-6 relevé avant leur déplacement à Brooklyn le 23 décembre. Les Spurs ont gagné 18 de leurs 20 matchs à l'extérieur.\n\nVictor Wembanyama, pivot français né en 2004, choisi en première position de la draft 2023, est le leader de l'équipe ; il a été classé numéro 1 du top 100 des joueurs avant la saison et a prolongé son contrat à l'été 2026. Avant ce match, il avait enchaîné 19 rencontres à 25 points ou plus ; ses 24 points interrompent cette série. Dylan Harper, meneur choisi en 2025, s'est imposé comme un élément important de la rotation, et la répartition des rôles avec De'Aaron Fox et Stephon Castle fait l'objet de débats dans la presse. Ja'Kobi Gillespie, jeune joueur, a disputé ici son premier match comme titulaire. Les Wizards, en reconstruction, s'appuient sur AJ Dybantsa, leur meilleur marqueur de la soirée avec 23 points.\n\nEnjeux : la course au meilleur bilan de la conférence Ouest, avec l'avantage du terrain en playoffs, et la place de Wembanyama dans les discussions sur le titre de MVP et de meilleur défenseur. La suite : la saison régulière se poursuit jusqu'en avril 2027, suivie des playoffs. Les Spurs visent de prolonger leur série de victoires dans les prochains matchs.",
-      "image": {
-        "url": "https://v4.dailysportspage.com/cumulus/image/890553/600/400/",
-        "credit": "921theticket.com"
+        "url": "https://www.franceinfo.fr/pictures/MhZe8stc5CW2SwstHGjKmFZXfeU/0x313:6000x3688/1500x843/2027/01/02/6b38c51fd58b2176121554.jpg",
+        "credit": "franceinfo"
       },
       "video": {
-        "url": "https://www.youtube.com/watch?v=2GlqUj__spY",
-        "title": "Résumé : Spurs - Wizards"
+        "url": "https://www.youtube.com/watch?v=g8nHPs3brtI",
+        "title": "L’Iran riposte après une nouvelle offensive des États-Unis et d’Israël • FRANCE 24"
       }
     },
     {
-      "id": "sncf-tgv-inoui-hausse-tarifs-2027",
-      "rank": 3,
-      "category": "societe",
-      "title": "SNCF : les prix des TGV Inoui augmentent de 1,5 % en moyenne à partir d'aujourd'hui",
-      "summary": "La nouvelle grille tarifaire de la SNCF entre en vigueur ce samedi : hausse moyenne de 1,5 % pour les TGV Inoui, sans changement pour Ouigo ni pour les cartes d'abonnement et de réduction.",
-      "details": "La SNCF a annoncé mardi 29 décembre 2026 une nouvelle grille de prix pour 2027, applicable depuis le samedi 2 janvier. Les billets TGV Inoui augmentent d'environ 1,5 % en moyenne. Les prix de Ouigo et ceux des cartes d'abonnement et de réduction restent inchangés.\n\nLa SNCF souligne que cette hausse est inférieure à l'inflation pour la cinquième année consécutive. La tarification reste dynamique : plus un train est rempli, plus le billet est cher.\n\nExemples cités en 2de classe, sans réduction : la plupart des trajets depuis Paris vers les grandes villes démarrent entre 20 et 30 euros ; Lille-Paris à partir de 15 euros ; Lille-Bordeaux à partir de 46 euros ; Paris-Nice en Inoui jusqu'à 162 euros au maximum ; Paris-Rennes entre 20,50 et 104 euros en Inoui.",
-      "publishedAt": "2027-01-02T06:49:00+01:00",
-      "sensitive": false,
-      "sources": [
-        {
-          "name": "franceinfo",
-          "url": "https://www.franceinfo.fr/economie/transports/sncf/visualisez-les-nouveaux-tarifs-des-tgv-qui-entrent-en-vigueur-en-2027_8349848.html"
-        }
-      ],
-      "context": "Chaque début d'année, la SNCF publie une nouvelle grille de prix pour ses trains à grande vitesse. Pour 2027, annoncée le 29 décembre 2026 et applicable depuis le 2 janvier, la hausse moyenne est d'environ 1,5 % pour les TGV Inoui, tandis que les prix de Ouigo, la offre à bas coût de la SNCF, et ceux des cartes d'abonnement et de réduction ne changent pas. La SNCF indique que la hausse est inférieure à l'inflation pour la cinquième année consécutive.\n\nLa SNCF est l'opérateur ferroviaire historique français. Inoui est sa marque de TGV premium, Ouigo sa marque à petits prix. La tarification est dite dynamique (yield management) : les prix varient selon le remplissage du train et la date de réservation, si bien que la hausse moyenne annoncée ne reflète pas nécessairement la variation d'un billet donné. Exemples cités en 2de classe, sans réduction : Lille-Paris dès 15 euros, Lille-Bordeaux dès 46 euros, Paris-Nice jusqu'à 162 euros en Inoui, Paris-Rennes de 20,50 à 104 euros en Inoui.\n\nEnjeux : pouvoir d'achat des voyageurs, concurrence entre le TGV et les autres modes de transport, et équilibre économique de la SNCF, notamment face à l'arrivée de nouveaux opérateurs sur les lignes à grande vitesse. La suite : les prix peuvent évoluer selon le remplissage des trains, et les billets pour les prochains mois sont déjà en vente aux nouveaux tarifs.",
-      "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Place_Stanislas_et_ses_grilles_%C3%A0_Nancy.jpg/1280px-Place_Stanislas_et_ses_grilles_%C3%A0_Nancy.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-        "credit": "Wikipédia"
-      }
-    }
-  ],
-  "reserve": [
-    {
       "id": "tempete-eric-vigilance-rouge-levee-gironde-landes",
+      "rank": 2,
       "category": "societe",
       "title": "Tempête Éric : fin de l'alerte rouge en Gironde et dans les Landes, 13 départements en orange",
-      "summary": "Météo-France a levé samedi matin la vigilance rouge pluie-inondation en Gironde et dans les Landes. Treize départements restent en orange, la Corse passant en alerte à 10 h. La tempête a fait cinq blessés et privé 550 000 foyers d'électricité vendredi.",
-      "details": "Météo-France a levé à 8 h samedi la vigilance rouge pluie-inondation dans les Landes et en Gironde, qui passent en orange. Treize départements sont en vigilance orange, dont la Corse à partir de 10 h. Le Lot, la Corrèze et la Dordogne sont menacés par des crues. Plus de 1 000 pompiers restent mobilisés, surtout en Gironde, dans les Landes et dans les Alpes.\n\nDans le sud de la Gironde, Bordeaux compris, il est tombé 100 à 120 mm de pluie en 24 heures. À Latresne, environ 200 personnes ont été évacuées. La préfète indique que 300 personnes ont été mises en sécurité dans le département et que 47 routes ont été fermées. À Tignes, en Savoie, environ 70 cm de neige sont tombés dans la nuit.\n\nVendredi, la tempête a fait cinq blessés, dont deux graves : un homme de 55 ans tombé d'un toit dans la Manche et un homme touché par un arbre tombé sur sa caravane en Gironde. Enedis a compté environ 550 000 foyers privés d'électricité dans la journée. La SNCF a signalé 500 à 700 arbres sur les voies, et le trafic a été paralysé près de 36 heures en Bretagne, avec une reprise progressive.",
-      "publishedAt": "2027-01-02T08:09:00+01:00",
+      "summary": "La Gironde et les Landes repassent en vigilance jaune. Treize départements restent en orange, dont le Tarn et le Tarn-et-Garonne (crues), la Corse et plusieurs départements alpins (neige, verglas, avalanches). Plus de 1 000 pompiers restent mobilisés.",
+      "details": "Selon le point de Météo-France de 10 h, la tempête Éric se déplace vers l'est. La Gironde et les Landes, placées en vigilance rouge pour pluie-inondation, passent en jaune. Le Tarn et le Tarn-et-Garonne rejoignent la Corrèze, la Dordogne et le Lot en vigilance orange pour les crues, et les deux départements corses passent en orange.\n\nDans le sud-est, la Haute-Savoie, la Savoie, les Hautes-Alpes, l'Isère et les Alpes-de-Haute-Provence sont en orange pour neige-verglas et avalanches ; les Alpes-Maritimes le sont pour le risque d'avalanches.\n\nLe porte-parole de la Sécurité civile, le colonel Alexandre Jouassard, indique que plus de 1 000 sapeurs-pompiers sont encore mobilisés, surtout en Gironde et dans les Landes (inondations) et dans le massif alpin. En Savoie, dans la vallée de la Tarentaise, la circulation est très difficile et de nombreux véhicules sont immobilisés. Un bandeau de franceinfo fait état de 350 000 foyers privés d'électricité à 8 h selon Enedis.\n\nAvant l'épisode, Météo-France attendait de 70 à 100 mm de pluie, jusqu'à 120 mm localement, sur des sols déjà gorgés d'eau, et des rafales pouvant atteindre 130 km/h sur les côtes bretonnes et normandes.",
+      "publishedAt": "2027-01-02T10:24:00+01:00",
       "sensitive": true,
       "sources": [
         {
@@ -98,61 +51,225 @@
           "url": "https://www.franceinfo.fr/environnement/meteo/tempete-eric-la-corse-passe-en-vigilance-orange-pluie-inondation-comme-la-gironde-et-les-landes-dont-l-alerte-rouge-a-ete-levee_8353304.html"
         },
         {
-          "name": "ICI (France Bleu)",
-          "url": "https://www.ici.fr/infos/meteo/direct-tempete-eric-la-gironde-et-les-landes-en-vigilance-rouge-des-rafales-de-vent-a-plus-de-140-km-h-suivez-la-situation-8812219"
+          "name": "Europe 1",
+          "url": "https://www.europe1.fr/societe/tempete-eric-63-departements-en-vigilance-orange-pour-le-1er-janvier-1266514"
         }
       ],
-      "rank": 4,
-      "context": "La tempête Éric a touché la France le vendredi 1er janvier 2027, avec de fortes pluies et des rafales de vent dépassant 140 km/h par endroits. Météo-France avait placé la Gironde et les Landes en vigilance rouge pluie-inondation, le niveau le plus élevé de son échelle de vigilance à quatre couleurs, réservé aux phénomènes exceptionnels. Cette vigilance a été levée à 8 h samedi 2 janvier, les deux départements passant en orange. Treize départements sont en orange, la Corse à partir de 10 h.\n\nBilan rapporté : cinq blessés vendredi, dont deux graves (un homme de 55 ans tombé d'un toit dans la Manche, un homme touché par un arbre tombé sur sa caravane en Gironde) ; environ 550 000 foyers privés d'électricité selon Enedis ; 500 à 700 arbres sur les voies selon la SNCF, avec un trafic paralysé près de 36 heures en Bretagne. En Gironde, 100 à 120 mm de pluie en 24 heures dans le sud du département, Bordeaux compris ; environ 200 personnes évacuées à Latresne, 300 mises en sécurité dans le département selon la préfète, et 47 routes fermées. Environ 70 cm de neige sont tombés à Tignes, en Savoie. Plus de 1 000 pompiers restent mobilisés.\n\nEnjeux : risque de crues sur les bassins du Lot, de la Corrèze et de la Dordogne, rétablissement de l'électricité et du trafic ferroviaire, sécurité des habitants des zones inondables. La suite : Météo-France actualise ses bulletins de vigilance au moins deux fois par jour ; les niveaux pourront être relevés ou abaissés selon l'évolution des cours d'eau et des précipitations, notamment pour la Corse et les Alpes.",
+      "context": "Historique. La tempête Éric a touché la France autour du 1er janvier 2027. Avant l'épisode, Météo-France attendait 70 à 100 mm de pluie, jusqu'à 120 mm localement, sur des sols déjà gorgés d'eau, et des rafales jusqu'à 130 km/h sur les côtes bretonnes et normandes. Jusqu'à 63 départements ont été placés en vigilance orange pour le 1er janvier, selon Europe 1. La Gironde et les Landes avaient été placées en vigilance rouge pour pluie-inondation, le niveau le plus élevé de l'échelle de Météo-France (vert, jaune, orange, rouge).\n\nSituation au point de 10 h le 2 janvier. La tempête se déplace vers l'est. La Gironde et les Landes repassent en jaune. Treize départements restent en orange. Le Tarn et le Tarn-et-Garonne rejoignent la Corrèze, la Dordogne et le Lot pour les crues, et les deux départements corses passent en orange. Dans les Alpes, la Haute-Savoie, la Savoie, les Hautes-Alpes, l'Isère et les Alpes-de-Haute-Provence sont en orange pour neige-verglas et avalanches, et les Alpes-Maritimes pour les avalanches.\n\nActeurs. Météo-France émet la vigilance ; la Sécurité civile coordonne les secours, dont le porte-parole est le colonel Alexandre Jouassard. Enedis, gestionnaire du réseau électrique, a fait état de 350 000 foyers privés d'électricité à 8 h selon un bandeau de franceinfo.\n\nEnjeux. Les sols saturés aggravent le risque de crues, qui peuvent monter avec retard sur les bassins versants. En Tarentaise (Savoie), la circulation est très difficile et de nombreux véhicules sont immobilisés. Plus de 1 000 pompiers restent mobilisés, surtout en Gironde, dans les Landes et dans le massif alpin.\n\nLa suite. Les niveaux de vigilance sont réévalués plusieurs fois par jour par Météo-France ; le retour progressif à la normale dépendra de la décrue et du rétablissement de l'électricité.",
       "image": {
         "url": "https://www.franceinfo.fr/pictures/QqRdm7WXqMW6Z6zFoyvHjdubIe0/0x625:6000x4000/1500x843/2027/01/02/6b38a065ae3e1325268509.jpg",
         "credit": "franceinfo"
       }
     },
     {
-      "id": "cuba-drones-defensifs-site-bombarde-granma",
-      "category": "international",
-      "title": "Cuba reconnaît fabriquer des drones sur le site bombardé par les États-Unis",
-      "summary": "La direction de l'entreprise militaire Granma, à La Havane, a ouvert le site à la presse. Elle y reconnaît la fabrication de drones qu'elle dit défensifs. Washington affirme qu'il s'agissait d'armes offensives.",
-      "details": "Vendredi 1er janvier, Cuba a fait visiter à la presse le site de l'entreprise militaire industrielle Granma, dans le quartier Casablanca de La Havane. Les États-Unis l'ont bombardé lundi. Son directeur, le capitaine Lazaro Hernandez Gomez, a indiqué que 20 à 30 drones aériens étaient en cours de développement, ainsi qu'environ 50 drones navals. Il affirme : « Nous ne travaillons pas avec un armement offensif. » Selon Cuba, le site a reçu 16 bombes, qui ont détruit deux entrepôts et presque détruit deux autres.\n\nDonald Trump soutient que le régime y construisait et testait des drones d'attaque. Selon l'AFP, cette analyse est contestée par de nombreux experts. Une lettre au Congrès indique que le renseignement américain n'a signalé aucun danger direct pour les États-Unis. CNN et CBS rapportent que, selon la CIA, ces drones ne pouvaient pas atteindre le territoire américain.\n\nDonald Trump n'exclut pas de nouvelles attaques, et le Wall Street Journal affirme que Washington prépare des équipements pour une éventuelle seconde série de frappes. Le président cubain Miguel Díaz-Canel s'est dit jeudi convaincu qu'un dialogue « respectueux » avec les États-Unis est possible. Le gouvernement cubain a libéré deux des au moins sept opposants arrêtés après l'attaque.",
-      "publishedAt": "2027-01-01T17:56:00+01:00",
+      "id": "longwy-sapeur-pompier-mort-incendie-pharmacie",
+      "rank": 3,
+      "category": "societe",
+      "title": "Longwy : un sapeur-pompier professionnel meurt dans l'incendie d'une pharmacie, un collègue blessé",
+      "summary": "Un sapeur-pompier de 29 ans est mort cette nuit lors d'un incendie dans un immeuble de Longwy (Meurthe-et-Moselle). Son collègue, 28 ans, intoxiqué, est hospitalisé en Belgique et sa vie n'est pas en danger.",
+      "details": "Le feu s'est déclaré vers 1 h 20 dans une pharmacie située au rez-de-chaussée d'un immeuble mixte, avenue du Bivaque à Longwy. Il ne s'est pas propagé aux étages, mais a produit beaucoup de fumée. Une trentaine d'habitants ont été évacués, puis ont pu regagner leur logement vers 7 h 30.\n\nLe sapeur-pompier professionnel, 29 ans selon franceinfo et France 3 (France 3 l'identifie comme le sergent Bastien Baudesson de Chanville d'Arc), est mort malgré l'intervention rapide de ses collègues et du SAMU. Son collègue, 28 ans, grièvement intoxiqué, a été conduit à l'hôpital d'Arlon, en Belgique ; ses jours ne sont plus en danger.\n\nLe ministre de l'Intérieur, Laurent Nuñez, a annoncé le décès sur X. La préfecture indique qu'il « a perdu la vie alors qu'il accomplissait son devoir avec courage et abnégation ». Certains médias luxembourgeois évoquent un pompier de 25 ans ; les sources françaises citées ici indiquent 29 ans. Les causes de l'incendie ne sont pas précisées dans les articles consultés.",
+      "publishedAt": "2027-01-02T11:00:00+01:00",
       "sensitive": true,
       "sources": [
         {
           "name": "franceinfo",
-          "url": "https://www.franceinfo.fr/monde/cuba/frappes-americaines-sur-cuba/cuba-reconnait-la-fabrication-de-drones-defensifs-sur-les-installations-bombardees-par-les-etats-unis_8352701.html"
+          "url": "https://www.franceinfo.fr/faits-divers/un-sapeur-pompier-professionnel-est-mort-en-meurthe-et-moselle-lors-d-une-intervention-sur-un-incendie-a-longwy_8353391.html"
         },
         {
-          "name": "Boursorama (AFP)",
-          "url": "https://www.boursorama.com/actualite-economique/actualites/cuba-ouvre-les-portes-du-site-bombarde-appel-a-l-unite-21a7674525e332866e1933b9bae8d380"
+          "name": "France 3 Grand Est",
+          "url": "https://france3-regions.franceinfo.fr/grand-est/moselle/metz/en-intervention-dans-un-immeuble-en-feu-un-sapeur-pompier-decede-dans-le-violent-incendie-3474368.html"
         }
       ],
-      "rank": 5,
-      "context": "Le 28 décembre 2026, les États-Unis ont mené une frappe dite de précision sur un site de La Havane, dans le quartier de Casablanca, que Donald Trump a décrit comme un chantier naval et une installation militaire où le régime construisait et testait des drones d'attaque. Selon la presse, des F-35 y ont participé, et le secrétaire d'État Marco Rubio a présenté ce programme comme une menace pour la sécurité nationale américaine. Cette frappe suit des mois de tensions, dont un blocage pétrolier qui a contribué à une grave crise humanitaire sur l'île. Axios avait rapporté que Cuba avait acquis plus de 300 drones militaires auprès de la Russie et de l'Iran, un chiffre difficile à vérifier. Des analystes cités par la presse jugent les drones cubains potentiellement dangereux mais peu sophistiqués.\n\nActeurs : Miguel Díaz-Canel, président de Cuba, qui avait averti d'un « bain de sang » en cas d'attaque américaine puis s'est dit convaincu jeudi qu'un dialogue respectueux est possible ; l'entreprise militaire industrielle Granma, dirigée par le capitaine Lazaro Hernandez Gomez, qui affirme développer 20 à 30 drones aériens et environ 50 drones navals défensifs ; la CIA, dont l'analyse rapportée par CNN et CBS est que ces drones ne pouvaient pas atteindre le territoire américain.\n\nEnjeux : légalité et justification de l'usage de la force contre Cuba, relations entre Washington et La Havane, stabilité dans les Caraïbes, situation des opposants arrêtés après l'attaque (deux libérés sur au moins sept). La suite : Trump n'exclut pas de nouvelles frappes et le Wall Street Journal évoque des préparatifs pour une éventuelle seconde série ; d'autres déclarations de Trump rapportées par la presse indiquent qu'il ne prévoit pas de nouvelles frappes. Les sources divergent donc sur la suite.",
+      "context": "Les faits. Dans la nuit du 1er au 2 janvier 2027, vers 1 h 20, un incendie s'est déclaré dans une pharmacie au rez-de-chaussée d'un immeuble mixte, avenue du Bivaque à Longwy (Meurthe-et-Moselle). Le feu ne s'est pas propagé aux étages mais a dégagé beaucoup de fumée. Une trentaine d'habitants ont été évacués et ont pu regagner leur logement vers 7 h 30.\n\nLes personnes concernées. Un sapeur-pompier professionnel de 29 ans selon franceinfo et France 3 est mort malgré l'intervention rapide de ses collègues et du SAMU ; France 3 l'identifie comme le sergent Bastien Baudesson de Chanville d'Arc. Certains médias luxembourgeois évoquent un pompier de 25 ans, alors que les sources françaises indiquent 29 ans. Son collègue, 28 ans, grièvement intoxiqué, a été conduit à l'hôpital d'Arlon, en Belgique, et sa vie n'est plus en danger. Longwy est une ville proche des frontières belge et luxembourgeoise, ce qui explique l'hospitalisation en Belgique.\n\nRéactions. Le ministre de l'Intérieur, Laurent Nuñez, a annoncé le décès sur X. La préfecture indique que le pompier « a perdu la vie alors qu'il accomplissait son devoir avec courage et abnégation ».\n\nEnjeux. Le décès d'un sapeur-pompier en intervention est un événement rare et ravive les débats sur les risques du métier, notamment dans les feux produisant beaucoup de fumées toxiques.\n\nLa suite. Les articles consultés ne précisent pas les causes de l'incendie. On peut s'attendre à une enquête pour les déterminer, et à des hommages, sans que des dates aient été annoncées dans les sources.",
       "image": {
-        "url": "https://www.franceinfo.fr/pictures/zDlgee0VMtEdKl2pvh7vCM7bWSs/0x0:4267x2400/1500x843/2027/01/01/6b37da7a0fe3c679637504.jpg",
+        "url": "https://www.franceinfo.fr/pictures/CgqqZcodXiHrYJizwYY0i5urgf0/0x162:1600x1062/1500x843/2027/01/02/6b38cabe72bda276338280.jpg",
         "credit": "franceinfo"
       }
     },
     {
-      "id": "ligue-1-plus-dazn-hausse-tarifs-tva-20-pourcent",
-      "category": "economie",
-      "title": "TVA à 20 % : Ligue 1+ et DAZN augmentent leurs abonnements",
-      "summary": "Le doublement de la TVA sur les chaînes payantes, de 10 à 20 %, entre en vigueur le 1er janvier. Ligue 1+ et DAZN annoncent des hausses. DAZN a reconnu une erreur dans son premier e-mail et corrigé son tarif.",
-      "details": "La TVA sur les abonnements aux chaînes payantes passe de 10 % à 20 % depuis le 1er janvier. Le Parlement a adopté cette mesure le 18 décembre avec le budget 2027. Le 31 décembre, Ligue 1+ et DAZN ont écrit à leurs abonnés pour annoncer des hausses, qu'elles justifient par cette taxe.\n\nChez Ligue 1+, le Pass Ligue 1 avec engagement de 12 mois passe de 19,99 € à 21,80 € par mois. Sans engagement, il passe de 24,99 € à 27,26 €. Une offre demi-saison est proposée à 79 € jusqu'au 31 janvier.\n\nChez DAZN, l'e-mail initial annonçait 25,08 € par mois à partir du 1er février, contre 19,99 €, soit plus que la hausse de TVA. La plateforme a parlé d'une erreur et promis un e-mail correctif. Selon Foot01, elle a ensuite fixé le prix à 21,81 € à partir du 1er février. Ligue 1+ ne diffusera plus la Ligue 1 dès la saison prochaine, les droits ayant été attribués à BeIN Sports en décembre.",
-      "publishedAt": "2027-01-01T18:06:00+01:00",
+      "id": "remaniement-lecornu-repousse-fin-fevrier",
+      "rank": 4,
+      "category": "politique",
+      "title": "Gouvernement : un éventuel remaniement repoussé à la fin de la session parlementaire, fin février",
+      "summary": "Sébastien Lecornu, en accord avec Emmanuel Macron, ne libère pas tout de suite les ministres qui veulent se consacrer à la présidentielle. La ministre déléguée Sabrina Agresti-Roubache a démissionné.",
+      "details": "Selon franceinfo, le Premier ministre ne veut pas remanier avant la fin de la session parlementaire, le 28 février. Plusieurs textes doivent encore être votés : la loi logement, la loi « casseur-payeur » et la régulation des réseaux sociaux pour les adolescents, sujet cher au président.\n\nMatignon veut aussi éviter le départ de poids lourds très impliqués dans la campagne d'Édouard Philippe, notamment Gérald Darmanin et Maud Bregeon.\n\nLa ministre déléguée chargée de l'Enseignement, Sabrina Agresti-Roubache, a démissionné pour retrouver sa liberté de parole et mener d'autres projets professionnels. Son entourage évoque « un sujet RH d'une équipe en fin de course », sans message politique.\n\nLecornu veut laisser des projets de loi prêts à l'emploi à son successeur, notamment sur la sécurité civile, et se concentre sur les sujets régaliens sans s'engager derrière un candidat. Il présidera le 4 janvier une cellule interministérielle de crise sur la cybersécurité.",
+      "publishedAt": "2027-01-02T08:16:00+01:00",
       "sensitive": false,
       "sources": [
         {
           "name": "franceinfo",
-          "url": "https://www.franceinfo.fr/sports/apres-le-doublement-de-la-tva-sur-les-abonnements-aux-chaines-payantes-a-partir-du-1er-janvier-les-tarifs-de-ligue-1-et-dazn-revises-a-la-hausse_8352692.html"
+          "url": "https://www.franceinfo.fr/politique/gouvernement-de-sebastien-lecornu/pourquoi-un-eventuel-remaniement-du-gouvernement-attendra-la-fin-du-mois-de-fevrier_8353295.html"
         }
       ],
-      "rank": 6,
-      "context": "Le Parlement a adopté le 18 décembre 2026, avec le budget 2027, le passage de la TVA de 10 % à 20 % sur les abonnements aux chaînes payantes, en vigueur depuis le 1er janvier. Le 31 décembre, Ligue 1+ et DAZN ont annoncé des hausses à leurs abonnés en invoquant cette taxe.\n\nLigue 1+ est la plateforme de diffusion de la Ligue de football professionnel (LFP), lancée pour la saison 2025-26 après l'échec de l'accord avec DAZN et beIN Sports conclu en 2024. DAZN est un service de streaming sportif qui diffusait alors une partie de la Ligue 1. Les tarifs annoncés : Pass Ligue 1 avec engagement de 12 mois de 19,99 à 21,80 euros par mois ; sans engagement de 24,99 à 27,26 euros ; offre demi-saison à 79 euros jusqu'au 31 janvier. DAZN avait annoncé par erreur 25,08 euros par mois dès le 1er février, contre 19,99 euros, avant de corriger ; selon Foot01, le prix serait finalement de 21,81 euros.\n\nEnjeux : coût pour les abonnés, qui ont vu leur facture augmenter du fait d'une hausse fiscale, et équilibre économique des diffuseurs sportifs. Un calcul simple montre que passer de 10 % à 20 % de TVA majore le prix toutes taxes comprises d'environ 9 %, ce qui correspond à la hausse annoncée par Ligue 1+. La suite : les droits de la Ligue 1 ont été attribués à BeIN Sports en décembre, si bien que Ligue 1+ ne diffusera plus le championnat dès la saison prochaine ; l'offre de demi-saison court jusqu'au 31 janvier, et la hausse de DAZN s'applique à partir du 1er février.",
+      "context": "Contexte. Sébastien Lecornu est Premier ministre sous la présidence d'Emmanuel Macron, dont le mandat s'achève au printemps 2027 avec l'élection présidentielle, à laquelle il ne peut pas se représenter. Plusieurs ministres souhaitent se consacrer à la campagne. Selon franceinfo, Matignon, en accord avec l'Élysée, ne veut pas remanier avant la fin de la session parlementaire, le 28 février.\n\nRaisons avancées. Plusieurs textes doivent encore être votés : la loi logement, la loi « casseur-payeur » et la régulation des réseaux sociaux pour les adolescents, sujet cher au président. Matignon veut aussi éviter le départ de poids lourds très impliqués dans la campagne d'Édouard Philippe, notamment Gérald Darmanin et Maud Bregeon. Édouard Philippe, ancien Premier ministre, est candidat à la présidentielle.\n\nDémission. La ministre déléguée chargée de l'Enseignement, Sabrina Agresti-Roubache, a démissionné pour retrouver sa liberté de parole et mener d'autres projets professionnels ; son entourage évoque « un sujet RH d'une équipe en fin de course », sans message politique.\n\nEnjeux. Le calendrier conditionne la stabilité du gouvernement jusqu'à la présidentielle et la capacité à faire adopter les textes en cours. Lecornu veut laisser des projets de loi prêts à l'emploi à son successeur, notamment sur la sécurité civile, se concentre sur les sujets régaliens et ne s'engage derrière aucun candidat.\n\nLa suite. Le Premier ministre présidera le 4 janvier une cellule interministérielle de crise sur la cybersécurité. Un éventuel remaniement n'est envisagé qu'après le 28 février ; il reste conditionnel.",
       "image": {
-        "url": "https://www.franceinfo.fr/pictures/r_eRltwJ-Dvay_qdaju_7mXtZiE/0x122:3150x1893/1500x843/2026/10/08/6ac773bce2354394821580.jpg",
+        "url": "https://www.franceinfo.fr/pictures/J0gaD4zLOlNN4jBhhhka3Gfd5eE/0x428:8192x5036/1500x843/2027/01/02/6b389ade8c6c3531835403.jpg",
         "credit": "franceinfo"
+      }
+    },
+    {
+      "id": "nba-spurs-wizards-huitieme-victoire",
+      "rank": 5,
+      "category": "sport",
+      "title": "NBA : les Spurs s'imposent 120-101 à Washington, 8e victoire de suite, Wembanyama finit à 24 points",
+      "summary": "San Antonio (31-6) reste en tête de la NBA. Victor Wembanyama a mis 24 points, 10 rebonds, 2 contres et 2 interceptions en 28 minutes, ce qui met fin à sa série record de 19 matchs à 25 points ou plus.",
+      "details": "Les Spurs ont battu les Wizards 120-101 et enchaînent une huitième victoire consécutive. Ils affichent un bilan de 31 victoires pour 6 défaites, le meilleur de la ligue selon Eurosport.\n\nVictor Wembanyama a terminé avec 24 points, 10 rebonds, 2 contres et 2 interceptions en 28 minutes. Le coach Mitch Johnson l'a ménagé alors que le Français cherchait à prolonger sa série. La veille à Charlotte, il avait établi un record de franchise avec 19 matchs consécutifs à 25 points ou plus ; cette série s'arrête donc à 19.\n\nDylan Harper a apporté 21 points, 9 rebonds et 12 passes. Julian Champagnie et Stephon Castle ont été reposés.",
+      "publishedAt": "2027-01-02T09:02:00+01:00",
+      "sensitive": false,
+      "sources": [
+        {
+          "name": "Eurosport",
+          "url": "https://www.eurosport.fr/basketball/nba/2026-2027/nba-san-antonio-domine-washington-fin-de-serie-a-25-points-pour-victor-wembanyama_sto23368953/story.shtml"
+        }
+      ],
+      "context": "Historique. Victor Wembanyama, Français né en 2004, a été choisi en première position de la draft 2023 par les Spurs de San Antonio. Il a été élu meilleur débutant en 2024 et meilleur défenseur de la ligue en 2025. Les Spurs, cinq fois champions NBA, ont traversé plusieurs saisons de reconstruction avant de s'installer en tête de la ligue cette saison.\n\nLe match. Les Spurs ont battu les Wizards à Washington 120-101, leur huitième victoire consécutive, pour un bilan de 31 victoires et 6 défaites, le meilleur de la NBA selon Eurosport. Wembanyama a terminé avec 24 points, 10 rebonds, 2 contres et 2 interceptions en 28 minutes. Le coach Mitch Johnson l'a ménagé. La veille à Charlotte, il avait établi un record de franchise avec 19 matchs consécutifs à 25 points ou plus ; la série s'arrête donc à 19. Dylan Harper a livré 21 points, 9 rebonds et 12 passes. Julian Champagnie et Stephon Castle ont été reposés.\n\nPersonnes citées. Mitch Johnson est l'entraîneur de San Antonio. Dylan Harper est un jeune meneur, drafté en 2025 ; Stephon Castle, meilleur débutant 2025, est un autre joueur clé de l'effectif.\n\nEnjeux. Le bilan place San Antonio en favori de la saison régulière et nourrit les discussions sur les récompenses individuelles de Wembanyama. La gestion de la charge de travail des joueurs reste un enjeu à l'approche des play-offs.\n\nLa suite. Les Spurs poursuivent leur calendrier de saison régulière, qui mène aux play-offs au printemps ; Wembanyama pourra relancer une nouvelle série de matchs à 25 points ou plus. Les prochains adversaires ne sont pas précisés dans la source.",
+      "image": {
+        "url": "https://imgresizer.eurosport.com/unsafe/2400x1260/filters:format(jpeg):focal(197x66:199x64)/origin-imgresizer.eurosport.com/2026/11/16/image-a83bac87-4887-4825-bc17-14a8a2737aa2-85-2560-1440.jpeg",
+        "credit": "eurosport.fr"
+      },
+      "video": {
+        "url": "https://www.youtube.com/watch?v=2GlqUj__spY",
+        "title": "Résumé : Spurs - Wizards"
+      }
+    },
+    {
+      "id": "premier-league-leeds-everton-quatrieme-place",
+      "rank": 6,
+      "category": "sport",
+      "title": "Premier League : Leeds bat Everton 3-1 et prend provisoirement la 4e place",
+      "summary": "Leeds a marqué trois fois en première période (Okafor, Longstaff, Calvert-Lewin) et devance provisoirement Liverpool à la différence de buts. Liverpool reçoit Coventry ce samedi.",
+      "details": "Pour l'ouverture de la 19e journée, Leeds s'est imposé 3-1 face à Everton à Elland Road. Noah Okafor (9e), Sean Longstaff (24e) et Dominic Calvert-Lewin (45e) ont marqué avant la pause ; Carlos Alcaraz a réduit l'écart à la 80e minute.\n\nLeeds compte 33 points et prend la 4e place, place qualificative pour la Ligue des champions, devant Liverpool à la différence de buts (+15 contre +10). Liverpool peut la reprendre en battant Coventry à domicile samedi. Leeds est invaincu à domicile (6 victoires, 3 nuls) ; Everton, 14e, a perdu quatre de ses cinq derniers matchs.\n\nCalvert-Lewin, ancien d'Everton, a marqué son 12e but en 19 matchs de championnat. Il a dit après la rencontre que sa famille avait reçu des menaces de mort après avoir été la cible d'insultes liées à son départ d'Everton. L'entraîneur Daniel Farke a par ailleurs prolongé son contrat jusqu'en 2029.",
+      "publishedAt": "2027-01-01T23:16:00+01:00",
+      "sensitive": false,
+      "sources": [
+        {
+          "name": "Eurosport",
+          "url": "https://eurosport.fr/football/premier-league/2026-2027/leeds-enchaine-et-prend-provisoirement-la-4e-place-de-la-premier-league-apres-sa-victoire-contre-everton-3-1_sto23368939/story.shtml"
+        },
+        {
+          "name": "Eurosport (Calvert-Lewin)",
+          "url": "https://www.eurosport.fr/football/premier-league/2026-2027/angleterre-calvert-lewin-savoure-son-but-contre-everton-apres-des-menaces-de-mort_sto23368961/story.shtml"
+        }
+      ],
+      "context": "Contexte. Leeds United, promu en Premier League pour la saison 2025-2026 après un titre en Championship, est entraîné par l'Allemand Daniel Farke, qui vient de prolonger son contrat jusqu'en 2029. Le club dispute la 19e journée de la saison 2026-2027 à Elland Road, son stade, où il est invaincu (6 victoires, 3 nuls).\n\nLe match. Leeds a battu Everton 3-1. Noah Okafor (9e), Sean Longstaff (24e) et Dominic Calvert-Lewin (45e) ont marqué avant la pause ; Carlos Alcaraz a réduit l'écart à la 80e minute. Leeds compte 33 points et prend la 4e place, qualificative pour la Ligue des champions, devant Liverpool à la différence de buts (+15 contre +10). Everton est 14e et a perdu quatre de ses cinq derniers matchs.\n\nCalvert-Lewin. L'attaquant, formé à Everton et parti au club de Leeds, a marqué son 12e but en 19 matchs de championnat. Après la rencontre, il a déclaré que sa famille avait reçu des menaces de mort après des insultes liées à son départ d'Everton.\n\nEnjeux. La course aux places européennes est serrée : les quatre premières places de Premier League qualifient pour la Ligue des champions. Le classement de Leeds est provisoire, car Liverpool peut reprendre la 4e place. Les menaces dont fait état Calvert-Lewin posent la question du harcèlement des joueurs et de leurs proches.\n\nLa suite. Liverpool reçoit Coventry ce samedi ; une victoire lui permettrait de repasser devant Leeds. La saison se poursuit avec les journées suivantes de Premier League.",
+      "image": {
+        "url": "https://imgresizer.eurosport.com/unsafe/2400x1260/filters:format(jpeg):focal(176x79:178x77)/origin-imgresizer.eurosport.com/2027/01/02/image-44ca5498-39c3-483b-b51b-2f262691284b-85-2560-1440.jpeg",
+        "credit": "Eurosport (Calvert-Lewin)"
+      },
+      "video": {
+        "url": "https://www.youtube.com/watch?v=iOyIJmzV5JA",
+        "title": "Résumé : Leeds United - Everton"
+      }
+    },
+    {
+      "id": "united-cup-france-battue-grande-bretagne-fils-forfait",
+      "rank": 7,
+      "category": "sport",
+      "title": "United Cup : Fils malade déclare forfait, la France balayée 3-0 par la Grande-Bretagne",
+      "summary": "Arthur Fils a renoncé à son premier match de 2027. Remplacé par Blancaneaux (6-0, 6-0 contre Fery), la France s'est aussi inclinée avec Parry contre Raducanu puis en double mixte.",
+      "details": "À Sydney, Arthur Fils, n°1 français, a déclaré forfait pour maladie (non précisée) avant son match face au Britannique Arthur Fery. Geoffrey Blancaneaux (441e mondial) l'a remplacé et a été battu 6-0, 6-0 en 50 minutes.\n\nDiane Parry s'est ensuite inclinée face à Emma Raducanu (7-5, 6-4). En double mixte, Leolia Jeanjean et Manuel Guinard ont perdu contre Nicholls et Skupski (6-1, 6-4). La France est donc battue 3-0 par la Grande-Bretagne.\n\nLes Bleus affrontent l'Australie mardi ; si Fils est rétabli, il doit jouer contre Rinky Hijikata.",
+      "publishedAt": "2027-01-02T08:37:00+01:00",
+      "sensitive": false,
+      "sources": [
+        {
+          "name": "Eurosport",
+          "url": "https://www.eurosport.fr/tennis/united-cup-2027/2027/united-cup-arthur-fils-malade-forfait-pour-son-premier-match-de-2027_sto23368957/story.shtml"
+        }
+      ],
+      "context": "Contexte. L'United Cup est une compétition mixte par équipes nationales, créée en 2023 et organisée en Australie en début de saison de tennis. Chaque confrontation comprend des simples messieurs et dames et un double mixte. Ici, la France affrontait la Grande-Bretagne à Sydney.\n\nLe match. Arthur Fils, n°1 français, a déclaré forfait pour maladie, non précisée, avant son match contre le Britannique Arthur Fery, ce qui devait être son premier match de 2027. Geoffrey Blancaneaux (441e mondial) l'a remplacé et a perdu 6-0, 6-0 en 50 minutes. Diane Parry s'est inclinée face à Emma Raducanu (7-5, 6-4). En double mixte, Leolia Jeanjean et Manuel Guinard ont perdu contre Nicholls et Skupski (6-1, 6-4). La France est donc battue 3-0.\n\nPersonnes citées. Arthur Fils a connu une progression rapide, mais a aussi été gêné par des blessures ; il lance ici sa saison. Emma Raducanu est la Britannique vainqueur de l'US Open 2021. Neal Skupski est un spécialiste du double.\n\nEnjeux. Le forfait de Fils inquiète à quelques semaines de l'Open d'Australie, premier Grand Chelem de l'année. La défaite pèse sur les chances de qualification de la France pour la suite de la phase de groupes.\n\nLa suite. Les Bleus affrontent l'Australie mardi ; si Fils est rétabli, il doit jouer contre Rinky Hijikata. Son état de santé reste à préciser.",
+      "image": {
+        "url": "https://imgresizer.eurosport.com/unsafe/2400x1260/filters:format(jpeg):focal(145x114:147x112)/origin-imgresizer.eurosport.com/2027/01/02/image-1a77eb1c-f61e-4ff9-98a4-3f8b56bdec19-85-2560-1440.jpeg",
+        "credit": "Eurosport"
+      }
+    },
+    {
+      "id": "saint-sylvestre-2026-bilan-interieur-vehicules-brules",
+      "rank": 8,
+      "category": "societe",
+      "title": "Nuit de la Saint-Sylvestre : 821 véhicules brûlés, 552 interpellations et 50 policiers et gendarmes blessés",
+      "summary": "Le ministère de l'Intérieur juge la nuit moins agitée dans les quartiers qu'un an plus tôt (1 173 véhicules brûlés en 2025), mais relève des violences urbaines graves dans plusieurs villes et davantage d'agents blessés.",
+      "details": "Selon le bilan du ministère de l'Intérieur, 821 véhicules ont été brûlés la nuit du 31 décembre au 1er janvier, contre 1 173 l'an dernier. Il y a eu 552 interpellations (505 en 2025, 420 en 2024) et 50 policiers et gendarmes blessés (26 l'an dernier).\n\nEnviron 93 000 membres des forces de l'ordre étaient mobilisés, contre environ 90 000 en 2025. Plus de 43 000 mortiers ont été saisis et plus de 1 100 tirs de mortiers ont eu lieu dans la soirée, en hausse.\n\nLe ministère décrit une nuit moins agitée dans les quartiers que l'an dernier, tout en signalant des « scènes de violences urbaines graves » dans plusieurs villes. À Sarreguemines (Moselle), un adolescent de 15 ans a perdu trois doigts lors d'une fête familiale.",
+      "publishedAt": "2027-01-01T19:26:00+01:00",
+      "sensitive": false,
+      "sources": [
+        {
+          "name": "franceinfo",
+          "url": "https://www.franceinfo.fr/faits-divers/le-ministere-de-l-interieur-a-recense-821-vehicules-brules-552-interpellations-et-50-agents-blesses-lors-de-la-nuit-de-la-saint-sylvestre_8352794.html"
+        }
+      ],
+      "context": "Historique. Chaque nuit du Nouvel An, les forces de l'ordre sont mobilisées en France contre les violences urbaines, les incendies de véhicules et l'usage de mortiers d'artifice. Le ministère de l'Intérieur publie un bilan chiffré chaque 1er janvier, ce qui permet les comparaisons annuelles.\n\nLe bilan 2026-2027. Selon le ministère, 821 véhicules ont été brûlés la nuit du 31 décembre au 1er janvier, contre 1 173 l'an dernier. Il y a eu 552 interpellations (505 en 2025, 420 en 2024) et 50 policiers et gendarmes blessés (26 l'an dernier). Environ 93 000 membres des forces de l'ordre étaient mobilisés, contre environ 90 000 en 2025. Plus de 43 000 mortiers ont été saisis et plus de 1 100 tirs de mortiers ont eu lieu dans la soirée, en hausse.\n\nLecture du ministère. Le ministère décrit une nuit moins agitée dans les quartiers que l'an dernier, tout en signalant des « scènes de violences urbaines graves » dans plusieurs villes. À Sarreguemines (Moselle), un adolescent de 15 ans a perdu trois doigts lors d'une fête familiale. Le ministre de l'Intérieur est Laurent Nuñez.\n\nEnjeux. Les chiffres montrent des évolutions contrastées : moins de véhicules brûlés, mais plus d'interpellations, de policiers blessés et de tirs de mortiers. Les mortiers d'artifice font l'objet d'un débat sur leur encadrement et leur saisie.\n\nLa suite. Les bilans définitifs pourraient être précisés dans les jours qui viennent ; les sources citées n'annoncent pas de mesure nouvelle.",
+      "image": {
+        "url": "https://www.franceinfo.fr/pictures/JjQaQd-1sauM6OMy6KjoYUWv6fw/0x0:8256x4644/1500x843/2027/01/01/6b37f0ae235cc508304744.jpg",
+        "credit": "franceinfo"
+      }
+    }
+  ],
+  "reserve": [
+    {
+      "id": "tennis-hewitt-rejoint-staff-de-minaur",
+      "rank": 9,
+      "category": "sport",
+      "title": "Tennis : Lleyton Hewitt rejoint officiellement le staff d'Alex de Minaur pour 2027",
+      "summary": "L'Australien, 11e mondial, vise une percée en Grand Chelem. Hewitt, son mentor de longue date, voyagera avec lui par périodes de plusieurs semaines. De Minaur joue à Brisbane dès maintenant.",
+      "details": "Alex de Minaur, 11e mondial, a annoncé samedi que Lleyton Hewitt, 45 ans, rejoint son équipe pour la saison à venir. Hewitt était déjà son mentor et son capitaine en Coupe Davis avec l'Australie ; il aura un rôle plus important en 2027 et voyagera avec lui pendant plusieurs semaines d'affilée.\n\nDe Minaur compte 11 titres ATP mais n'a jamais dépassé les quarts de finale en Grand Chelem, stade qu'il a atteint sept fois, dont trois à l'US Open. Son objectif affiché pour 2027 est de réussir une percée en Grand Chelem, et il dit vouloir organiser sa saison autour des majeurs plutôt que du classement. Il avait atteint la 5e place mondiale en juillet dernier.\n\nSon prochain rendez-vous est l'ATP 250 de Brisbane, où il est tête de série n°4 et affronte Thiago Agustin Tirante (47e) au premier tour. Il y joue aussi le double avec Cruz, le fils de Hewitt âgé de 18 ans. L'article de l'AFP est incohérent sur le palmarès de Hewitt (« triple » ou « double » vainqueur en Grand Chelem) ; ce point n'est donc pas repris ici.",
+      "publishedAt": "2027-01-02T08:17:00+01:00",
+      "sensitive": false,
+      "sources": [
+        {
+          "name": "Eurosport (AFP)",
+          "url": "https://www.eurosport.fr/tennis/objectif-grand-chelem-lleyton-hewitt-rejoint-le-staff-dalex-de-minaur_sto23368955/story.shtml"
+        }
+      ],
+      "context": "Contexte. Alex de Minaur, Australien, 11e mondial, a annoncé samedi que Lleyton Hewitt, 45 ans, rejoint son équipe pour la saison 2027. Hewitt, ancien n°1 mondial, était déjà son mentor et son capitaine en Coupe Davis avec l'Australie. Il aura un rôle plus important et voyagera avec lui pendant plusieurs semaines d'affilée. Le palmarès de Hewitt en Grand Chelem n'est pas détaillé ici, la source étant incohérente sur ce point.\n\nLe joueur. De Minaur compte 11 titres ATP. Il n'a jamais dépassé les quarts de finale en Grand Chelem, stade atteint sept fois, dont trois à l'US Open. Il avait atteint la 5e place mondiale en juillet dernier. Son objectif affiché pour 2027 est une percée en Grand Chelem, et il dit vouloir organiser sa saison autour des tournois majeurs plutôt que du classement.\n\nEnjeux. Franchir le cap des quarts de finale en Grand Chelem est l'enjeu principal de sa carrière. L'arrivée de Hewitt, figure du tennis australien, vise à apporter expérience et préparation spécifique, alors que le premier Grand Chelem de la saison est l'Open d'Australie, à domicile.\n\nLa suite. De Minaur joue l'ATP 250 de Brisbane, où il est tête de série n°4 et affronte au premier tour Thiago Agustin Tirante (47e). Il y joue aussi le double avec Cruz, fils de Hewitt âgé de 18 ans. Il enchaînera ensuite avec la préparation de l'Open d'Australie.",
+      "image": {
+        "url": "https://imgresizer.eurosport.com/unsafe/2400x1260/filters:format(jpeg):focal(144x46:146x44)/origin-imgresizer.eurosport.com/2027/01/02/image-60ddddc5-dccf-4e80-b5e1-2ac72cc7053e-85-2560-1440.jpeg",
+        "credit": "Eurosport (AFP)"
+      }
+    },
+    {
+      "id": "congres-americain-democrates-majorite-trump",
+      "rank": 10,
+      "category": "international",
+      "title": "États-Unis : le nouveau Congrès, à majorité démocrate, entre en fonctions dimanche face à Donald Trump",
+      "summary": "Les démocrates, vainqueurs des élections de mi-mandat dans les deux chambres, comptent bloquer des financements, enquêter sur l'administration et voter contre des opérations militaires à Cuba.",
+      "details": "Selon franceinfo, le 120e Congrès américain entre en fonctions le dimanche 3 janvier avec une majorité démocrate, après la reprise des deux chambres lors des élections de mi-mandat. Les démocrates veulent limiter l'action de Donald Trump.\n\nIls peuvent bloquer certains financements, ralentir ou voter contre des textes et enquêter sur l'administration. Un vote est prévu la semaine suivante pour s'opposer à un projet d'opérations militaires à Cuba. Leurs priorités incluent la surveillance des agents de l'ICE, chargés des arrestations et des expulsions, et les profits que Donald Trump et sa famille auraient réalisés pendant ses deux premières années de mandat, notamment dans les cryptomonnaies.\n\nDonald Trump conserve de larges pouvoirs : il peut gouverner par décret et opposer son veto.",
+      "publishedAt": "2027-01-01T17:31:00+01:00",
+      "sensitive": false,
+      "sources": [
+        {
+          "name": "franceinfo",
+          "url": "https://www.franceinfo.fr/monde/usa/blocage-des-financements-commissions-d-enquete-comment-les-democrates-comptent-entraver-l-action-de-donald-trump-au-congres_8352557.html"
+        }
+      ],
+      "context": "Historique. Les élections de mi-mandat de novembre 2026 ont permis aux démocrates de reprendre les deux chambres du Congrès, selon franceinfo. Le 120e Congrès entre en fonctions le dimanche 3 janvier 2027, avec une majorité démocrate face au président républicain Donald Trump, en poste depuis janvier 2025 pour son second mandat. Le Congrès se compose de la Chambre des représentants et du Sénat.\n\nLes moyens d'action. Les démocrates peuvent bloquer certains financements, ralentir ou voter contre des textes, et enquêter sur l'administration par des commissions d'enquête. Un vote est prévu la semaine suivante pour s'opposer à un projet d'opérations militaires à Cuba. Leurs priorités incluent la surveillance des agents de l'ICE, chargés des arrestations et expulsions, et les profits que Donald Trump et sa famille auraient réalisés pendant ses deux premières années de mandat, notamment dans les cryptomonnaies.\n\nLes limites. Donald Trump conserve de larges pouvoirs : il peut gouverner par décret et opposer son veto, qu'il faut une majorité des deux tiers dans chaque chambre pour surmonter.\n\nEnjeux. Le partage du pouvoir devrait rendre plus difficile l'adoption de la politique de l'exécutif, notamment sur le budget, l'immigration et les opérations militaires. Il intervient alors que les États-Unis sont engagés dans de nouvelles frappes contre l'Iran.\n\nLa suite. Après l'entrée en fonctions le 3 janvier, le vote sur Cuba est attendu la semaine suivante ; les commissions d'enquête et les négociations budgétaires seront les prochains points de friction.",
+      "image": {
+        "url": "https://www.franceinfo.fr/pictures/fpl5srKDdBD8fKgFEiWi53bMtgE/0x0:7823x4400/1500x843/2027/01/01/6b37c5d3a45f6303171091.jpg",
+        "credit": "franceinfo"
+      }
+    },
+    {
+      "id": "fleches-mondial-littler-humphries-demi",
+      "category": "sport",
+      "title": "Mondial de fléchettes : Littler retrouve Humphries en demi-finale",
+      "summary": "Luke Littler a battu Rob Cross 5-3 en quart de finale du Mondial PDC. Il affronte Luke Humphries ce soir, vers 22 h 45, pour une place en finale dimanche.",
+      "details": "Tenant du titre, Luke Littler a éliminé son compatriote Rob Cross 5-3 vendredi à l'Alexandra Palace de Londres, au terme d'un match disputé en huit sets. Il a tourné à 105,97 de moyenne et signé treize 180, contre 103,64 et quinze 180 pour Cross, qui a réussi la plus grosse sortie de la rencontre (137).\n\nLa demi-finale Littler - Humphries est programmée ce samedi vers 22 h 45, heure de Paris, au meilleur de onze sets, après celle opposant Ross Smith à Ryan Joyce (20 h 30). Humphries a battu Andrew Gilding 5-1 en quart. Ce sera leur 40e duel : Littler mène 24 victoires à 15, mais Humphries l'avait battu 7-4 en finale du Mondial 2024.\n\nLa finale aura lieu dimanche 3 janvier, au meilleur de treize sets.",
+      "publishedAt": "2027-01-02T10:00:00+01:00",
+      "sensitive": false,
+      "sources": [
+        {
+          "name": "Darts Nerd",
+          "url": "https://www.darts-nerd.com/fr/federations/pdc/world-championship/news/littler-humphries-heure-demi-finale-mondial-flechettes-02-01-2027"
+        },
+        {
+          "name": "Jadwal Live",
+          "url": "https://jadwallive.com/fr/news/24220"
+        }
+      ],
+      "rank": 11,
+      "context": "Historique. Le championnat du monde PDC de fléchettes se dispute à l'Alexandra Palace de Londres pendant les fêtes. Luke Humphries l'a remporté en 2024, en battant en finale Luke Littler 7-4. Littler, alors adolescent, s'est imposé en 2025 ; il est le tenant du titre dans cette édition.\n\nLes quarts de finale. Littler a éliminé son compatriote Rob Cross 5-3 vendredi, avec 105,97 de moyenne et treize 180, contre 103,64 et quinze 180 pour Cross, qui a réussi la plus grosse sortie du match (137). Humphries a battu Andrew Gilding 5-1.\n\nLa demi-finale. Littler - Humphries est programmée ce samedi vers 22 h 45, heure de Paris, au meilleur de onze sets, après Ross Smith - Ryan Joyce (20 h 30). Ce sera leur 40e duel : Littler mène 24 victoires à 15.\n\nEnjeux. Le vainqueur accède à la finale, qui aura lieu dimanche 3 janvier, au meilleur de treize sets. Pour Littler, il s'agit de conserver son titre ; pour Humphries, de retrouver celui de 2024.\n\nLa suite. Le vainqueur de la demi-finale affrontera dimanche le vainqueur de l'autre demi-finale, entre Ross Smith et Ryan Joyce.",
+      "image": {
+        "url": "https://jadwallive.com/storage/uploads/webp-jadwal2027/01/cover-7ad3df850b-og-v2.jpg",
+        "credit": "Jadwal Live"
       }
     }
   ]
